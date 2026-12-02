@@ -33,7 +33,7 @@
             display: ['"Bricolage Grotesque"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
           },
           colors: {
-            /* Same palette as the home page (Index4.html): warm off-white and near-black ink, no accent colour */
+            /* Same palette as the home page (index.html): warm off-white and near-black ink, no accent colour */
             canvas: '#FAF8F5',         /* page background, matches the home page */
             canvasMuted: '#F1EEE9',    /* a step darker, for tinted blocks */
             surface: '#FFFFFF',        /* cards on the off-white */
@@ -1719,7 +1719,7 @@
                 <div class="relative aspect-[4/3] rounded-2xl overflow-hidden" style="background:${MORE[p.id].color}">${visual(p.id)}</div>
               </a>`).join('')}
           </div>
-          <a href="Index4.html#work" class="cs-back inline-flex items-center min-h-[44px] text-sm text-muted hover:text-charcoal">
+          <a href="index.html#work" class="cs-back inline-flex items-center min-h-[44px] text-sm text-muted hover:text-charcoal">
             <span aria-hidden="true">←</span>&nbsp;Back to all selected works
           </a>
           <div class="flex justify-center pt-6">
@@ -2532,7 +2532,7 @@
     const brandLinks = [...document.querySelectorAll('[data-brand]')];
     function setBrandLinks(onCase) {
       brandLinks.forEach(a => {
-        a.href = onCase ? 'Index4.html#work' : '#intro';
+        a.href = onCase ? 'index.html#work' : '#intro';
         a.onclick = onCase ? null : (e) => scrollToSection('intro', e);
         if (onCase) a.setAttribute('aria-label', 'Valentica, back to all selected works');
         else a.removeAttribute('aria-label');

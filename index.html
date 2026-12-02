@@ -574,7 +574,7 @@
 
       function renderWork(p) {
         const x = extras[p.id] || { tags: [], proof: '', color: '#16120F', soft: '#E6E1DC', faint: '#2A2522' };
-        const href = `Index.html#${encodeURIComponent(p.id)}`;
+        const href = `work.html#${encodeURIComponent(p.id)}`;
         const tags = x.tags.length ? `<ul class="tags" aria-label="Tags">${x.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
         const proof = x.proof ? `<p class="work-proof">${esc(x.proof)}</p>` : '';
         const play = p.playableUrl ? `<a class="work-extra" href="${esc(p.playableUrl)}" target="_blank" rel="noopener noreferrer">Play it on itch.io</a>` : '';
@@ -614,7 +614,7 @@
           document.getElementById('email-link').href = `mailto:${person.email}`;
         }
       } else {
-        list.innerHTML = '<li class="work"><div class="work-head"><p>Projects could not load. See them on the <a href="Index.html#work">main page</a>.</p></div></li>';
+        list.innerHTML = '<li class="work"><div class="work-head"><p>Projects could not load. See them on the <a href="work.html#work">main page</a>.</p></div></li>';
       }
 
       /* ---------- Nav: active section + tone over the cobalt band ---------- */
