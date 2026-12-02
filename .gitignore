@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+
+# AI/agent tooling
+.agent/
+.agents/
+.claude/
+.codex/
+.impeccable/
+AGENTS.md
+HANDOFF*.md
+
+# Source material and old drafts
+valen's portfolio extract/
+rewrite/
+Valentica-Ongke-Portfolio.pdf
+Index.backup.html
+index 2.html
+index 2 copy.html
+Index5.html
+jagakin-solution-lofi.html
+*.heic

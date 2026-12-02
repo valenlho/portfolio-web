@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valentica Ongke, Product Designer</title>
+  <meta name="description" content="Valentica Ongke (Valen), product designer for iOS and web. Used to put people first in insurance, now does it as a product designer.">
+  <meta property="og:title" content="Valentica Ongke, Product Designer">
+  <meta property="og:description" content="Hi, I'm Valen. I used to put people first in my insurance job. Now I put people first as a product designer.">
+  <meta property="og:image" content="assets/images/17-case-studies-but-i-tried-to-ma-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bricolage Grotesque for display: a warm grotesk with hand-cut ink traps, closer to a menu board than a SaaS dashboard.
+       Instrument Sans for reading: calm and even at paragraph size. -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --paper: #FAF8F5;
+      --ink: #141414;
+      --muted: #5F5E5B;        /* 6.0:1 on the warm off-white */
+      --line: rgba(20, 20, 20, .14);
+      /* The one colour. A brighter cobalt than JagaKin's #2B4BB0, so the band and the
+         JagaKin row under it read as two different blues. Used on the Selected works band,
+         link hover and the resume button only. */
+      --primary: #1F4FFF;      /* 5.8:1 on white, and under white text */
+      --on-primary: #FFFFFF;
+
+      --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+      --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+
+      --gutter: 1rem;
+      --rail: 0px;
+      --indent: 0px;
+      --right: 1rem;
+    }
+    @media (min-width: 40em)  { :root { --gutter: 2rem; --right: 2rem; } }
+    @media (min-width: 64em)  { :root { --rail: 8rem; --indent: 5.25rem; --right: 8.75rem; } }
+    /* the one left edge every section lines up on: the intro's text */
+    :root { --col: calc(var(--gutter) + var(--rail) + var(--indent)); }
+    @media (min-width: 64em) { :root { --col: calc(var(--rail) + var(--indent) - 1px); } }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1rem;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    ::selection { background: var(--primary); color: var(--on-primary); }
+    /* the sticky top bar would otherwise cover a section's first line after a nav jump */
+    @media (max-width: 63.99em) { [data-section] { scroll-margin-top: 3.5rem; } }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .skip {
+      position: absolute; left: 1rem; top: -4rem; z-index: 50;
+      background: var(--ink); color: var(--bg); padding: .75rem 1rem; text-decoration: none;
+    }
+    .skip:focus { top: 1rem; }
+
+    /* ---------- Header: top bar on small screens, left rail on desktop ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .25rem var(--gutter);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: var(--display); font-weight: 600; font-size: 1.25rem;
+      text-decoration: none; letter-spacing: -.01em;
+      display: inline-flex; align-items: center; min-height: 44px;
+    }
+    .nav ul { display: flex; gap: .25rem; }
+    .nav a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem;
+      font-size: .9375rem; text-decoration: none; color: var(--muted);
+      transition: color .2s;
+    }
+    .nav a[aria-current="true"] { color: var(--ink); font-weight: 600; }
+    .nav a:hover { color: var(--ink); }
+
+    @media (max-width: 22.5em) {
+      .nav a { padding: 0 .375rem; font-size: .875rem; }
+    }
+
+    @media (min-width: 64em) {
+      .topbar {
+        position: absolute; top: 0; left: 0; display: block; padding: 2.5rem 0 0 2.5rem;
+        background: none; border: 0;
+      }
+      .brand { font-size: 1.75rem; min-height: 0; }
+      .nav {
+        position: fixed; z-index: 20; left: 2.5rem; top: 17.5rem;
+      }
+      .nav ul { flex-direction: column; gap: 0; }
+      .nav a { min-height: 0; padding: .125rem 0; font-size: 1rem; }
+      /* tone is set per link, so a link half over the band edge never reads dark on cobalt */
+      .nav a[data-tone="primary"] { color: rgba(255, 255, 255, .8); }
+      .nav a[data-tone="primary"][aria-current="true"],
+      .nav a[data-tone="primary"]:hover { color: var(--on-primary); }
+    }
+
+    /* ---------- Intro: owns the whole first screen; the work arrives on the first scroll ---------- */
+    .intro {
+      --head-h: 3.3rem; /* replaced by the measured top bar height in the script */
+      min-height: calc(100svh - var(--head-h));
+      display: flex; flex-direction: column;
+      padding: clamp(2rem, 6vw, 4rem) var(--right) clamp(.5rem, 1.5vw, 1.25rem) var(--col);
+    }
+    @media (min-width: 64em) {
+      .intro { --head-h: 0px; padding-top: 2.5rem; }
+    }
+    .intro h1 {
+      margin: auto 0; /* sits in the optical middle of whatever height is left */
+      font-family: var(--display); font-weight: 500; color: var(--muted);
+      font-size: clamp(2rem, 1rem + 3.1vw, 3.875rem);
+      line-height: 1.12; letter-spacing: -.02em;
+      max-width: 19em;
+      text-wrap: pretty;
+    }
+    .intro-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+      gap: .75rem 2rem; padding-top: 2rem;
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+    }
+    .intro h1 .key { color: var(--ink); }
+    /* Italic body face for the sign-off in the contact. */
+    .contact h2 em {
+      font-family: var(--body); font-style: italic; font-weight: 400; letter-spacing: -.015em;
+    }
+    .meta { margin: 0; display: grid; gap: .75rem 2.5rem; }
+    .meta dt { font-size: .875rem; color: var(--muted); }
+    .meta dd { margin: .125rem 0 0; max-width: 30em; font-weight: 600; }
+    @media (min-width: 40em) { .meta { flex: 1 1 36rem; max-width: 46rem; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+    .scroll-cue {
+      display: flex; flex-direction: column; align-items: center; gap: .25rem;
+      align-self: center; margin-top: clamp(2.5rem, 9vh, 5.5rem);
+      min-height: 44px; padding: .25rem .75rem;
+      font-size: .875rem; color: var(--muted); text-decoration: none;
+    }
+    .scroll-cue svg { width: 18px; height: 18px; transition: transform .4s cubic-bezier(.22, .61, .36, 1); }
+    .scroll-cue:hover { color: var(--primary); }
+    .scroll-cue:hover svg { transform: translateY(3px); }
+    /* A slow drift down that fades back: says "there's more below" without bouncing. */
+    @keyframes cue-drift {
+      0%, 30% { transform: translateY(0); opacity: 1; }
+      65% { transform: translateY(5px); opacity: .35; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .scroll-cue svg { animation: cue-drift 2.8s cubic-bezier(.22, .61, .36, 1) 1.2s infinite; }
+    .scroll-cue:hover svg, .scroll-cue:focus-visible svg { animation: none; }
+    @media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .scroll-cue svg { transition: none; } }
+    @media (max-width: 39.99em) { .intro-foot { flex-direction: column; align-items: flex-start; gap: 1rem; } }
+
+    /* ---------- Selected works band: the one block of colour on the page ---------- */
+    .band { background: var(--primary); color: var(--on-primary); }
+    .band-label { font-size: .9375rem; }
+
+    /* The section head is a label for the list, not another entry in it: smaller, lighter, left-aligned
+       above the first rule, so it never competes with the big centred project titles. */
+    .projects-band {
+      --pad: clamp(1rem, 3vw, 2.5rem);
+      padding: clamp(4rem, 9vw, 8rem) var(--right) clamp(1rem, 2vw, 1.5rem) calc(var(--gutter) + var(--rail) - 3px + var(--pad));
+    }
+    @media (max-width: 63.99em) { .projects-band { padding-left: var(--pad); padding-right: var(--pad); } }
+    .projects-title {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+      line-height: 1; letter-spacing: -.02em;
+    }
+
+    /* ---------- Works list ----------
+       Collapsed: a title and its tags, like an index.
+       Open (the row crossing the middle of the screen, or keyboard focus): the row fills with the project's own colour from the bottom up,
+       and real screens from the project rise into view. Only one row is open at a time. */
+    .works {
+      --ease: cubic-bezier(.22, .61, .36, 1);
+      --pad: clamp(1rem, 3vw, 2.5rem);
+      --media-h: clamp(15rem, 24vw, 21rem);
+      padding: 0 var(--right) 0 calc(var(--gutter) + var(--rail) - 3px);
+    }
+    @media (max-width: 63.99em) { .works { padding: 0; } }
+
+    .work {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 0fr;
+      border-bottom: 1px solid var(--ink);
+      overflow: hidden;
+      transition: grid-template-rows .72s var(--ease);
+    }
+    .work:first-child { border-top: 1px solid var(--ink); }
+    .work.is-open { grid-template-rows: auto 1fr; }
+
+    /* colour layer: wipes up from the bottom edge */
+    .work-fill {
+      position: absolute; inset: 0;
+      background: var(--c);
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path .62s var(--ease);
+      pointer-events: none;
+    }
+    .work.is-open .work-fill { clip-path: inset(0 0 0 0); }
+
+    .work-head {
+      position: relative; z-index: 1;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+      gap: .5rem 1rem;
+      padding: clamp(1.25rem, 2.4vw, 2rem) var(--pad);
+    }
+    .work-title {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: .98; letter-spacing: -.035em;
+      transition: color .38s var(--ease);
+    }
+    /* the one-line summary stays visible when the row is closed, so a reader who never hovers still learns what each project is */
+    .work-head .work-sub {
+      flex: 0 0 100%; text-align: center;
+      max-width: 34em; margin: .25rem auto 0;
+      transition: color .38s var(--ease);
+    }
+    .work-title a { text-decoration: none; }
+    /* the title link covers the whole row, so the row is one target */
+    .work-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .work-title a:focus-visible { outline: none; }
+    .work-title a:focus-visible::after { outline: 3px solid currentColor; outline-offset: -8px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
+    .work .tags {
+      flex-direction: column; align-items: flex-start;
+      margin-top: clamp(.375rem, 1.1vw, 1rem);
+      transition: color .38s var(--ease);
+    }
+    .tags li {
+      border: 1px solid currentColor; border-radius: 999px;
+      padding: .0625rem .5625rem; font-size: .8125rem; line-height: 1.5; white-space: nowrap;
+    }
+    @media (max-width: 39.99em) {
+      .work .tags { flex-direction: row; justify-content: center; width: 100%; margin-top: 0; }
+    }
+
+    .work.is-open .work-title,
+    .work.is-open .tags,
+    .work.is-open .work-sub { color: #FFFFFF; }
+    /* while one row is open, the others step back */
+    .works.has-open .work:not(.is-open) .work-title,
+    .works.has-open .work:not(.is-open) .tags,
+    .works.has-open .work:not(.is-open) .work-sub { color: var(--muted); }
+
+    .work-detail { position: relative; z-index: 1; min-height: 0; overflow: hidden; }
+    /* Open row, one centred column: the line about the role, then the screen rising out of the colour */
+    .work-detail-inner {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 var(--pad);
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .work-copy {
+      width: min(100%, 36rem);
+      opacity: 0; transform: translateY(1rem);
+      transition: opacity .35s var(--ease), transform .6s var(--ease);
+    }
+    .work.is-open .work-copy { opacity: 1; transform: none; transition-delay: .18s; }
+    .work-sub {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem); line-height: 1.2;
+    }
+    .work-proof { color: var(--c-soft); font-size: 1rem; margin: 0 auto; text-wrap: balance; }
+    .work-cta {
+      display: inline-flex; align-items: center; gap: .5rem;
+      margin-top: .75rem; font-weight: 600;
+      text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+    }
+    .work-cta span { display: inline-block; transition: transform .4s var(--ease); }
+    .work:hover .work-cta span { transform: translateX(4px); }
+    .work-extra {
+      position: relative; z-index: 2; /* sits above the stretched title link */
+      display: inline-flex; align-items: center; min-height: 44px; margin-left: 1.25rem;
+      color: var(--c-soft); text-underline-offset: 4px;
+    }
+    .work-extra:hover { color: #FFFFFF; }
+
+    /* The project's real screens in phone frames, rising out of the colour with their bottoms
+       cropped by the row edge. The second phone sits a little lower, like on a desk. */
+    .work-media {
+      position: relative; width: 100%;
+      height: var(--media-h);
+      margin-top: clamp(1.5rem, 3vw, 2.5rem);
+      display: flex; justify-content: center; align-items: flex-start;
+      gap: clamp(.75rem, 2vw, 1.75rem);
+    }
+    .pop-phone {
+      position: relative; flex: 0 0 auto;
+      width: clamp(8.5rem, 15vw, 13rem); aspect-ratio: 460 / 960;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35));
+      opacity: 0; transform: translateY(45%);
+      transition: transform .9s var(--ease), opacity .4s var(--ease);
+    }
+    .pop-phone:nth-child(2) { margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+    .pop-phone img { position: absolute; display: block; }
+    .pop-phone .screen { left: 3.5%; top: 2%; width: 93%; height: 96%; object-fit: cover; border-radius: 17% / 8%; }
+    .pop-phone .frame { inset: 0; width: 100%; height: 100%; }
+    .pop-scene {
+      width: min(78%, 34rem); height: auto; border-radius: 16px;
+      box-shadow: 0 28px 56px -28px rgba(0, 0, 0, .6);
+      opacity: 0; transform: translateY(35%);
+      transition: transform .9s var(--ease), opacity .4s var(--ease);
+    }
+    .work.is-open .pop-phone, .work.is-open .pop-scene { opacity: 1; transform: none; transition-delay: .12s; }
+    .work.is-open .pop-phone:nth-child(2) { transition-delay: .22s; }
+
+    /* motifs lifted from each product's own UI, sitting in the colour layer */
+    .motif {
+      position: absolute; left: 0; right: 0; top: clamp(.75rem, 2vw, 1.5rem);
+      padding: 0 var(--pad);
+      font-family: var(--display); color: var(--c-faint);
+      pointer-events: none; user-select: none;
+    }
+    /* JagaKin: the week strip from the timeline header, the 26th marked like in the app */
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); font-size: clamp(1rem, 3.4vw, 3.25rem); line-height: 1.1; }
+    .cal span:nth-child(-n+7) { font-size: .55em; padding-bottom: .5em; }
+    .cal .today {
+      justify-self: center; width: 1.6em; height: 1.6em; margin-top: -.3em;
+      display: grid; place-items: center; border-radius: 50%;
+      background: rgba(255, 255, 255, .07);
+    }
+    /* Thump: the session timer from the iPhone screen, counting while the row is open */
+    .timer {
+      text-align: center; font-variant-numeric: tabular-nums;
+      font-size: clamp(3.5rem, 13vw, 12rem); line-height: 1; letter-spacing: -.03em;
+      margin-top: -.1em;
+    }
+
+    /* Narrow screens: a bigger main sheet, the second image peeking from closer in */
+    @media (max-width: 47.99em) {
+      .work-extra { margin-left: 0; margin-top: .25rem; display: flex; justify-content: center; }
+      .work-media { height: clamp(14rem, 62vw, 18rem); margin-top: 1.25rem; }
+      .pop-phone { width: 38vw; }
+      .pop-scene { width: 88%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work, .work-fill, .work-copy, .pop-phone, .pop-scene, .work-title, .tags, .work-cta span { transition-duration: .01s !important; transition-delay: 0s !important; }
+    }
+
+    /* ---------- About ---------- */
+    /* About and contact are separated by space alone: a lot of it, on both sides,
+       so the end of one section and the start of the next can't run together. */
+    .about {
+      margin-top: clamp(7rem, 14vw, 12rem);
+      padding: clamp(6rem, 12vw, 10rem) var(--right) clamp(7rem, 14vw, 12rem) var(--col);
+    }
+    .about-grid { display: grid; gap: 1.5rem; }
+    .about-title {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+      line-height: 1; letter-spacing: -.03em;
+    }
+    /* the story reads as one piece of prose: same size and colour all the way down */
+    .about-copy p { max-width: 34em; font-size: 1.0625rem; line-height: 1.6; }
+    .about-copy p + p { margin-top: 1.25em; }
+    @media (min-width: 52em) {
+      .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); column-gap: 3rem; }
+      .about-copy p { font-size: 1.125rem; }
+    }
+
+    /* ---------- Contact ----------
+       The page ends on one centred line in two voices: display for the question, italic for the invitation.
+       No address on show: the pills underneath are what people press, and Email opens a new message to Valen. */
+    .contact {
+      text-align: center;
+      padding: clamp(6rem, 12vw, 10rem) var(--right) clamp(3rem, 6vw, 5rem) var(--col);
+    }
+    .contact h2 {
+      font-family: var(--display); font-weight: 500; font-style: normal;
+      font-size: clamp(2.5rem, 1.4rem + 5.2vw, 6rem); line-height: 1; letter-spacing: -.035em;
+      color: var(--ink); text-wrap: balance;
+    }
+    .contact h2 em {
+      display: block; margin-top: .06em;
+      font-family: var(--body); font-style: italic; font-weight: 400; letter-spacing: -.03em;
+    }
+    .contact-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
+      margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    .contact-actions a, .contact-actions button {
+      display: inline-flex; align-items: center; gap: .375rem;
+      min-height: 48px; padding: 0 1.375rem;
+      font: inherit; font-weight: 500; color: var(--ink);
+      background: none; border: 1px solid var(--ink); border-radius: 999px;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .contact-actions a:hover, .contact-actions button:hover { border-color: var(--primary); color: var(--primary); }
+    .contact-actions .copy { background: var(--ink); color: var(--bg); }
+    .contact-actions .copy:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .contact-actions a:active, .contact-actions button:active { transform: translateY(1px); }
+    .to-top {
+      display: inline-flex; align-items: center; min-height: 44px; margin-top: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--muted); font-size: .9375rem; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .to-top:hover { color: var(--primary); }
+
+    /* ---------- Resume dialog ---------- */
+    dialog {
+      border: 1px solid var(--ink); padding: 0; width: min(28rem, calc(100% - 2rem));
+      background: var(--paper); color: var(--ink);
+    }
+    dialog::backdrop { background: rgba(20, 20, 20, .45); }
+    .resume { padding: 1.75rem; }
+    .resume h2 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; padding-right: 3rem; }
+    .resume > p { margin-top: .5rem; color: var(--muted); }
+    .resume dl { margin: 1.25rem 0 0; border-top: 1px solid var(--line); }
+    .resume dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .625rem 0; border-bottom: 1px solid var(--line); }
+    .resume dt { font-weight: 600; }
+    .resume dd { margin: 0; color: var(--muted); }
+    .resume-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .resume-actions a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.125rem;
+      text-decoration: none; border: 1px solid var(--ink); font-weight: 600;
+    }
+    .resume-actions a.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    .resume-close {
+      position: absolute; top: .75rem; right: .75rem; width: 44px; height: 44px;
+      border: 0; background: none; font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to selected work</a>
+
+  <header class="topbar">
+    <a class="brand" href="#intro">Valentica</a>
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#intro" aria-current="true">Intro</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro" class="intro" data-section>
+      <h1>Hi, I’m Valen. I used to put <span class="key">people first</span> in my insurance job. Now I put <span class="key">people first</span> as a <span class="key">product designer</span>.</h1>
+      <div class="intro-foot">
+        <dl class="meta">
+          <div><dt>Studying</dt><dd>Design &amp; iOS development, Apple Developer Academy</dd></div>
+          <div><dt>Location</dt><dd>Jakarta from January 2027, open to remote</dd></div>
+        </dl>
+      </div>
+      <a class="scroll-cue" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>Scroll to see work</a>
+    </section>
+
+    <section id="work" data-section aria-labelledby="work-title">
+      <div class="projects-band">
+        <h2 class="projects-title" id="work-title">Selected work</h2>
+      </div>
+      <ul class="works" id="project-list"></ul>
+    </section>
+
+    <section id="about" class="about" data-section aria-labelledby="about-title">
+      <div class="about-grid">
+        <h2 class="about-title" id="about-title">About me</h2>
+        <div class="about-copy">
+          <p>I started drawing when I was a kid, making manga with my friend. Growing up, I read manga and webtoons, and I still follow beautiful art accounts today.</p>
+          <p>But life happened, and I got scared. When you create something, you have to be honest with yourself first, and I wasn’t ready to face myself. That choice led me to explore other industries, such as hospitality and insurance. Both taught me to give customers the utmost care and the best experience.</p>
+          <p>Now, I’m revisiting my creative side. Life gave me the chance to attend an academy that helped me grow it, while also exploring many other tech subjects. Lo and behold, their mantra is human-centered design, a principle that felt very familiar from everything I had learned.</p>
+          <p>Right now, I’m polishing my skills. I want to create designs that solve real problems, feel natural to use, and make people feel cared for. I’m still discovering my own voice as a designer, and I see every project as an opportunity to learn and grow.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact" class="contact" data-section>
+      <h2>Want to work together? <em>Get in touch!</em></h2>
+      <div class="contact-actions">
+        <a class="copy" id="email-link" href="mailto:valentica.ongke@gmail.com">Email</a>
+        <a id="linkedin-link" href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a>
+        <button type="button" id="resume-open" aria-haspopup="dialog">Resume</button>
+      </div>
+      <a class="to-top" href="#intro">Back to top ↑</a>
+    </footer>
+  </main>
+
+  <dialog id="resume" aria-labelledby="resume-title">
+    <div class="resume">
+      <button type="button" class="resume-close" aria-label="Close resume">×</button>
+      <h2 id="resume-title">Valentica Ongke</h2>
+      <p>Product designer for iOS and web, trained at Apple Developer Academy Indonesia.</p>
+      <dl>
+        <div><dt>Location</dt><dd>Jakarta, Indonesia from January 2027 (open to remote)</dd></div>
+        <div><dt>Core skills</dt><dd>User research, Figma, iOS HIG, Swift</dd></div>
+        <div><dt>Languages</dt><dd>English (professional), Indonesian (native)</dd></div>
+      </dl>
+      <div class="resume-actions">
+        <a class="primary" href="mailto:valentica.ongke@gmail.com?subject=Product%20design%20role">Email Valen</a>
+        <a href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const data = window.PORTFOLIO_DATA || (typeof PORTFOLIO_DATA !== 'undefined' ? PORTFOLIO_DATA : null);
+      const list = document.getElementById('project-list');
+
+      // Page-specific details that data.js does not hold. Proof lines come from each project's own snapshot/results;
+      // colours are taken from each product's UI; media are the project's real screens and photos.
+      const extras = {
+        jagakin: {
+          tags: ['iOS app', 'UX research', 'UI design'],
+          proof: 'Designer, team of 5, 5 weeks. Tested with family caregivers on TestFlight.',
+          color: '#2B4BB0', soft: '#DCE4FF', faint: '#3D5BC0',
+          motif: 'cal',
+          phones: [
+            { src: 'assets/jagakin-solution/board.png', alt: 'JagaKin timeline: the family at the top and the day\'s tasks with who owns each one' },
+            { src: 'assets/jagakin-solution/inbox.png', alt: 'JagaKin inbox: task requests to accept or decline' }
+          ]
+        },
+        thump: {
+          tags: ['iOS + watchOS', 'Hardware UX', 'Microcopy'],
+          proof: 'Lead designer across iPhone, Apple Watch and an ESP32 pillow. Demoed live at the Academy.',
+          color: '#1A1B3A', soft: '#C9CBFF', faint: '#25274D',
+          motif: 'timer',
+          phones: [
+            { src: 'assets/thump/Activity/Start.png', alt: 'Thump while studying: the pillow has been punched twice' },
+            { src: 'assets/thump/Summary/iPhone 17 Copy 10.png', alt: 'Thump session details: tense duration, punch frequency, recovery time and a heart rate chart' }
+          ]
+        },
+        tokekmon: {
+          tags: ['Game jam', 'Game design', 'UI design'],
+          proof: 'Game and UI designer, team of 3, 3 weeks, for Game Seed Indonesia.',
+          color: '#8A4319', soft: '#F6DCC8', faint: '#97502A',
+          scene: { src: 'assets/images/09-case-studies-3-but-i-tried-to--image.png', alt: 'Tokekmon: the player in their bedroom, with the gecko tank, bed and desk', pw: 1358, ph: 1154 }
+        }
+      };
+
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function motif(kind) {
+        if (kind === 'cal') {
+          const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+          const dates = [24, 25, 26, 27, 28, 29, 30];
+          return '<div class="motif cal" aria-hidden="true">' +
+            days.map((d) => `<span>${d}</span>`).join('') +
+            dates.map((n) => `<span${n === 26 ? ' class="today"' : ''}>${n}</span>`).join('') +
+            '</div>';
+        }
+        if (kind === 'timer') return '<div class="motif timer" aria-hidden="true" data-timer>00:00:00</div>';
+        return '';
+      }
+
+      function renderWork(p) {
+        const x = extras[p.id] || { tags: [], proof: '', color: '#16120F', soft: '#E6E1DC', faint: '#2A2522' };
+        const href = `Index.html#${encodeURIComponent(p.id)}`;
+        const tags = x.tags.length ? `<ul class="tags" aria-label="Tags">${x.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+        const proof = x.proof ? `<p class="work-proof">${esc(x.proof)}</p>` : '';
+        const play = p.playableUrl ? `<a class="work-extra" href="${esc(p.playableUrl)}" target="_blank" rel="noopener noreferrer">Play it on itch.io</a>` : '';
+        let shot = '';
+        if (x.phones) {
+          shot = x.phones.map((ph) => `<div class="pop-phone"><img class="screen" src="${esc(ph.src)}" alt="${esc(ph.alt)}" width="402" height="874" loading="lazy" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" width="460" height="960" loading="lazy" decoding="async"></div>`).join('');
+        } else if (x.scene) {
+          const m = x.scene;
+          shot = `<img class="pop-scene" src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.pw}" height="${m.ph}" loading="lazy" decoding="async">`;
+        }
+
+        return `<li class="work" data-id="${esc(p.id)}" style="--c:${x.color};--c-soft:${x.soft};--c-faint:${x.faint}">
+          <div class="work-fill" aria-hidden="true">${motif(x.motif)}</div>
+          <div class="work-head">
+            <h3 class="work-title"><a href="${href}">${esc(p.title)}<span class="vh">, read the case study</span></a></h3>
+            ${tags}
+            <p class="work-sub">${esc(p.subtitle)}</p>
+          </div>
+          <div class="work-detail">
+            <div class="work-detail-inner">
+              <div class="work-copy">
+                ${proof}
+                <p><span class="work-cta" aria-hidden="true">Read the case study <span>→</span></span>${play}</p>
+              </div>
+              <div class="work-media">${shot}</div>
+            </div>
+          </div>
+        </li>`;
+      }
+
+      const featured = ['jagakin', 'thump', 'tokekmon'];
+      if (data && Array.isArray(data.projects)) {
+        const shown = featured.map((id) => data.projects.find((p) => p.id === id)).filter(Boolean);
+        list.innerHTML = shown.map(renderWork).join('');
+        const person = data.personal || {};
+        if (person.email) {
+          document.getElementById('email-link').href = `mailto:${person.email}`;
+        }
+      } else {
+        list.innerHTML = '<li class="work"><div class="work-head"><p>Projects could not load. See them on the <a href="Index.html#work">main page</a>.</p></div></li>';
+      }
+
+      /* ---------- Nav: active section + tone over the cobalt band ---------- */
+      const nav = document.querySelector('.nav');
+      const links = [...nav.querySelectorAll('a')];
+      const sections = [...document.querySelectorAll('[data-section]')];
+      const toned = [...document.querySelectorAll('[data-tone]')];
+      const desktop = window.matchMedia('(min-width: 64em)');
+      let ticking = false;
+
+      // The intro fills the screen below the sticky top bar, so it needs the bar's real height.
+      const intro = document.getElementById('intro');
+      const topbar = document.querySelector('.topbar');
+      function fitIntro() {
+        intro.style.setProperty('--head-h', desktop.matches ? '0px' : `${topbar.offsetHeight}px`);
+      }
+
+      function update() {
+        ticking = false;
+        const line = window.innerHeight * 0.4;
+        let current = sections[0].id;
+        for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s.id;
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+        links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${current}` ? 'true' : 'false'));
+
+        const boxes = desktop.matches ? toned.map((el) => [el, el.getBoundingClientRect()]) : [];
+        links.forEach((a) => {
+          const r = a.getBoundingClientRect();
+          const mid = r.top + r.height / 2;
+          const over = boxes.find(([, b]) => b.top <= mid && b.bottom >= mid);
+          a.dataset.tone = over ? over[0].dataset.tone : '';
+        });
+      }
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => { fitIntro(); onScroll(); });
+      fitIntro();
+      update();
+
+      /* ---------- Works: the row crossing the middle of the screen opens, one at a time ---------- */
+      const rows = [...list.querySelectorAll('.work[data-id]')];
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let openRow = null, tick = 0, focusRow = null;
+
+      function runTimer(row) {
+        clearInterval(tick);
+        const el = row && row.querySelector('[data-timer]');
+        if (!el) return;
+        if (still.matches) { el.textContent = '00:00:30'; return; }
+        const t0 = Date.now();
+        const fmt = (n) => String(n).padStart(2, '0');
+        const draw = () => {
+          const s = Math.floor((Date.now() - t0) / 1000);
+          el.textContent = `${fmt(Math.floor(s / 3600))}:${fmt(Math.floor(s / 60) % 60)}:${fmt(s % 60)}`;
+        };
+        draw();
+        tick = setInterval(draw, 1000);
+      }
+
+      function setOpen(row) {
+        if (row === openRow) return;
+        openRow = row;
+        rows.forEach((r) => {
+          const on = r === row;
+          r.classList.toggle('is-open', on);
+          r.querySelector('.work-detail').inert = !on;
+        });
+        list.classList.toggle('has-open', !!row);
+        runTimer(row);
+      }
+
+      // The open row is the last one whose top has passed a line a little below the middle of the screen.
+      // Opening one row and closing the one above it roughly cancel out in height, so the choice does not flip back.
+      function pickRow() {
+        if (focusRow) return;
+        const vh = window.innerHeight;
+        const line = vh * 0.55;
+        const box = list.getBoundingClientRect();
+        if (box.bottom < vh * 0.3) { setOpen(null); return; }
+        let pick = null;
+        for (const r of rows) if (r.getBoundingClientRect().top <= line) pick = r;
+        setOpen(pick);
+      }
+      let picking = false;
+      const onPick = () => { if (!picking) { picking = true; requestAnimationFrame(() => { picking = false; pickRow(); }); } };
+      window.addEventListener('scroll', onPick, { passive: true });
+      window.addEventListener('resize', onPick);
+
+      // Keyboard: the focused row stays open while focus is inside it.
+      rows.forEach((row) => {
+        row.addEventListener('focusin', () => { focusRow = row; setOpen(row); });
+      });
+      list.addEventListener('focusout', (e) => {
+        if (list.contains(e.relatedTarget)) return;
+        focusRow = null;
+        pickRow();
+      });
+
+      // Warm the images once the list is near, so a row never opens onto a blank card.
+      const warm = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          list.querySelectorAll('.work-media img').forEach((img) => { img.loading = 'eager'; });
+          warm.disconnect();
+        }
+      }, { rootMargin: '800px 0px' });
+      warm.observe(list);
+
+      pickRow();
+
+      /* ---------- Resume dialog ---------- */
+      const dialog = document.getElementById('resume');
+      document.getElementById('resume-open').addEventListener('click', () => dialog.showModal());
+      dialog.querySelector('.resume-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    })();
+  </script>
+</body>
+</html>

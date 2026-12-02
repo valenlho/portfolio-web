@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentica Ongke (Valen), Product Designer</title>
+  <meta name="description" content="Portfolio of Valentica Ongke (Valen). Junior Product Designer specializing in mobile (iOS) and web UX/UI, with a background in culinary management, corporate insurance, and Apple Developer Academy.">
+  <meta name="author" content="Valentica Ongke">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="Valentica Ongke — Junior Product Designer">
+  <meta property="og:description" content="Hello, I'm Valen, a junior designer who learned to put customers first in kitchens and insurance, and now designs for users the same way.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/17-case-studies-but-i-tried-to-ma-image.png">
+
+  <!-- Google Fonts: Bricolage Grotesque and Instrument Sans, the same pair as the home page -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            /* Same two faces as the home page: Bricolage Grotesque for headings, Instrument Sans for everything else.
+               The old serif/mono/display slots are mapped onto them so the existing classes keep working. */
+            serif: ['"Bricolage Grotesque"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+            sans: ['"Instrument Sans"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+            mono: ['"Instrument Sans"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+            display: ['"Bricolage Grotesque"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            /* Same palette as the home page (Index4.html): warm off-white and near-black ink, no accent colour */
+            canvas: '#FAF8F5',         /* page background, matches the home page */
+            canvasMuted: '#F1EEE9',    /* a step darker, for tinted blocks */
+            surface: '#FFFFFF',        /* cards on the off-white */
+            surfaceHover: '#F5F2ED',
+            charcoal: '#141414',       /* ink */
+            muted: '#5F5E5B',          /* secondary text, 6.1:1 on the canvas */
+            subtleBorder: '#E3E0DA',   /* hairline */
+            borderHover: '#C9C5BE',
+            accent: '#141414',         /* plain: the accent is the ink itself */
+            accentHover: '#000000',
+            accentTint: '#F1EEE9',     /* neutral tint behind tags */
+            aboutBg: '#141414',        /* the about band, now ink instead of rose */
+          },
+          boxShadow: {
+            'card': '0 2px 10px -2px rgba(20, 20, 20, 0.04), 0 1px 3px -1px rgba(20, 20, 20, 0.02)',
+            'card-hover': '0 16px 32px -8px rgba(20, 20, 20, 0.10), 0 4px 12px -2px rgba(20, 20, 20, 0.04)',
+            'device': '0 24px 48px -12px rgba(20, 20, 20, 0.14), 0 2px 6px rgba(20, 20, 20, 0.04)',
+            'floating': '0 20px 40px -10px rgba(20, 20, 20, 0.22), 0 0 1px 1px rgba(20, 20, 20, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #141414;
+      font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Headings in Bricolage; italic lines switch to Instrument Sans italic, the home page's "human voice" */
+    .font-serif, .font-display { letter-spacing: -.02em; }
+    .font-serif.italic, .font-serif em, .font-serif i { font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.01em; }
+
+    /* ---------- Story case study (JagaKin): phones and the swipeable solution row ---------- */
+    .cs-phone { position: relative; width: 100%; aspect-ratio: 460 / 960; filter: drop-shadow(0 14px 24px rgba(20, 20, 20, .18)); }
+    .cs-phone img { position: absolute; display: block; }
+    /* Screen sits so the 402x874 screenshot's own island (centre 200.5, 32) lands on the frame's island (centre 230, 62 of 460x960) */
+    /* The frame hole starts ~4px above that, so a black rim fills the gap up to the bezel */
+    .cs-phone .screen { left: 4.457%; top: 2.979%; width: 91.304%; height: 95.146%; object-fit: cover; border-radius: 15% / 7%; box-shadow: 0 0 0 6px #000; background: #000; }
+    .cs-phone .frame { inset: 0; width: 100%; height: 100%; }
+    /* Story header: title, intro and facts on the left, one phone on the right.
+       On narrow screens it stacks as text, phone, facts, so the visual still comes early. */
+    .cs-top { display: grid; gap: 3rem; grid-template-areas: "text" "phone" "facts"; padding: clamp(1rem, 4vw, 3rem) 0 clamp(2rem, 6vw, 5rem); }
+    .cs-top-text { grid-area: text; }
+    .cs-top-phone { grid-area: phone; width: min(70%, 18rem); justify-self: center; }
+    .cs-top-facts { grid-area: facts; }
+    @media (min-width: 52em) {
+      .cs-top { grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); grid-template-areas: "text phone" "facts phone"; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 7vw, 6rem); row-gap: 3.5rem; align-items: start; }
+      .cs-top-phone { width: 100%; justify-self: end; }
+      .cs-top-facts { align-self: end; }
+    }
+    /* With the side menu showing, the case study title shares a top line with the "Valentica" name.
+       The menu sits 2rem (3rem from xl) from the top and the page column 4rem, and the two lines differ in size.
+       The pull-ups below put the top of the title in line with the top of the name, checked by eye at 1100px and 1440px. */
+    @media (min-width: 64rem) {
+      .cs-top { padding-top: 0; margin-top: -1.625rem; }
+    }
+    @media (min-width: 80rem) {
+      .cs-top { margin-top: -0.95rem; }
+    }
+    /* Content column: centred in the space to the right of the menu, never wider than a comfortable reading layout */
+    #app > * { max-width: 64rem; margin-inline: auto; }
+    .cs-more-shot { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
+    .cs-more:hover .cs-more-shot { transform: translateY(14%); }
+    .cs-more:hover img.cs-more-shot { transform: translate(-50%, 4%); }
+    .cs-more:focus-visible { outline: 2px solid #141414; outline-offset: 6px; border-radius: 1rem; }
+    @media (prefers-reduced-motion: reduce) { .cs-more-shot { transition: none; } }
+    /* Outcome results: big statements in a two-by-two grid, separated by hairlines, ahead of everything else in the section */
+    .cs-results { display: grid; border-top: 1px solid #141414; list-style: none; margin: 0; padding: 0; }
+    .cs-result { padding: 1.25rem 0; border-bottom: 1px solid #E3E0DA; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-weight: 500; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; color: #141414; text-wrap: balance; }
+    @media (min-width: 52em) {
+      .cs-results { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+      .cs-result { padding: 1.75rem 0; }
+    }
+    /* Solution features: tabs per group, then that group's feature cards */
+    .cs-feat { border: 1px solid #E3E0DA; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: #FFFFFF; }
+    .cs-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding: .25rem; border-radius: 999px; background: #F1EEE9; margin-bottom: 1.75rem; }
+    .cs-tabs button { min-height: 44px; border-radius: 999px; font-size: 1rem; color: #5F5E5B; transition: background-color .2s, color .2s; }
+    .cs-tabs button[aria-selected="true"] { background: #FFFFFF; color: #141414; font-weight: 600; box-shadow: 0 1px 3px rgba(20, 20, 20, .08); }
+    .cs-tabs button:hover { color: #141414; }
+    .cs-panel > p { margin-bottom: 1.25rem; }
+    .cs-cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 18rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+    .cs-cards > * { scroll-snap-align: start; }
+    @media (min-width: 52em) { .cs-cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } }
+    @media (prefers-reduced-motion: reduce) { .cs-tabs button { transition: none; } }
+    /* Screen walkthroughs in the solution cards */
+    .lp-screen { position: absolute; left: 4.457%; top: 2.979%; width: 91.304%; height: 95.146%; border-radius: 15% / 7%; box-shadow: 0 0 0 6px #000; overflow: hidden; background: #FFFFFF; }
+    .lp-screen .lp-step { position: absolute; inset: 0; opacity: 0; }
+    .lp-screen .lp-step img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .lp-screen .lp-sheet { top: auto; height: 57%; border-radius: 6% 6% 0 0 / 10% 10% 0 0; overflow: hidden; box-shadow: 0 -8px 24px rgba(20, 20, 20, .15); }
+    .lp-step.under { opacity: 1; z-index: 1; }
+    .lp-step.on { opacity: 1; z-index: 2; }
+    .lp-step.lp-sheet.on { z-index: 4; }
+    .lp-dim { position: absolute; inset: 0; z-index: 3; background: rgba(20, 20, 20, .3); opacity: 0; transition: opacity .35s; pointer-events: none; }
+    .lp-dim.on { opacity: 1; }
+    .lp-pan { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
+    .lp-cards { display: grid; align-items: end; }
+    /* Apple Watch screens come with their own rounded corners, so they sit centred in the card with no extra frame */
+    .cs-watch { width: 62%; align-self: center; margin-bottom: 2rem; filter: drop-shadow(0 14px 24px rgba(20, 20, 20, .18)); }
+    .lp-cards .lp-step { grid-area: 1 / 1; position: relative; opacity: 0; transition: opacity .4s; }
+    .lp-cards .lp-step.on { opacity: 1; }
+    .lp-cards .lp-step img { display: block; width: 100%; }
+    .lp-step.in-fade { animation: lp-fade .4s ease-out; }
+    .lp-step.in-push { animation: lp-push .45s cubic-bezier(.22, .61, .36, 1); }
+    .lp-step.in-up, .lp-step.in-sheet { animation: lp-up .45s cubic-bezier(.22, .61, .36, 1); }
+    @keyframes lp-fade { from { opacity: 0; } }
+    @keyframes lp-push { from { transform: translateX(100%); } }
+    @keyframes lp-up { from { transform: translateY(100%); } }
+    .lp-tap { position: absolute; z-index: 5; width: 14%; aspect-ratio: 1; border-radius: 50%; background: rgba(20, 20, 20, .28); border: 2px solid rgba(255, 255, 255, .95); transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+    .lp-tap.go { animation: lp-tap .6s ease-out; }
+    @keyframes lp-tap { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 35% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25); } }
+    .lp-toggle { position: absolute; right: .5rem; top: .5rem; z-index: 6; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; color: #141414; }
+    .lp-toggle svg { width: 30px; height: 30px; padding: 8px; border-radius: 999px; background: rgba(255, 255, 255, .9); box-shadow: 0 1px 3px rgba(20, 20, 20, .12); fill: currentColor; }
+    .lp-toggle .i-play { display: none; }
+    .lp-toggle[aria-pressed="true"] .i-play { display: inline; }
+    .lp-toggle[aria-pressed="true"] .i-pause { display: none; }
+    .lp-toggle:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .lp-pan, .lp-step, .lp-tap, .lp-dim { animation: none !important; transition: none !important; } }
+    /* Live scenes: built at the screenshots' 1x size, then scaled to fit */
+    .sc-fit { position: relative; align-self: flex-start; aspect-ratio: 394 / 560; }
+    .sc { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: opacity .35s; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #000; -webkit-font-smoothing: antialiased; letter-spacing: -.01em; line-height: 1.2; }
+    .sc-now, .sc-now * { transition: none !important; animation: none !important; }
+    .sc .lp-tap { z-index: 9; }
+    .sc .lp-tap.hold { opacity: .95; transform: translate(-50%, -50%) scale(.85); transition: top .3s cubic-bezier(.4, 0, .6, 1), opacity .2s; }
+    .sc-card { width: 394px; }
+    .sc-h { margin: 0; font-size: 17px; font-weight: 600; }
+    .sc-card .sc-h { padding: 0 12px 10px; }
+    .dt { background: #FFFFFF; border-radius: 22px; box-shadow: 0 1px 6px rgba(0, 0, 0, .06); overflow: hidden; }
+    .sc-card .dt { margin: 0 8px; }
+    .dt-row { position: relative; display: flex; align-items: center; height: 56px; padding: 0 22px 0 14px; }
+    .dt-row + .dt-x + .dt-row::before { content: ""; position: absolute; left: 54px; right: 0; top: 0; height: 1px; background: #E6E6EA; }
+    .dt-ic { width: 28px; height: 28px; color: #2051B9; flex: none; }
+    .dt-ic svg { width: 100%; height: 100%; }
+    .dt-lb { margin-left: 17px; font-size: 17px; display: flex; flex-direction: column; }
+    .dt-lb small { font-size: 12px; color: #2051B9; margin-top: 2px; }
+    .dt-lb small:empty { display: none; }
+    .dt-ch { margin-left: auto; width: 9px; height: 15px; color: #C4C4C7; transition: transform .3s; }
+    .dt-ch svg, .dt-mh i svg, .dt-arr svg { display: block; width: 100%; height: 100%; }
+    .dt-row.open .dt-ch { transform: rotate(90deg); }
+    .dt-x { height: 0; overflow: hidden; transition: height .4s cubic-bezier(.3, .7, .2, 1); }
+    .dt-cal { padding: 0 8px 12px; }
+    .dt-mh { display: flex; align-items: center; height: 36px; padding: 0 8px; font-size: 17px; font-weight: 600; }
+    .dt-mh [data-mh] { display: flex; align-items: center; transition: color .2s; }
+    .dt-mh i { width: 8px; height: 13px; margin-left: 7px; color: #2051B9; transition: transform .3s; }
+    .dt-arr { margin-left: auto; display: flex; gap: 30px; margin-right: 6px; transition: opacity .2s; }
+    .dt-arr i { margin: 0; width: 11px; height: 19px; }
+    .dt-cal.wm [data-mh] { color: #2051B9; }
+    .dt-cal.wm .dt-mh i { transform: rotate(90deg); }
+    .dt-cal.wm .dt-arr { opacity: 0; }
+    .dt-body { position: relative; transition: height .3s; }
+    .dt-grid { transition: opacity .25s; }
+    .dt-cal.wm .dt-grid { opacity: 0; }
+    .dt-wd, .dt-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+    .dt-wd { height: 24px; align-items: center; font-size: 13px; font-weight: 600; color: #BCBCC0; }
+    .dt-days { grid-auto-rows: 46px; font-size: 20px; }
+    .dt-days span { display: grid; place-items: center; }
+    .dt-days i { font-style: normal; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; transition: background .25s, color .25s; }
+    .dt-days .sel i { background: #E4EAF6; color: #2051B9; font-weight: 600; font-size: 22px; }
+    .wh { position: relative; height: 216px; }
+    .dt-myw { position: absolute; left: 0; right: 0; top: 50%; margin-top: -108px; opacity: 0; transition: opacity .25s; }
+    .dt-cal.wm .dt-myw { opacity: 1; }
+    .wh-band { position: absolute; top: 91px; height: 34px; border-radius: 9px; background: #F1F1F3; }
+    .wh-col { position: absolute; top: 0; height: 100%; perspective: 900px; font-size: 22px; }
+    .wh-col span { position: absolute; left: 0; right: 0; top: 91px; height: 34px; line-height: 34px; color: #8E8E93; backface-visibility: hidden; }
+    .wh-col span.on { color: #000; }
+    .dt-pop { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 17px; color: #8E8E93; }
+    .dt-pop b { font-weight: 400; }
+    .dt-pop svg { width: 10px; height: 16px; }
+    .mn { position: absolute; z-index: 8; width: 250px; padding: 8px 0; border-radius: 26px; background: rgba(250, 250, 250, .94); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 12px 40px rgba(0, 0, 0, .18), 0 0 0 .5px rgba(0, 0, 0, .06); opacity: 0; transform: scale(.2); pointer-events: none; transition: transform .4s cubic-bezier(.2, 1.15, .4, 1), opacity .2s; }
+    .mn.on { opacity: 1; transform: none; }
+    .mn span { position: relative; display: block; height: 44px; line-height: 44px; margin: 0 8px; padding-left: 38px; border-radius: 14px; font-size: 17px; font-weight: 500; transition: background .12s; }
+    .mn span.hl { background: rgba(0, 0, 0, .08); }
+    .mn svg { position: absolute; left: 14px; top: 15px; width: 15px; height: 14px; }
+    .sc-phone { width: 402px; height: 874px; background: #F2F2F7; overflow: hidden; }
+    .ti-head { position: absolute; left: 0; top: 0; width: 402px; z-index: 2; }
+    .ti-name { position: absolute; z-index: 3; left: 40px; top: 150px; width: 322px; height: 34px; line-height: 34px; text-align: center; white-space: nowrap; font-size: 20px; font-weight: 600; color: #FFFFFF; }
+    .ti-name .ph { color: rgba(255, 255, 255, .5); }
+    .ti-cnt { position: absolute; z-index: 3; right: 33px; top: 198px; font-size: 11px; color: rgba(255, 255, 255, .85); }
+    .ti-ok { position: absolute; z-index: 3; left: 342px; top: 76px; width: 42px; height: 42px; }
+    .ti-body { position: absolute; left: 0; right: 0; top: 242px; bottom: 0; overflow: hidden; }
+    .ti-scroll { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+    .sc-phone .sc-h { height: 38px; padding: 9px 16px 0; }
+    .sc-phone .dt { margin: 0 12px; }
+    .ti-below { position: relative; height: 381px; background: url("assets/jagakin/scene/ti-below.png") no-repeat top / 402px auto; }
+    .ti-notes { position: absolute; left: 25px; top: 151px; width: 352px; height: 100px; font-size: 15px; line-height: 20px; color: #000; }
+    .ti-notes .ph { font-style: italic; color: #B9B9BD; }
+    .sc .has .ph { display: none; }
+    .sc .caret { display: none; width: 2px; height: 1.1em; margin: 0 1px; vertical-align: -.18em; border-radius: 1px; background: currentColor; }
+    .ti-notes .caret { background: #2051B9; }
+    .sc .focus .caret { display: inline-block; animation: sc-blink 1s steps(1) infinite; }
+    .sc .typing .caret { animation: none; }
+    @keyframes sc-blink { 50% { opacity: 0; } }
+    .kb { position: absolute; z-index: 5; left: 0; bottom: 0; width: 402px; height: 326px; padding: 0 3px; background: #D1D3D9; transform: translateY(100%); transition: transform .38s cubic-bezier(.2, .8, .2, 1); }
+    .kb.on { transform: none; }
+    .kb-bar { height: 44px; display: flex; justify-content: space-evenly; align-items: center; }
+    .kb-bar i { width: 1px; height: 24px; background: #B6B9C0; }
+    .kb-r { display: flex; justify-content: center; gap: 6px; margin-top: 11px; }
+    .kb-bar + .kb-r { margin-top: 8px; }
+    .kb-r3 { justify-content: space-between; }
+    .kb-mid { display: flex; gap: 6px; }
+    .kb-k, .kb-f { position: relative; width: 34px; height: 42px; border-radius: 6px; background: #FFFFFF; box-shadow: 0 1px 0 #898A8D; display: grid; place-items: center; font-size: 23px; color: #000; }
+    .kb.up .kb-k { text-transform: uppercase; }
+    .kb-f { width: 44px; background: #ABB0BA; font-size: 16px; }
+    .kb-f svg { width: 22px; }
+    .kb.up .kb-sh { background: #FFFFFF; }
+    .kb.up .kb-sh path { fill: #000; }
+    .kb-w { width: 90px; }
+    .kb-sp { flex: 1; font-size: 16px; }
+    .cl-l { position: absolute; left: 0; top: 0; width: 402px; height: 874px; }
+    .cl-after { opacity: 0; }
+    .cl-after.on { opacity: 1; }
+    .cl-top { clip-path: inset(0 0 812px 0); opacity: 0; transition: opacity .45s; }
+    .cl-top.on { opacity: 1; }
+    .cl-sheet { clip-path: inset(62px 0 0 0); transform: translateY(100%); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+    .cl-det { clip-path: inset(56px 0 0 0); }
+    .cl-sheet.on { transform: none; }
+    .cl-tx { position: absolute; left: 19px; top: 146px; width: 362px; font-size: 15px; line-height: 20px; color: #000; }
+    .cl-tx .ph { font-style: italic; color: #9A9AA0; }
+    .cl-tx .caret { background: #000; }
+    .cl-ph { position: absolute; left: 21px; top: 180px; width: 320px; height: 200px; border-radius: 12px; overflow: hidden; opacity: 0; transform: scale(.92); transition: opacity .3s, transform .4s cubic-bezier(.2, 1.1, .4, 1); }
+    .cl-ph.on { opacity: 1; transform: none; }
+    .cl-ph img { width: 100%; height: 100%; object-fit: cover; }
+    .cl-ph i { position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(60, 60, 67, .55); color: #FFFFFF; display: grid; place-items: center; font-style: normal; font-size: 13px; }
+    .lk { position: absolute; width: 34px; height: 44px; margin: -22px 0 0 -17px; border-radius: 6px; font-size: 23px; }
+    .lk.p { background: #FFFFFF; }
+    .lk.up { text-transform: uppercase; }
+    .lk-sp { width: 189px; height: 43px; margin: -21.5px 0 0 -94.5px; }
+    .lk-sp.p { background: #ABB0BA; opacity: .35; }
+    .lk.p:not(.lk-sp)::after,
+    .kb-k.p:not(.kb-sp)::after { content: attr(data-k); position: absolute; left: 50%; bottom: -1px; width: 52px; height: 98px; margin-left: -26px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); font-size: 34px; line-height: 58px; text-align: center; }
+    .kb-sp.p, .kb-f.p { background: #ABB0BA; }
+    .kb-ret.p { background: #FFFFFF; }
+    .kb-ft { display: flex; justify-content: space-between; padding: 14px 22px 0; color: #50555C; }
+    .kb-ft svg { width: 27px; height: 27px; }
+
+    ::selection {
+      background: #141414;
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E3E0DA;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5F5E5B;
+    }
+
+    #floating-preview {
+      transition: opacity 0.25s ease-out;
+      will-change: transform, opacity;
+    }
+
+    /* Case study sections land below the sticky top bar on phones, with a little air on desktop */
+    [data-nav] { scroll-margin-top: 5rem; }
+    @media (min-width: 64em) { [data-nav] { scroll-margin-top: 2.5rem; } }
+    /* the scrolling section row fades out at both ends so it never butts against the name */
+    .cs-mobnav { scrollbar-width: none; padding: 0 .75rem; -webkit-mask-image: linear-gradient(to right, transparent, #000 .75rem, #000 calc(100% - .75rem), transparent); mask-image: linear-gradient(to right, transparent, #000 .75rem, #000 calc(100% - .75rem), transparent); }
+    .cs-mobnav::-webkit-scrollbar { display: none; }
+    /* Active side navigation item (Minimalist Billy Sweeney Style) */
+    .nav-item.active {
+      color: #141414 !important;
+      font-weight: 700;
+    }
+
+    /* Mobile active indicator */
+    .mobile-nav-link.active {
+      color: #141414 !important;
+      font-weight: 700;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ---------- Print / Save as PDF: A4, no margins, backgrounds kept, screen-only controls hidden ---------- */
+    @media print {
+      @page { size: A4; margin: 0; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .animate-fadeIn { animation: none !important; opacity: 1 !important; transform: none !important; }
+      #sideNav, #floating-preview, header.sticky nav, button[onclick^="navigateTo"], .cs-back { display: none !important; }
+      header.sticky { position: static !important; }
+      /* the swipeable feature row becomes a two-column grid so every card is on paper */
+      /* print: every group and every feature open, each with its own screen */
+      .cs-tabs { display: none !important; }
+      .cs-panel[hidden] { display: block !important; }
+      .cs-panel { margin-bottom: 1.5rem; }
+      .cs-cards { grid-auto-flow: row !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; overflow: visible !important; }
+      .rounded-2xl, figure, li { break-inside: avoid; }
+      h1, h2 { break-after: avoid; }
+      .cs-section { break-before: page; border-top: 0 !important; }
+      .cs-top { break-inside: avoid; grid-template-columns: minmax(0, 1fr) 13rem !important; grid-template-areas: "text phone" "facts phone" !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-charcoal min-h-screen flex flex-col relative">
+
+  <!-- FLOATING PREVIEW (Jozue Pichot Cursor Follower) -->
+  <div id="floating-preview" class="fixed pointer-events-none z-50 opacity-0 transform -translate-x-1/2 -translate-y-1/2 hidden lg:block w-80 aspect-[16/10] rounded-2xl overflow-hidden shadow-floating border-2 border-white/80 bg-surface">
+    <img id="floating-preview-img" src="" alt="Project preview" class="w-full h-full object-cover">
+  </div>
+
+  <!-- 1. DESKTOP FIXED SIDEBAR (Pure Minimalist Billy Sweeney Style) -->
+  <aside id="sideNav" class="hidden lg:flex flex-col justify-start fixed top-0 left-0 w-52 xl:w-60 h-screen p-8 xl:p-12 z-30 bg-transparent">
+    
+    <!-- Brand Name (serves as menu header & home anchor) -->
+    <div class="mb-14">
+      <a href="#intro" onclick="scrollToSection('intro', event)" data-brand class="inline-block group">
+        <span class="font-sans text-xl xl:text-2xl font-bold tracking-tight text-charcoal group-hover:text-accent transition-colors">
+          Valentica
+        </span>
+      </a>
+    </div>
+
+    <!-- Vertical Navigation (Intro, Work, About, Contact) -->
+    <nav class="space-y-4" aria-label="Page Sections">
+      <a href="#intro" onclick="scrollToSection('intro', event)" data-section="intro" class="nav-item block text-xs xl:text-sm font-medium text-muted hover:text-charcoal transition-colors active">
+        Intro
+      </a>
+      <a href="#work" onclick="scrollToSection('work', event)" data-section="work" class="nav-item block text-xs xl:text-sm font-medium text-muted hover:text-charcoal transition-colors">
+        Work
+      </a>
+      <a href="#about" onclick="scrollToSection('about', event)" data-section="about" class="nav-item block text-xs xl:text-sm font-medium text-muted hover:text-charcoal transition-colors">
+        About
+      </a>
+      <a href="#contact" onclick="scrollToSection('contact', event)" data-section="contact" class="nav-item block text-xs xl:text-sm font-medium text-muted hover:text-charcoal transition-colors">
+        Contact
+      </a>
+    </nav>
+  </aside>
+
+  <!-- 2. MOBILE TOP NAVIGATION -->
+  <header class="lg:hidden sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-subtleBorder/70 px-5 py-3.5 flex items-center justify-between">
+    <a href="#intro" onclick="scrollToSection('intro', event)" data-brand class="font-sans text-base font-bold text-charcoal">
+      Valentica
+    </a>
+    <nav class="flex items-center gap-4 text-xs font-medium text-muted">
+      <a href="#intro" onclick="scrollToSection('intro', event)" data-mobile="intro" class="mobile-nav-link hover:text-charcoal transition-colors active">Intro</a>
+      <a href="#work" onclick="scrollToSection('work', event)" data-mobile="work" class="mobile-nav-link hover:text-charcoal transition-colors">Work</a>
+      <a href="#about" onclick="scrollToSection('about', event)" data-mobile="about" class="mobile-nav-link hover:text-charcoal transition-colors">About</a>
+      <a href="#contact" onclick="scrollToSection('contact', event)" data-mobile="contact" class="mobile-nav-link hover:text-charcoal transition-colors">Contact</a>
+    </nav>
+  </header>
+
+  <!-- 3. MAIN SCROLLING CONTENT CANVAS -->
+  <main id="app" class="flex-grow min-h-screen w-full px-5 sm:px-10 py-8 sm:py-16 lg:pl-[calc(13rem+5rem)] lg:pr-16 xl:pl-[calc(15rem+7rem)] xl:pr-28">
+    <!-- Dynamic View Injected via JS -->
+  </main>
+
+  <!-- 4. RESUME MODAL -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden bg-charcoal/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface rounded-2xl border border-subtleBorder p-6 sm:p-8 max-w-md w-full shadow-2xl relative space-y-5 animate-fadeIn">
+      <button onclick="closeResumeModal()" class="absolute top-4 right-4 p-1.5 text-muted hover:text-charcoal rounded-full hover:bg-canvas transition-colors" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+
+      <div class="space-y-2">
+        <span class="font-mono text-xs text-accent uppercase tracking-wider font-semibold">Curriculum Vitae</span>
+        <h3 class="font-serif text-2xl font-medium text-charcoal">Valentica Ongke</h3>
+        <p class="text-xs text-muted leading-relaxed">
+          Product Designer with mobile (iOS/SwiftUI) and web design experience from Apple Developer Academy Indonesia.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-canvas border border-subtleBorder space-y-2.5 text-xs text-muted">
+        <div class="flex justify-between">
+          <span class="font-medium text-charcoal">Location:</span>
+          <span>Bali, Indonesia (Open to Remote)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-medium text-charcoal">Core Skills:</span>
+          <span>User Research, Figma, iOS HIG, Swift</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-medium text-charcoal">Language:</span>
+          <span>English (Professional), Indonesian (Native)</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <a href="mailto:valentica.ongke@gmail.com?subject=Product%20Design%20Inquiry%20-%20Valentica%20Ongke" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-accent hover:bg-accentHover text-white text-xs font-semibold transition-colors">
+          Email Valen
+        </a>
+        <a href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-lg border border-subtleBorder hover:bg-canvas text-charcoal text-xs font-medium transition-colors">
+          View LinkedIn ↗
+        </a>
+      </div>
+
+      <p class="text-[11px] text-center text-muted font-mono pt-1">
+        Official PDF Resume available upon inquiry.
+      </p>
+    </div>
+  </div>
+
+  <!-- 5. APPLICATION LOGIC & PORTFOLIO DATA -->
+  <script>
+    const PORTFOLIO_DATA = {
+      personal: {
+        fullName: "Valentica Ongke",
+        preferredName: "Valen",
+        role: "Junior Product Designer",
+        focus: "Mobile (iOS) & Web Product Design",
+        location: "Bali, Indonesia",
+        statusBadge: "Open to Remote & Junior Product Roles",
+        email: "valentica.ongke@gmail.com",
+        linkedin: "https://www.linkedin.com/in/valenticaongke/",
+        resumeUrl: "#resume-modal",
+        heroHeadline: "I design for moments that already feel like a lot.",
+        heroBio: "I’m Valen. With experience from Apple Developer Academy Indonesia (iOS & Swift) and prior roots in culinary operations and corporate insurance broking, I turn overwhelming, high-friction problems into calm, usable products that people can trust.",
+        quickStats: [
+          { label: "Background", value: "Apple Developer Academy" },
+          { label: "Toolkit", value: "Figma, Swift, SwiftUI, iOS HIG" },
+          { label: "Focus", value: "Mobile UX, Design Systems, Prototyping" }
+        ]
+      },
+
+      projects: [
+        {
+          id: "jagakin",
+          title: "JagaKin",
+          subtitle: "Making caregiving a shared responsibility",
+          badge: "iOS App · Apple Developer Academy",
+          summary: "A task delegation app that helps untrained family caregivers coordinate care without carrying everything themselves.",
+          coverImage: "assets/images/17-case-studies-but-i-tried-to-ma-image.png",
+          tagline: "A task delegation app that helps untrained family caregivers coordinate care without carrying everything themselves.",
+      
+          // The story told in Notion (Revision 2). buildStoryView renders this instead of the older fields below when it exists.
+          story: {
+            "intro": "JagaKin is an iOS app that helps family caregivers hand out care tasks to the rest of the family, so one person isn't carrying everything.",
+            "skills": "Research synthesis · Feature ideation · End-to-end UX",
+            "facts": [
+              { "label": "My role", "value": "Lead Designer" },
+              { "label": "Type", "value": "Course project at Apple Developer Academy" },
+              { "label": "Team", "value": "Me, Najwa Keira, Arthaz, Christopher Jonathan and Bishal" },
+              { "label": "Timeline", "value": "5 weeks" },
+              { "label": "Shipped", "value": "iOS app on TestFlight" }
+            ],
+            "did": [
+              { "lead": "Led design", "text": "from research to the shipped app, with a support designer and three programmers" },
+              { "lead": "Interviewed caregivers", "text": "with the team and turned what we heard into the two insights that changed our direction" },
+              { "lead": "Proposed the core idea", "text": "of treating care like project management, which became the base of the app" },
+              { "lead": "Ran the whiteboard sessions", "text": "with lo-fi sketches I drew, where the team shaped the flows" },
+              { "lead": "Designed the end-to-end flows:", "text": "task board, assignment, recurring tasks, care logs, patient info" },
+              { "lead": "Redesigned task ownership", "text": "after exhibition visitors pointed out initials weren't clear enough" }
+            ],
+            "outcome": [
+              { "lead": "Shipped on TestFlight", "text": "as a working iOS app" },
+              { "lead": "Demoed at the Academy exhibition", "text": "where visitors tried the app themselves" },
+              { "lead": "Understood with little explanation", "text": "by visitors and by Dana, one of the caregivers we interviewed" }
+            ],
+            "hero": {
+              "src": "assets/jagakin-solution/board.png",
+              "alt": "JagaKin timeline: the family at the top and the day's tasks, each with who owns it"
+            },
+            "sections": [
+              {
+                "label": "Context",
+                "heading": "We thought caregivers needed to learn how to care. We were wrong.",
+                "paragraphs": [
+                  "Imagine suddenly becoming responsible for caring for someone you love.",
+                  "You're learning medication schedules, managing daily routines, answering questions from family members, and watching someone close to you become more and more unwell.",
+                  "It's a lot to handle, especially when you've never been a caregiver before.",
+                  "Our first assumption was that these caregivers needed better guidance on how to give physical care. We thought an educational app would help them feel more prepared.",
+                  "Then we spoke with actual caregivers, and found something different."
+                ]
+              },
+              {
+                "label": "Investigation",
+                "heading": "The biggest burden wasn't the caregiving. It was carrying it alone.",
+                "paragraphs": [
+                  "Our mentors recommended interviews as our main research method, and through the process I understood why it was the right one. The whole team took part in the interviews; I ran mine with Lenny. We spoke with two groups, and talking to both showed us how caregiving changes depending on someone's experience and responsibilities."
+                ],
+                "participants": [
+                  {
+                    "name": "Caca*",
+                    "role": "Hospital caregiver, Japan",
+                    "text": "Worked within an established system of schedules, instructions and evaluations. Her main challenge was the language barrier."
+                  },
+                  {
+                    "name": "Rena, Sekar and Putri*",
+                    "role": "Untrained family caregivers",
+                    "text": "Faced emotional exhaustion, family disagreements, uncooperative patients and the pressure of managing everything alone."
+                  }
+                ],
+                "footnote": "*Names are pseudonyms.",
+                "insights": [
+                  {
+                    "label": "Insight 01",
+                    "title": "They didn't need another caregiving lesson. They needed someone to share the responsibility.",
+                    "text": "Nurses could teach the physical techniques. The harder part was the emotional weight of watching a loved one decline while managing everything alone."
+                  },
+                  {
+                    "label": "Insight 02",
+                    "title": "Asking for help was another task on the caregiver's to-do list.",
+                    "text": "Delegating meant explaining what needed to be done, how to do it and when. Even when others were willing to help, the primary caregiver still had to manage everything."
+                  }
+                ]
+              },
+              {
+                "label": "Approach",
+                "heading": "Running care like a small project",
+                "paragraphs": [
+                  "Sharing responsibility reminded me of project management: one person sets up the work and everyone else picks up their part. I pitched that to the team, and it became the base of the app.",
+                  "The primary caregiver stays in charge, setting up and assigning tasks, while other family members contribute through a shared system. The idea was never to take control away from the primary caregiver. It was to make that responsibility easier to share.",
+                  "These are the four principles I set for the team before we designed anything:"
+                ],
+                "notes": [
+                  {
+                    "n": "01",
+                    "title": "Make responsibilities visible",
+                    "text": "Everyone should know what needs to be done and who's responsible, without constantly asking the primary caregiver."
+                  },
+                  {
+                    "n": "02",
+                    "title": "Keep the primary caregiver in control",
+                    "text": "Let them organise and delegate care, while others take ownership of the tasks assigned to them."
+                  },
+                  {
+                    "n": "03",
+                    "title": "Keep important information accessible",
+                    "text": "Give everyone access to patient information and care records, so the primary caregiver doesn't have to explain the same thing again and again."
+                  },
+                  {
+                    "n": "04",
+                    "title": "Design for iOS from the start",
+                    "text": "Aside from, well, coming from Apple Developer Academy where we design iOS apps, we chose native iOS patterns because caregivers shouldn't have to learn an unfamiliar interface while already dealing with an overwhelming situation. Familiar interactions make it easier to get started."
+                  }
+                ]
+              },
+              {
+                "label": "Process",
+                "heading": "From whiteboard to flows",
+                "paragraphs": [
+                  "I sketched the first lo-fi screens on the whiteboard and used them to run our design sessions. I set what we'd discuss each round and which parts needed detail before the programmers could start, so the team spent its time on decisions instead of redrawing screens."
+                ],
+                "sketches": [
+                  {
+                    "src": "assets/images/41-jagakin-lofi-make-task-board.webp",
+                    "alt": "Whiteboard sketch of a day timeline with time slots and a task detail sheet",
+                    "caption": "First take on making a task: a timeline of the day with time slots, opening into a task detail sheet."
+                  },
+                  {
+                    "src": "assets/images/39-jagakin-lofi-task-list.png",
+                    "alt": "Whiteboard sketch of the task list with All Task and My Task tabs and initials on each task",
+                    "caption": "Splitting “All Task” and “My Task” so each helper sees their own work first."
+                  },
+                  {
+                    "src": "assets/images/40-jagakin-lofi-create-assign.webp",
+                    "alt": "Whiteboard sketches of creating a task, picking a time, assigning a person, a profile and contacts",
+                    "caption": "Creating a task: time, who it's assigned to, instructions, and a photo attachment, so nobody has to ask “which one?”",
+                    "wide": true
+                  }
+                ]
+              },
+              {
+                "label": "The solution",
+                "heading": "Making caregiving easier to coordinate",
+                "paragraphs": [
+                  "I designed the core flows and set the visual direction. Keira designed the care log screen, which I then refined, and the programmers built the app in SwiftUI."
+                ],
+                "groupTitles": { "Coordinate": "Share the workload" },
+                "features": [
+                  {
+                    "cat": "Coordinate",
+                    "title": "Shared task board",
+                    "what": "Gives everyone a shared view of tasks, their status and who's responsible.",
+                    "why": "Family members don't have to keep asking the primary caregiver for updates.",
+                    "phone": true,
+                    "alt": "Walkthrough: the board fills with the day's tasks, a tap on Sri Wahyuni shows only her tasks, then the calendar opens",
+                    "loop": [{"src": "assets/jagakin/Task Board/1.png", "hold": 1400}, {"src": "assets/jagakin/Task Board/2.png.png", "hold": 1800, "tap": [14, 28]}, {"src": "assets/jagakin/Task Board/3.png", "hold": 2000, "tap": [22, 10]}, {"src": "assets/jagakin/Task Board/Calendar Pop up after 26 may 2026 is clicked.png", "t": "sheet", "hold": 2200}]
+                  },
+                  {
+                    "cat": "Coordinate",
+                    "title": "Task assignment",
+                    "what": "Lets the primary caregiver create tasks and assign them to other caregivers.",
+                    "why": "Keeps the primary caregiver in control while making it easier for others to help.",
+                    "phone": false,
+                    "alt": "Walkthrough: Assign Task is switched on, Aninda Putri Prasetyo is picked as primary and Bambang Prasetyo as backup",
+                    "loop": [{"src": "assets/jagakin/Add Task/Assign family 1.png", "hold": 1400, "tap": [39, 37]}, {"src": "assets/jagakin/Add Task/Assign family 2.png", "hold": 1400, "tap": [62, 77]}, {"src": "assets/jagakin/Add Task/Assign family 3.png", "hold": 2200}]
+                  },
+                  {
+                    "cat": "Coordinate",
+                    "title": "Notifications and reminders",
+                    "what": "Tells the primary caregiver when a task is accepted and reminds the others of their tasks.",
+                    "why": "Everyone stays informed, and assigned tasks don't get forgotten.",
+                    "phone": true,
+                    "alt": "Walkthrough: the inbox icon opens five task requests, Accept All clears them",
+                    "loop": [{"src": "assets/jagakin/Task Board/2.png.png", "hold": 1400, "tap": [75, 10]}, {"src": "assets/jagakin/Inbox Page/1.png", "t": "push", "hold": 1800, "tap": [79, 23]}, {"src": "assets/jagakin/Inbox Page/2.png", "hold": 2000}]
+                  },
+                  {
+                    "cat": "Simplify",
+                    "title": "Repeatable tasks",
+                    "what": "Schedules daily routines, like medication and feeding, automatically.",
+                    "why": "Cuts the manual input for tasks that happen every day.",
+                    "phone": false,
+                    "alt": "Walkthrough: the month wheel is turned to June, the 1st is picked, the time wheels are turned to 07:30, then Recurring is set to Every Day from a pop-up menu",
+                    "scene": "recurring"
+                  },
+                  {
+                    "cat": "Simplify",
+                    "title": "Task instructions",
+                    "what": "Lets the primary caregiver add details so others know exactly how to do a task.",
+                    "why": "Cuts the repeated explaining that comes with delegating.",
+                    "phone": true,
+                    "alt": "Walkthrough: Going to hospital is typed as the task name, 26 May is picked, the time wheels are turned to 1 PM, notes are typed, then the task is saved",
+                    "scene": "addtask"
+                  },
+                  {
+                    "cat": "Keep track",
+                    "title": "Care logs",
+                    "what": "Records completed tasks and caregiving activities.",
+                    "why": "Important information gets written down instead of living in the primary caregiver's memory.",
+                    "phone": true,
+                    "alt": "Walkthrough: Nana is feeling better is typed as a new log, a photo of Nirmala is added from the gallery, the update is posted to the feed and opened",
+                    "scene": "carelog"
+                  },
+                  {
+                    "cat": "Keep track",
+                    "title": "Medical information hub",
+                    "what": "Stores patient information in one place for the whole caregiving group.",
+                    "why": "Nobody has to explain the patient's condition to each family member separately.",
+                    "phone": true,
+                    "alt": "Walkthrough: Profile opens Patient Details with allergies, health profile and basic information",
+                    "loop": [{"src": "assets/jagakin/Settings Page/Profile Settings.png", "hold": 1500, "tap": [32, 39]}, {"src": "assets/jagakin/Settings Page/Patient Details when clicked.png", "t": "push", "hold": 2600}]
+                  }
+                ]
+              },
+              {
+                "label": "Outcome",
+                "heading": "From conversations with caregivers to a working product",
+                "image": {
+                  "src": "assets/images/19-case-studies-but-i-tried-to-ma-whatsapp-image-2026-06-13-at-13-57-53.jpeg",
+                  "alt": "The JagaKin team at the Apple Developer Academy exhibition"
+                },
+                "paragraphs": [
+                  "We presented JagaKin at our Apple Developer Academy exhibition, where visitors could try the app themselves.",
+                  "The feedback was encouraging. Visitors found the app simple and easy to understand, with little explanation needed.",
+                  "Dana*, one of the caregivers we interviewed, also tried the final product and found it easy to understand. It meant a lot to see someone who had shaped our research recognise the value of what we built."
+                ],
+                "listTitle": "Project outcome",
+                "list": [
+                  "Working iOS app on TestFlight.",
+                  "Presented and tested at the Academy exhibition.",
+                  "Positive feedback from visitors on how simple and easy to understand it was.",
+                  "Insights from our interviews turned into a practical coordination tool."
+                ],
+                "after": [
+                  "Since this was an Academy project, we didn't have post-launch metrics or a way to measure its long-term effect on caregiver burnout.",
+                  "What we hoped for was to help primary caregivers share responsibilities more easily, giving them more room to focus on the person they care for. JagaKin isn't meant to replace WhatsApp. Families still chat there; JagaKin holds the tasks and records that get lost in a group chat."
+                ]
+              },
+              {
+                "label": "Reflection",
+                "heading": "Designing with reasons, not just instinct.",
+                "paragraphs": [
+                  "One of the biggest things I learned from JagaKin is that every design decision should have a reason behind it.",
+                  "Before this project, I often changed things based on instinct or what looked cleaner. Through research, testing and iteration, I learned to connect those decisions back to what users actually needed.",
+                  "The biggest example was our change in direction. We started out wanting to teach caregivers how to give care, but research showed that what they really needed was a way to share the responsibility.",
+                  "Leading the design also meant leading the conversation. I ran our lo-fi sessions and decided what we needed to agree on and what could wait. I kept coming back to the same question: does this information need to be here? That's how the settings screen got trimmed to what caregivers actually use.",
+                  "I also got feedback from Mohamed Samir, a member of Apple's Human Interface Guidelines team. He suggested preloaded task templates, so a new caregiver doesn't start from an empty board. That's the next thing I'd like to explore, because setting everything up by hand is the heaviest part of the app today."
+                ]
+              },
+              {
+                "label": "Challenges",
+                "heading": "Good ideas didn't always translate into clear interfaces.",
+                "compares": [
+                  {
+                    "title": "Task ownership",
+                    "text": "Early on, each task showed the assignee's initial. You can see it in my first whiteboard sketches: just an A, a B or an S in a circle. At the exhibition, visitors pointed out a problem we hadn't caught: families often share a surname, so initials can differ by a single letter, and it gets hard to tell who owns a task at a glance. I made the call to switch to photos and full names, because a face is faster to recognise than a letter.",
+                    "before": {
+                      "src": "assets/jagakin/ownership-before.png",
+                      "label": "Before: initials only"
+                    },
+                    "after": {
+                      "src": "assets/jagakin/ownership-after.png",
+                      "label": "After: photos and full names"
+                    }
+                  },
+                  {
+                    "title": "The add button",
+                    "text": "At first, the plus button sat at the bottom next to the tab bar, following the action button beside search in the App Store. After feedback from our design mentor, we moved it to the top right.",
+                    "before": {
+                      "src": "assets/jagakin/ownership-after.png",
+                      "label": "Before: plus button at the bottom, next to the tab bar"
+                    },
+                    "after": {
+                      "src": "assets/jagakin-solution/board.png",
+                      "label": "After: plus button at the top right"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+
+          snapshot: {
+            role: "Designer (Research synthesis, feature ideation, end-to-end UX)",
+            team: "5 (1 Lead Designer, 1 Support Designer/Programmer, 3 Programmers)",
+            timeline: "6 Weeks (May – June 2026)",
+            platform: "iOS (Tested on TestFlight & exhibited)",
+            tools: "Figma, Sketch, Swift/SwiftUI, Apple Human Interface Guidelines"
+          },
+
+          problem: {
+            hook: "Imagine suddenly becoming responsible for caring for someone you love.",
+            description: "You're learning medication schedules, managing daily doctor routines, answering endless questions from relatives, and watching someone close to you become increasingly unwell. It's overwhelming, especially when you've never been a caregiver before.",
+            initialAssumption: "Our initial team assumption was that untrained caregivers were struggling because they lacked medical skills; we thought an educational tutorial app would help them feel prepared.",
+            pivotQuote: "Speaking directly with real caregivers completely dismantled that assumption. They didn't need another instruction manual; they were drowning in coordination."
+          },
+
+          research: {
+            methodology: "Semi-structured qualitative interviews with two distinct groups to compare systematic vs. informal caregiving routines.",
+            participants: [
+              {
+                group: "Professional Caregiver",
+                name: "Caca (Hospital caregiver in Japan)",
+                insight: "Employed systematic schedule boards and handover logs. Her primary friction was language barriers—not care routines. Structure and emotional boundaries kept her from burning out."
+              },
+              {
+                group: "Untrained Family Caregivers",
+                name: "Rena, Sekar, and Putri (Family caregivers)",
+                insight: "Felt isolated, guilty asking for help, and overwhelmed by being the single information bottleneck for the entire family."
+              }
+            ],
+            emotionalPains: [
+              "Anticipatory guilt: constantly feeling like they aren't doing enough.",
+              "Bottleneck syndrome: becoming the only person who knows medication dosages, doctors' notes, and schedules.",
+              "The delegation dilemma: asking family for help felt like a chore in itself because explaining what, how, and when took more effort than doing it alone."
+            ],
+            coreInsight: "What breaks family caregivers isn't the physical care—it is carrying the invisible emotional weight alone. JagaKin needed to transform the primary caregiver into a supported 'project manager' of family care."
+          },
+
+          keyDecisions: [
+            {
+              decision: "Initial Only vs. Full Name & Avatar for Task Ownership",
+              why: "Early wireframes showed task assignees as single-letter avatars ('A' for Ashley). During user testing, caregivers found this ambiguous and cold. We redesigned it to display prominent avatars with full names, reducing confusion and building positive accountability.",
+              beforeImage: "assets/images/20-case-studies-but-i-tried-to-ma-image.png",
+              afterImage: "assets/images/21-case-studies-but-i-tried-to-ma-image.png",
+              beforeLabel: "Early Prototype: Initials only (ambiguous)",
+              afterLabel: "Final Iteration: Full names and profile photos"
+            },
+            {
+              decision: "Segmented Sheet vs. Native iOS Daily Timeline",
+              why: "An early layout tried to cram task assignment into complex segmented sheets. Feedback from Apple mentors and HIG reviewers prompted a shift to native iOS timeline cards and familiar sheet gestures, ensuring stressed caregivers don't have to learn a complex new mental model.",
+              beforeLabel: "Discarded: Multi-step nested sheets",
+              afterLabel: "Adopted: Native iOS timeline cards with swipe actions"
+            },
+            {
+              decision: "Pivoting from 'How to Care' to 'How to Share'",
+              why: "We killed our initial educational feature set. Training videos and symptom guides already exist from hospitals; what families lacked was a shared operating rhythm to distribute daily chores asynchronously."
+            }
+          ],
+
+          finalDesign: {
+            headline: "A calm, native iOS experience built for micro-delegation",
+            features: [
+              {
+                title: "Shared Daily Timeline & Task Board",
+                desc: "Visualizes the patient's day in chronological blocks. Family members claim open slots (e.g., '10 AM Physio walk') in one tap.",
+                image: "assets/images/26-case-studies-but-i-tried-to-ma-image.png"
+              },
+              {
+                title: "Clear Task Ownership & Instructions",
+                desc: "Primary caregivers assign recurring tasks with attached guidelines, removing the friction of repetitive WhatsApp explanations.",
+                image: "assets/images/27-case-studies-but-i-tried-to-ma-image.png"
+              },
+              {
+                title: "Repeatable Schedules & Care Logs",
+                desc: "Recurring medication and meal schedules that keep history accessible so everyone knows when pills were administered.",
+                image: "assets/images/28-case-studies-but-i-tried-to-ma-image.png"
+              },
+              {
+                title: "Medical Hub & Emergency Reference",
+                desc: "All doctor contacts, allergy notes, and insurance details stored in one structured place accessible to all approved family members.",
+                image: "assets/images/30-case-studies-but-i-tried-to-ma-image.png"
+              }
+            ]
+          },
+
+          results: {
+            testing: "Tested on TestFlight with cohort peers and real family caregivers at the Apple Developer Academy Exhibition.",
+            findings: "Visitors and participants immediately grasped the timeline metaphor with zero onboarding explanation. One research participant noted: 'Seeing who is doing what removes the awkwardness of asking.'",
+            metricsToTrack: "If shipped to production: (1) % of tasks delegated to secondary caregivers, (2) caregiver-reported stress levels over 30 days, (3) retention of weekly family coordination routines.",
+            reflection: "Coming from culinary and insurance, I was used to putting customers first. JagaKin taught me how to apply that empathy systematically: listening to research, ruthlessly killing my own initial assumptions, and designing with developer constraints."
+          },
+
+          collaboration: {
+            title: "Working with iOS Developers",
+            notes: "As lead designer alongside 3 iOS engineers, I translated design components into Swift-friendly modular tokens and native iOS HIG components (SF Symbols, native sheets, standard navigation controllers). When engineering hit constraints on custom timeline rendering, we collaboratively adapted standard UICollectionViews to ship a responsive build on TestFlight on time."
+          }
+        },
+
+        {
+          id: "thump",
+          title: "Thump",
+          subtitle: "A pillow to punch when things get a little too much",
+          badge: "iOS & watchOS + ESP32 IoT · Apple Developer Academy",
+          summary: "A smart pillow and Apple Watch companion for sedentary workers that notices physical tension and provides a safe, physical release—without making unverified medical diagnoses.",
+          coverImage: "assets/images/03-case-studies-2-but-i-tried-to--db3e04eb-6ab1-4e19-81f4-add2da98aae6.png",
+          hardwareImage: "assets/images/05-case-studies-2-but-i-tried-to--img-4774.jpg",
+          tagline: "Notice, not diagnose: transforming sedentary tension into physical release.",
+
+          // The story told in Notion (Revision 2), rendered by buildStoryView like JagaKin.
+          story: {
+            "intro": "Thump is a smart pillow and Apple Watch companion for people who need to let the tension out.",
+            "facts": [
+              { "label": "My role", "value": "Lead Designer" },
+              { "label": "Type", "value": "Tech & Framework Challenge at Apple Developer Academy" },
+              { "label": "Team", "value": "5 people" },
+              { "label": "Skills", "value": "UI/UX design, research synthesis, designing for iPhone and Apple Watch" },
+              { "label": "Built", "value": "Working prototype: Apple Watch, iPhone and an ESP32 smart pillow" }
+            ],
+            "did": [
+              { "lead": "Designed for two devices,", "text": "iPhone and Apple Watch, plus the pillow they connect to" },
+              { "lead": "Worked closely with the developers", "text": "to understand the heart rate data and its limitations" },
+              { "lead": "Set four things to keep in mind", "text": "before designing, starting with careful wording" },
+              { "lead": "Revised the tracking screen", "text": "so the punch counter and timer sit at the centre" },
+              { "lead": "Simplified the summary graph", "text": "into a session detail sheet with a clearer heart rate chart" }
+            ],
+            "outcome": [
+              { "lead": "Working prototype", "text": "connecting Apple Watch, iPhone and a custom ESP32 smart pillow" },
+              { "lead": "Complete session flow", "text": "with punch and recovery tracking, running in the background" },
+              { "lead": "Demonstrated", "text": "at the Apple Developer Academy challenge" }
+            ],
+            "hero": {
+              "src": "assets/thump/Activity/Start.png",
+              "alt": "Thump tracking a studying session: 2 times pillow punched, a timer at 01:00:10 and a pause button"
+            },
+            "sections": [
+              {
+                "label": "Context",
+                "heading": "We wanted to help people release stress. But first, we needed to know when they were stressed.",
+                "image": {
+                  "src": "assets/images/05-case-studies-2-but-i-tried-to--img-4774-web.jpg",
+                  "alt": "The pillow: a smiling plush slice of toast with little brown legs",
+                  "small": true
+                },
+                "paragraphs": [
+                  "For Apple's Tech & Framework Challenge, our team wanted to explore IoT and native Apple frameworks.",
+                  "We were curious about connecting an Apple Watch to a physical device, so we started exploring what we could build with Core Bluetooth and HealthKit.",
+                  "After exploring a few ideas, we landed on a rather unusual one: a pillow that people could punch to release tension.",
+                  "The idea was simple. When someone was experiencing stress, the iPhone and Apple Watch would send a notification and invite them to let it out.",
+                  "But how would we know when someone was stressed in the first place?"
+                ]
+              },
+              {
+                "label": "Investigation",
+                "heading": "Turns out, heart rate doesn't tell the whole story.",
+                "paragraphs": [
+                  "Our initial idea was to use Heart Rate Variability (HRV) from HealthKit to detect stress. We thought that physiological data could help us understand when someone was experiencing stress.",
+                  "However, after doing some research and testing our implementation, we realised it wasn't that simple."
+                ],
+                "insights": [
+                  {
+                    "label": "Finding 01",
+                    "title": "A high heart rate doesn't necessarily mean someone is stressed.",
+                    "text": "During testing, we found that walking up the stairs could produce a heart rate spike similar to what we initially read as stress. So heart rate alone wasn't enough to tell us how someone was feeling."
+                  },
+                  {
+                    "label": "Finding 02",
+                    "title": "We probably shouldn't tell people how they're feeling.",
+                    "text": "Calling someone stressed based on physiological readings could actually make them more anxious. Besides, we weren't health professionals. We could observe their physiological data, but we couldn't diagnose their emotional state."
+                  }
+                ]
+              },
+              {
+                "label": "Approach",
+                "heading": "Maybe we didn't need to know how someone felt after all.",
+                "paragraphs": [
+                  "This made us rethink what we wanted Thump to do. Instead of trying to detect stress, we decided to focus on noticing possible tension episodes.",
+                  "This became the principle behind Thump:",
+                  "<span class=\"block font-serif text-3xl sm:text-4xl font-medium text-charcoal py-2\">Notice, not diagnose.</span>",
+                  "We wanted Thump to help users notice what was happening without telling them how they should feel.",
+                  "There were a few things I kept in mind when designing the experience:"
+                ],
+                "notes": [
+                  {
+                    "n": "01",
+                    "title": "Be careful with our wording",
+                    "text": "We should describe what the app observes rather than label users as stressed."
+                  },
+                  {
+                    "n": "02",
+                    "title": "Work with what the technology can do",
+                    "text": "The devices worked best when users were stationary, so we focused on activities such as studying, coding and gaming."
+                  },
+                  {
+                    "n": "03",
+                    "title": "Make the device connections easy to understand",
+                    "text": "Since the experience involved an Apple Watch, iPhone and pillow, users needed to know what was connected and what was happening."
+                  },
+                  {
+                    "n": "04",
+                    "title": "Don't make health claims",
+                    "text": "We're not health professionals, so the app shouldn't present its readings as medical conclusions."
+                  }
+                ]
+              },
+              {
+                "label": "The solution",
+                "heading": "Three devices working together to help users let it out.",
+                "features": [
+                  {
+                    "cat": "Recognise",
+                    "title": "Possible tension detection",
+                    "what": "Uses elevated heart rate while stationary, compared with the user's resting heart rate, to flag a possible tension episode.",
+                    "why": "Helps users notice possible tension without claiming to know how they feel.",
+                    "watch": true,
+                    "src": "assets/thump/Apple Watch - Notification/Series 11 46mm Copy 7@2x.png",
+                    "alt": "Apple Watch notification: Possible Tension Detected. Try to smash the pillow to release your tension"
+                  },
+                  {
+                    "cat": "Recognise",
+                    "title": "Activity status indicator",
+                    "what": "Shows whether the app is listening, paused, detecting possible tension or disconnected.",
+                    "why": "Helps users understand what's happening across the connected devices.",
+                    "phone": true,
+                    "alt": "The heart indicator changing state: purple while quietly paying attention, grey when paused, orange when possible tension is detected",
+                    "loop": [{"src": "assets/thump/Activity/Start.png", "hold": 1800}, {"src": "assets/thump/Activity/Pause tracking.png", "hold": 1800}, {"src": "assets/thump/Activity/During tracking, but tense detected.png", "hold": 2200}]
+                  },
+                  {
+                    "cat": "Release",
+                    "title": "Tension relief session",
+                    "what": "Invites users to punch the pillow while the sensor measures the impact.",
+                    "why": "Gives users a physical way to release tension.",
+                    "phone": true,
+                    "alt": "Walkthrough: Studying is picked from the activity list, then the tracking screen counts 2 times pillow punched",
+                    "loop": [{"src": "assets/thump/Activity/Choose activity screen.png", "hold": 1600, "tap": [88, 30]}, {"src": "assets/thump/Activity/Start.png", "t": "push", "hold": 2400}]
+                  },
+                  {
+                    "cat": "Release",
+                    "title": "Session tracking",
+                    "what": "Records punch activity and how long it takes for the user's heart rate to recover.",
+                    "why": "Gives users a record of each session.",
+                    "watch": true,
+                    "alt": "Walkthrough on Apple Watch: 2 times pillow punched over 00:30, then the session is paused",
+                    "loop": [{"src": "assets/thump/Apple Watch - Main Screen/4.png", "hold": 1800, "tap": [71, 82]}, {"src": "assets/thump/Apple Watch - Session Active/Series 11 46mm Copy@2x.png", "hold": 2200}]
+                  },
+                  {
+                    "cat": "Keep track",
+                    "title": "Activity summary",
+                    "what": "Brings together activity, punch count, tense duration and average recovery time.",
+                    "why": "Helps users become more aware of when possible tension episodes happen during their activities.",
+                    "phone": true,
+                    "src": "assets/thump/Summary/iPhone 17 Copy 08.png",
+                    "alt": "Sessions summary filtered by day, with tensest activity, total punches, tense duration, average recovery time and history"
+                  },
+                  {
+                    "cat": "Keep track",
+                    "title": "Session details",
+                    "what": "Shows more information about an individual session, including its heart rate chart.",
+                    "why": "Lets users explore their own records and decide what they want to take away from them.",
+                    "phone": true,
+                    "alt": "Walkthrough: a Gaming session with its details, then the session detail sheet with a heart rate chart against the resting heart rate",
+                    "loop": [{"src": "assets/thump/Summary/iPhone 17 Copy 09.png", "hold": 2000}, {"src": "assets/thump/Summary/iPhone 17 Copy 10.png", "t": "up", "hold": 2600}]
+                  }
+                ]
+              },
+              {
+                "label": "Outcome",
+                "heading": "From exploring frameworks to building something we could actually use.",
+                "image": {
+                  "src": "assets/images/06-case-studies-2-but-i-tried-to--photo-2026-07-11-09-55-26.jpg",
+                  "alt": "The Thump team holding cards next to the Thump screens at the Apple Developer Academy challenge"
+                },
+                "paragraphs": [
+                  "We managed to build a working prototype connecting the Apple Watch, iPhone and custom smart pillow.",
+                  "The Apple Watch detects a possible tension episode, the iPhone triggers the pillow, and users can start a session by punching it. The sensor measures the impact, and the data returns to the app for session and recovery tracking.",
+                  "The experience also worked in the background.",
+                  "Other learners who tried the prototype found punching the pillow fun. One thing they wished for was the ability to use Thump during activities involving movement, rather than only stationary activities."
+                ],
+                "listTitle": "Project outcome",
+                "list": [
+                  "Working prototype connecting Apple Watch, iPhone and a custom ESP32 smart pillow.",
+                  "Core Bluetooth integration between the iPhone and pillow.",
+                  "Complete session flow with punch and recovery tracking.",
+                  "Demonstrated at the Apple Developer Academy challenge."
+                ],
+                "after": [
+                  "Since this was an Academy challenge, we didn't have post-launch metrics to measure its actual impact on users."
+                ]
+              },
+              {
+                "label": "Reflection",
+                "heading": "Sometimes, knowing what not to design is just as important.",
+                "paragraphs": [
+                  "One of the biggest things I learned from Thump was that I couldn't design an experience based only on what we wanted the technology to do. I needed to understand what it could actually do.",
+                  "Working closely with the developers helped me understand the data and its limitations. It also changed how I approached the interface, especially when deciding what information to show and how to communicate it.",
+                  "I also learned how much a single word can change the way someone perceives an experience. We initially wanted to detect stress, but eventually realised that simply noticing possible tension was a more responsible approach.",
+                  "If I were to continue working on Thump, I'd like to make the experience friendlier and warmer while keeping it professional. I'd also want to test the wording and visual indicators with actual users, and explore how Thump could support activities involving movement."
+                ]
+              },
+              {
+                "label": "Challenges",
+                "heading": "Not everything looked right on the first try.",
+                "compares": [
+                  {
+                    "title": "The tracking screen was a little too attention-grabbing.",
+                    "text": "Our first version gave too much emphasis to the main button. I felt it distracted from the actual tracking experience, so I revised the layout to make the punch counter and timer more central.",
+                    "before": {
+                      "src": "assets/thump/before-tracking.png",
+                      "label": "Before: a large play button in the middle"
+                    },
+                    "after": {
+                      "src": "assets/thump/Activity/Start.png",
+                      "label": "After: the punch counter and timer lead"
+                    }
+                  },
+                  {
+                    "title": "The summary graph was a little too much.",
+                    "text": "The initial graph had too many dots and lines, making it difficult to understand at a glance. I simplified it into a session detail sheet with a clearer heart rate chart.",
+                    "before": {
+                      "src": "assets/thump/before-summary.png",
+                      "label": "Before: a summary graph full of dots and lines"
+                    },
+                    "after": {
+                      "src": "assets/thump/Summary/iPhone 17 Copy 10.png",
+                      "label": "After: a session detail sheet with one heart rate chart"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          
+          snapshot: {
+            role: "Lead Product Designer (Hardware UX, microcopy, watchOS & iOS interface design)",
+            team: "5 (Cross-functional iOS & IoT team)",
+            timeline: "Tech & Framework Challenge (July 2026)",
+            platform: "iPhone, Apple Watch, ESP32 Custom Hardware",
+            tools: "HealthKit, Core Bluetooth, SF Pro / SF Pro Rounded, Figma"
+          },
+
+          problem: {
+            hook: "Most wellness apps push slow breathing and meditation. Sometimes, you just need to punch something.",
+            description: "During intense coding and design sprints, stress builds up physically. When tension strikes while sitting at your desk, calm breathing prompts can feel frustratingly passive.",
+            initialAssumption: "We initially aimed to use Heart Rate Variability (HRV) to 'diagnose stress' and sound an alert.",
+            pivotQuote: "We learned heart rate alone cannot diagnose clinical stress—walking up stairs or drinking coffee spikes your pulse. Telling a user they are 'stressed' can trigger anxiety. We shifted to: Notice, don't diagnose."
+          },
+
+          research: {
+            methodology: "Framework feasibility testing with HealthKit, desk research on physiological indicators, and rapid sensory prototyping with ESP32 sensor hardware.",
+            participants: [
+              {
+                group: "Sedentary Knowledge Workers",
+                name: "Academy learners & developers",
+                insight: "Reported that passive meditation apps felt condescending when in high-pressure crunch mode. A physical tactile release provided instant catharsis."
+              }
+            ],
+            emotionalPains: [
+              "Physical restlessness accumulated during multi-hour sedentary computer work.",
+              "Frustration with preachy wellness notifications.",
+              "Anxiety provoked by medicalized alert copy ('High Stress Detected!')."
+            ],
+            coreInsight: "Respect the boundary of medical claims. The software can only observe data (stationary elevated pulse) and offer a physical outlet (the punchable toast pillow)."
+          },
+
+          keyDecisions: [
+            {
+              decision: "Strict Microcopy: 'Possible Tension' vs. 'Stress Diagnosis'",
+              why: "We audited all interface copy to avoid diagnostic medical claims. The app uses 'Possible tension episode' and 'Resting recovery' instead of 'High Stress'. This keeps the app ethical, calming, and medically responsible.",
+              beforeLabel: "Discarded: 'Warning: High Stress Spike Detected'",
+              afterLabel: "Adopted: 'Noticing higher tension while seated'"
+            },
+            {
+              decision: "Simplifying the Tracking Screen & Metric Overload",
+              why: "Our first summary graph was cluttered with raw ECG-like dots and complex axes that confused users. We replaced it with a bold, legible session counter: punch count and heart rate recovery time.",
+              beforeImage: "assets/images/08-case-studies-2-but-i-tried-to--image.png",
+              afterImage: "assets/images/03-case-studies-2-but-i-tried-to--db3e04eb-6ab1-4e19-81f4-add2da98aae6.png",
+              beforeLabel: "Early Graph: Too cluttered with clinical data points",
+              afterLabel: "Final Design: Clean punch counter & recovery timer"
+            },
+            {
+              decision: "Visual Palette: Deep Obsidian + Calming Purple",
+              why: "To contrast against sterile hospital blues and alarming danger reds, we designed a dark obsidian UI with a cool electric purple accent and SF Pro Rounded typography for numbers."
+            }
+          ],
+
+          finalDesign: {
+            headline: "A multi-device ecosystem connecting Apple Watch, iPhone, and Hardware",
+            features: [
+              {
+                title: "Apple Watch Heart Rate Monitor",
+                desc: "Passively tracks pulse while seated. When elevated, prompts a gentle, low-pressure haptic tap.",
+                image: "assets/images/04-case-studies-2-but-i-tried-to--image.png"
+              },
+              {
+                title: "Punch Session & Sensor Tracking",
+                desc: "The ESP32-embedded toast plush measures punch impacts and displays punch count in real time.",
+                image: "assets/images/05-case-studies-2-but-i-tried-to--img-4774.jpg"
+              },
+              {
+                title: "Heart State Indicators",
+                desc: "Dynamic heart states communicate system status: pulsing (listening), orange (possible tension), slashed (hardware disconnected).",
+                image: "assets/images/35-case-studies-2-but-i-tried-to--image.png"
+              },
+              {
+                title: "Session Details & Recovery Metrics",
+                desc: "Shows time-to-recovery: how quickly the user's pulse returned to baseline after letting tension out.",
+                image: "assets/images/38-case-studies-2-but-i-tried-to--image.png"
+              }
+            ]
+          },
+
+          results: {
+            testing: "Live demonstration at Apple Developer Academy Tech & Framework Challenge.",
+            findings: "Peers loved the tactile feedback of punching the physical toast plush. The combination of humor, physical release, and non-judgmental tracking proved compelling.",
+            metricsToTrack: "Session completion rate; time to heart-rate recovery; voluntary daily usage frequency.",
+            reflection: "Thump taught me the profound responsibility of health-adjacent UX. Designers must understand what hardware and APIs actually measure rather than fabricating false certainty."
+          },
+
+          collaboration: {
+            title: "Hardware & IoT Integration",
+            notes: "Worked hand-in-hand with hardware and Swift developers to design connection states (pairing, connected, lost connection, low battery). Handled edge cases where Bluetooth dropped mid-punch."
+          }
+        },
+
+        {
+          id: "tokekmon",
+          title: "Tokekmon",
+          subtitle: "Three beginners. One gecko idea. Three weeks.",
+          badge: "Game Design & UI · Game Seed Indonesia Jam",
+          summary: "A 2D top-down cozy gecko breeding and shop-management simulation shipped from scratch in 3 weeks for Game Seed Indonesia.",
+          coverImage: "assets/images/09-case-studies-3-but-i-tried-to--image.png",
+          tagline: "Turning a quirky gecko idea into a playable, cozy management loop.",
+          playableUrl: "https://mayunngrh.itch.io/tokekmon",
+          
+          snapshot: {
+            role: "Game & UI Designer (Core loop design, breeding systems, UI wireframes, asset sourcing)",
+            team: "3 (Mayun: Programmer, Jessi: Artist, Valen: Designer)",
+            timeline: "3 Weeks (Game Jam)",
+            platform: "Web Browser (Playable on itch.io)",
+            tools: "Notion GDD, Discord, Patrick Hand Typography, Vector UI Assets"
+          },
+
+          problem: {
+            hook: "How do you turn a wacky meme idea into a warm, replayable simulation game in 21 days?",
+            description: "The Game Seed Indonesia competition announced themes: 'Inner Childhood Dreams; So Absurd, It's Cool; Meme Driven'. We had 3 beginners, zero prior shipped games, and 3 weeks.",
+            initialAssumption: "We started with ambitious ideas about gecko battle leagues and expansive town exploration.",
+            pivotQuote: "We quickly realized combat would require complex AI and animation budgets we couldn't sustain. We pivoted to a cozy breeding and shopkeeper loop."
+          },
+
+          research: {
+            methodology: "Game design document (GDD) modeling, rapid core loop mapping, and competitor deconstructions of cozy games (Slime Rancher, Moonlighter).",
+            participants: [
+              {
+                group: "Game Jam Judges & Casual Players",
+                name: "Game Seed Indonesia Community",
+                insight: "Players wanted relaxing progression and discovery of rare gecko varieties rather than stressful time-attack challenges."
+              }
+            ],
+            emotionalPains: [
+              "Complex inventory management causing mental fatigue.",
+              "Overscoped indie game ideas leading to unplayable crunch submissions."
+            ],
+            coreInsight: "Scope down ruthlessly to one satisfying loop: Breed → Discover traits → Sell to quirky customers → Upgrade shop."
+          },
+
+          keyDecisions: [
+            {
+              decision: "Cutting Combat & Town Quests to Protect the Core Loop",
+              why: "When week 2 began, art and programming were falling behind schedule. As game designer, I made the call to cut external town exploration and battle systems, focusing 100% of effort on polishing the bedroom interior, gecko breeding, and shop negotiation.",
+              beforeLabel: "Discarded: Multi-zone RPG world with battles",
+              afterLabel: "Shipped: Tightly tuned 2D room simulation"
+            },
+            {
+              decision: "Epigenetics-Inspired Adventure Traits",
+              why: "Instead of random stat rolls, dispatching geckos on themed adventures (e.g., baseball fields) yielded environmental traits, rewarding deliberate player experimentation.",
+              beforeImage: "assets/images/12-case-studies-3-but-i-tried-to--image.png",
+              afterImage: "assets/images/13-case-studies-3-but-i-tried-to--image.png",
+              beforeLabel: "Core Gameplay Loop Mapping",
+              afterLabel: "Shop & Negotiation Interface"
+            }
+          ],
+
+          finalDesign: {
+            headline: "A fully playable cozy web sim shipped on itch.io",
+            features: [
+              {
+                title: "Core Breeding & Trait Evolution",
+                desc: "Combine parent geckos to discover uncommon, rare, and legendary color variations.",
+                image: "assets/images/13-case-studies-3-but-i-tried-to--image.png"
+              },
+              {
+                title: "Dispatch Adventures",
+                desc: "Send geckos out into the wild to return with items and environmental mutations.",
+                image: "assets/images/14-case-studies-3-but-i-tried-to--image.png"
+              },
+              {
+                title: "Hand-Crafted Room & Visual Direction",
+                desc: "Wireframes and reference boards created to guide our 2D pixel artist.",
+                image: "assets/images/15-case-studies-3-but-i-tried-to--image.png"
+              }
+            ]
+          },
+
+          results: {
+            testing: "Shipped publicly to itch.io with keyboard support (arrow keys + E interact).",
+            findings: "Players loved the absurdity of gecko breeding paired with calm lo-fi mechanics.",
+            metricsToTrack: "Play session duration; % of gecko color variants unlocked; itch.io rating.",
+            reflection: "Tokekmon proved my ability to define scope, manage cross-functional team communication in Notion/Discord, and deliver a shipping product under tight deadlines."
+          },
+
+          collaboration: {
+            title: "Facilitating Cross-Disciplinary Alignment",
+            notes: "Served as the team's connective tissue between our programmer (Mayun) and artist (Jessi). Maintained the single source of truth in Notion, authored UI wireframes, and ensured everyone felt heard during crunch sprints."
+          }
+        }
+      ],
+
+      play: [
+        {
+          title: "TrashOps — Figma Make-a-thon Bali (Top 3 Winner)",
+          subtitle: "Designing with AI in southern Bali",
+          date: "August 2026",
+          desc: "Built a gamified trash-hunting mobile app in 2 hours using AI prototyping tools at Mata Berawa, southern Bali. Voted Top 3 among competing teams.",
+          image: "assets/images/24-play-and-other-stuff-image.png",
+          badge: "Competition · Top 3"
+        },
+        {
+          title: "Friends of Figma Bali: Config Watch Party",
+          subtitle: "Community & craft",
+          date: "2026",
+          desc: "Connecting with the local Indonesian design community in Bali to study latest Figma design system patterns, variables, and prototyping features.",
+          image: "assets/images/22-play-and-other-stuff-image.png",
+          badge: "Community"
+        },
+        {
+          title: "Botanical Blush & Shibori Textile Dyeing",
+          subtitle: "Hands-on craft & material texture",
+          date: "2026",
+          desc: "Textile dyeing workshop with young teak leaves and shibori techniques hosted with BBIFK (Ministry of Industry). Exploring physical color and organic patterns.",
+          image: "assets/images/25-play-and-other-stuff-img-5820-2.jpg",
+          badge: "Craft"
+        }
+      ],
+
+      about: {
+        title: "From Culinary & Insurance to Product Design",
+        storyParagraphs: [
+          "Before diving into product design, I studied culinary management and worked in corporate insurance broking. Both fields taught me the same fundamental truth: real quality is measured by how the person on the other end feels.",
+          "In commercial kitchens, timing, clarity, and empathy under extreme pressure are everything. In insurance, you learn that users seeking help are often stressed and disoriented by complicated language. You have to translate chaos into calm.",
+          "When I joined the Apple Developer Academy Indonesia in Bali, everything clicked. Designing iOS apps wasn't just about moving pixels in Figma—it was about understanding the human context, asking the hard questions, and building software alongside developers that genuinely lifts someone's load.",
+          "Today, I bring that same disciplined, customer-first mindset to digital product design: comfortable with messy ambiguity, quick to learn Swift and technical systems, and dedicated to shipping work that matters."
+        ],
+        strengths: [
+          {
+            title: "Asking the Right Questions",
+            desc: "I don't accept assumptions blindly. If research shows our initial idea is wrong (like JagaKin's education pivot), I advocate for killing the wrong feature early."
+          },
+          {
+            title: "Developer & Technical Fluency",
+            desc: "Having built in Swift and SwiftUI at the Apple Developer Academy, I design components that respect engineering constraints and native platform standards."
+          },
+          {
+            title: "Translating Chaos into Alignment",
+            desc: "Whether facilitating Crazy 8s brainstorming or maintaining shared documentation in Notion, I help diverse teams reach consensus and ship on schedule."
+          }
+        ],
+        currentlyLearning: [
+          "Advanced iOS prototyping & interactive micro-interactions",
+          "SwiftUI component architecture & design token synchronization",
+          "AI-assisted design workflows & rapid user testing"
+        ]
+      }
+    };
+
+    // App State Management
+    const appState = {
+      currentView: 'home',
+    };
+
+    const appContainer = document.getElementById('app');
+
+    // Routing & Navigation
+    function navigateTo(viewId) {
+      appState.currentView = viewId;
+      window.location.hash = viewId;
+      renderApp();
+      // jump, don't glide: a new page should open at its top, and a smooth scroll gets cut off by the re-render
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function scrollToSection(sectionId, event) {
+      if (event) event.preventDefault();
+
+      if (appState.currentView !== 'home') {
+        appState.currentView = 'home';
+        window.location.hash = 'home';
+        renderApp();
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      } else {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function openResumeModal() {
+      document.getElementById('resumeModal').classList.remove('hidden');
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resumeModal').classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeResumeModal();
+    });
+
+    document.getElementById('resumeModal').addEventListener('click', (e) => {
+      if (e.target.id === 'resumeModal') closeResumeModal();
+    });
+
+    // Floating Cursor Follower (Jozue Pichot style)
+    const floatingPreview = document.getElementById('floating-preview');
+    const floatingImg = document.getElementById('floating-preview-img');
+    let mouseX = 0, mouseY = 0;
+    let currentX = 0, currentY = 0;
+    let isFloatingVisible = false;
+
+    window.addEventListener('pointermove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function updateFloatingPos() {
+      if (isFloatingVisible && floatingPreview) {
+        currentX += (mouseX - currentX) * 0.18;
+        currentY += (mouseY - currentY) * 0.18;
+        floatingPreview.style.left = currentX + 'px';
+        floatingPreview.style.top = currentY + 'px';
+      }
+      requestAnimationFrame(updateFloatingPos);
+    }
+    requestAnimationFrame(updateFloatingPos);
+
+    function showFloatingPreview(imgSrc) {
+      if (!floatingPreview || !floatingImg) return;
+      floatingImg.src = imgSrc;
+      floatingPreview.classList.remove('opacity-0');
+      floatingPreview.classList.add('opacity-100');
+      isFloatingVisible = true;
+    }
+
+    function hideFloatingPreview() {
+      if (!floatingPreview) return;
+      floatingPreview.classList.remove('opacity-100');
+      floatingPreview.classList.add('opacity-0');
+      isFloatingVisible = false;
+    }
+
+    // ScrollSpy for Side Navigation
+    function initScrollSpy() {
+      const sections = ['intro', 'work', 'about', 'contact'];
+      const navItems = document.querySelectorAll('.nav-item');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            
+            navItems.forEach(item => {
+              if (item.getAttribute('data-section') === id) {
+                item.classList.add('active');
+              } else {
+                item.classList.remove('active');
+              }
+            });
+
+            mobileNavLinks.forEach(link => {
+              if (link.getAttribute('data-mobile') === id) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, {
+        threshold: 0.25,
+        rootMargin: '-10% 0px -40% 0px'
+      });
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    // =========================================================================
+    // VIEW BUILDERS
+    // =========================================================================
+
+    // 1. HOME VIEW (Unified Scroll Wireframe Experience)
+    function buildHomeView() {
+      return `
+        <div class="space-y-28 sm:space-y-36">
+
+          <!-- SECTION 1: INTRO (Exact Wireframe Microcopy) -->
+          <section id="intro" class="space-y-8 pt-4 sm:pt-8 min-h-[55vh] flex flex-col justify-center">
+            
+            <!-- Wireframe Exact Headline -->
+            <h1 class="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold text-charcoal leading-[1.24] tracking-tight max-w-3xl">
+              Hello, I'm Valen, a junior designer who learned to put customers first in kitchens and insurance, and now designs for users the same way.
+            </h1>
+
+            <!-- Wireframe Exact Subline -->
+            <p class="font-sans text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              Studying Human-Centered Design & Application Development @ Apple Developer Academy
+            </p>
+
+            <!-- Action CTAs -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#work" onclick="scrollToSection('work', event)" class="px-5 py-2.5 rounded-lg bg-charcoal hover:bg-accent text-canvas text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-sm flex items-center gap-2">
+                <span>Explore Projects</span>
+                <span>↓</span>
+              </a>
+              <button onclick="openResumeModal()" class="px-5 py-2.5 rounded-lg border border-subtleBorder hover:border-borderHover bg-surface text-charcoal text-xs sm:text-sm font-medium transition-colors">
+                Resume & Background ↗
+              </button>
+              <a href="mailto:valentica.ongke@gmail.com" class="text-xs sm:text-sm font-medium text-accent hover:text-accentHover py-2 px-1 transition-colors">
+                valentica.ongke@gmail.com →
+              </a>
+            </div>
+          </section>
+
+          <!-- SECTION 2: WORK (Jozue Pichot Style) -->
+          <section id="work" class="space-y-10 pt-4">
+            
+            <!-- Wireframe Projects Banner -->
+            <div class="border-b border-subtleBorder pb-6 space-y-2">
+              <span class="font-mono text-xs uppercase tracking-widest text-accent font-semibold">EXPLORE MY WORK</span>
+              <h2 class="font-display text-5xl sm:text-7xl lg:text-8xl font-black text-charcoal tracking-tight">
+                PROJECTS
+              </h2>
+            </div>
+
+            <!-- Jozue-Inspired Interactive Projects List -->
+            <div class="space-y-16 sm:space-y-20">
+
+              <!-- 1. Jagakin -->
+              <article class="project-row group relative p-6 sm:p-10 rounded-3xl bg-surface border border-subtleBorder hover:border-borderHover shadow-card hover:shadow-card-hover transition-all duration-300 space-y-6"
+                       onmouseenter="showFloatingPreview('assets/images/17-case-studies-but-i-tried-to-ma-image.png')"
+                       onmouseleave="hideFloatingPreview()">
+                
+                <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-3 border-b border-subtleBorder/60 pb-5">
+                  <div>
+                    <h3 onclick="navigateTo('jagakin')" class="cursor-pointer font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal group-hover:text-accent transition-colors">
+                      Jagakin
+                    </h3>
+                    <p class="text-base sm:text-lg text-muted pt-1 font-serif italic">
+                      Making Caregiving a Shared Responsibility
+                    </p>
+                  </div>
+                  
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">App</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">Development</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">UX Research</span>
+                  </div>
+                </div>
+
+                <!-- Feature Mockup Frame -->
+                <div onclick="navigateTo('jagakin')" class="cursor-pointer relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-gradient-to-br from-[#2D66D4]/10 to-[#1848A0]/5 border border-subtleBorder/70 overflow-hidden flex items-center justify-center p-4 sm:p-8 group/card">
+                  <img src="assets/images/17-case-studies-but-i-tried-to-ma-image.png" alt="JagaKin Caregiving Calendar App" class="max-h-full max-w-full object-contain rounded-xl shadow-device group-hover/card:scale-[1.02] transition-transform duration-500" loading="lazy">
+                  
+                  <div class="absolute bottom-4 right-4 bg-charcoal/90 backdrop-blur-md text-canvas text-xs font-mono px-4 py-2 rounded-full opacity-90 group-hover/card:opacity-100 group-hover/card:bg-accent transition-all flex items-center gap-1.5 shadow-md">
+                    <span>Read Case Study</span>
+                    <span>→</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <p class="text-sm text-muted max-w-xl leading-relaxed">
+                    A task delegation iOS app built at Apple Developer Academy that helps untrained family caregivers coordinate daily care without burning out or carrying the emotional burden alone.
+                  </p>
+                  <button onclick="navigateTo('jagakin')" class="shrink-0 px-4 py-2 rounded-lg bg-canvas hover:bg-accent hover:text-white border border-subtleBorder text-xs font-semibold text-charcoal transition-colors">
+                    View Case Study →
+                  </button>
+                </div>
+              </article>
+
+              <!-- 2. Thump -->
+              <article class="project-row group relative p-6 sm:p-10 rounded-3xl bg-surface border border-subtleBorder hover:border-borderHover shadow-card hover:shadow-card-hover transition-all duration-300 space-y-6"
+                       onmouseenter="showFloatingPreview('assets/images/03-case-studies-2-but-i-tried-to--db3e04eb-6ab1-4e19-81f4-add2da98aae6.png')"
+                       onmouseleave="hideFloatingPreview()">
+                
+                <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-3 border-b border-subtleBorder/60 pb-5">
+                  <div>
+                    <h3 onclick="navigateTo('thump')" class="cursor-pointer font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal group-hover:text-accent transition-colors">
+                      Thump
+                    </h3>
+                    <p class="text-base sm:text-lg text-muted pt-1 font-serif italic">
+                      Spatial-Audio & Haptic Pacing for ADHD Runners
+                    </p>
+                  </div>
+                  
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">App</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">Development</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">UX Research</span>
+                  </div>
+                </div>
+
+                <!-- Feature Mockup Frame -->
+                <div onclick="navigateTo('thump')" class="cursor-pointer relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-[#F1EEE9] border border-subtleBorder/70 overflow-hidden flex items-center justify-center p-4 sm:p-8 group/card">
+                  <img src="assets/images/03-case-studies-2-but-i-tried-to--db3e04eb-6ab1-4e19-81f4-add2da98aae6.png" alt="Thump ADHD Runner Assistant" class="max-h-full max-w-full object-contain rounded-xl shadow-device group-hover/card:scale-[1.02] transition-transform duration-500" loading="lazy">
+                  
+                  <div class="absolute bottom-4 right-4 bg-charcoal/90 backdrop-blur-md text-canvas text-xs font-mono px-4 py-2 rounded-full opacity-90 group-hover/card:opacity-100 group-hover/card:bg-accent transition-all flex items-center gap-1.5 shadow-md">
+                    <span>Read Case Study</span>
+                    <span>→</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <p class="text-sm text-muted max-w-xl leading-relaxed">
+                    An accessible spatial-audio metronome and physical tactile cadence nudges for neurodivergent runners overwhelmed by visual phone screens during strenuous runs.
+                  </p>
+                  <button onclick="navigateTo('thump')" class="shrink-0 px-4 py-2 rounded-lg bg-canvas hover:bg-accent hover:text-white border border-subtleBorder text-xs font-semibold text-charcoal transition-colors">
+                    View Case Study →
+                  </button>
+                </div>
+              </article>
+
+              <!-- 3. Tokekmon -->
+              <article class="project-row group relative p-6 sm:p-10 rounded-3xl bg-surface border border-subtleBorder hover:border-borderHover shadow-card hover:shadow-card-hover transition-all duration-300 space-y-6"
+                       onmouseenter="showFloatingPreview('assets/images/09-case-studies-3-but-i-tried-to--image.png')"
+                       onmouseleave="hideFloatingPreview()">
+                
+                <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-3 border-b border-subtleBorder/60 pb-5">
+                  <div>
+                    <h3 onclick="navigateTo('tokekmon')" class="cursor-pointer font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal group-hover:text-accent transition-colors">
+                      Tokekmon
+                    </h3>
+                    <p class="text-base sm:text-lg text-muted pt-1 font-serif italic">
+                      A Tactile Retro RPG Exploring Indonesian Reptile Mythology
+                    </p>
+                  </div>
+                  
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">App</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">Development</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono bg-canvas border border-subtleBorder text-charcoal font-medium">UX Research</span>
+                  </div>
+                </div>
+
+                <!-- Feature Mockup Frame -->
+                <div onclick="navigateTo('tokekmon')" class="cursor-pointer relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-[#EBECE8] border border-subtleBorder/70 overflow-hidden flex items-center justify-center p-4 sm:p-8 group/card">
+                  <img src="assets/images/09-case-studies-3-but-i-tried-to--image.png" alt="Tokekmon Pixel-Art RPG" class="max-h-full max-w-full object-contain rounded-xl shadow-device group-hover/card:scale-[1.02] transition-transform duration-500" loading="lazy">
+                  
+                  <div class="absolute bottom-4 right-4 bg-charcoal/90 backdrop-blur-md text-canvas text-xs font-mono px-4 py-2 rounded-full opacity-90 group-hover/card:opacity-100 group-hover/card:bg-accent transition-all flex items-center gap-1.5 shadow-md">
+                    <span>Read Case Study</span>
+                    <span>→</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <p class="text-sm text-muted max-w-xl leading-relaxed">
+                    A retro turn-based adventure built with custom sprite shaders, local Indonesian folklore, and tactile interactive encounters playable right in the desktop browser.
+                  </p>
+                  <button onclick="navigateTo('tokekmon')" class="shrink-0 px-4 py-2 rounded-lg bg-canvas hover:bg-accent hover:text-white border border-subtleBorder text-xs font-semibold text-charcoal transition-colors">
+                    View Case Study →
+                  </button>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- SECTION 3: ABOUT (ink band) -->
+          <section id="about" class="pt-6">
+            <div class="p-8 sm:p-14 lg:p-16 rounded-3xl bg-aboutBg text-white shadow-xl space-y-10">
+              
+              <div class="border-b border-white/20 pb-4 space-y-1">
+                <span class="font-mono text-xs uppercase tracking-widest text-white/80 font-semibold">FEW WORDS</span>
+                <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+                  about me
+                </h2>
+              </div>
+
+              <!-- Exact Wireframe Microcopy Paragraphs -->
+              <div class="space-y-6 text-base sm:text-lg leading-relaxed text-white/95 font-sans max-w-3xl">
+                <p class="font-serif italic text-xl sm:text-2xl text-white font-medium">
+                  Hi! Hope you had a good time :)
+                </p>
+                <p>
+                  I believe good design starts with understanding people. It's not just about making something look good or work well, but understanding people's needs and finding ways to make their experiences easier and more meaningful.
+                </p>
+                <p>
+                  I value functionality and intuitive experiences, where people can achieve what they need without unnecessary friction or confusion. More than that, I want people to feel understood and considered through the designs I create.
+                </p>
+                <p>
+                  I also see design as a form of communication. Through colors, shapes, and interactions, we can express ideas and connect with people without necessarily using words. I believe creativity and usability can go hand in hand, as long as there's intention behind every decision.
+                </p>
+                <p>
+                  Ultimately, I want to create designs that solve real problems, feel natural to use, and make people feel cared for. I'm still discovering my own voice as a designer, and I see every project as an opportunity to learn and grow.
+                </p>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- SECTION 4: CONTACT (Wireframe Finale) -->
+          <section id="contact" class="space-y-8 pt-8 pb-16 border-t border-subtleBorder/80">
+            
+            <div class="space-y-3">
+              <h2 class="font-serif italic text-3xl sm:text-5xl text-charcoal font-normal">
+                Thanks for stopping by!
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 sm:gap-10 pt-1 font-mono text-sm sm:text-base">
+              <a href="mailto:valentica.ongke@gmail.com" class="text-charcoal hover:text-accent font-semibold underline underline-offset-4 decoration-accent/40 hover:decoration-accent transition-colors">
+                valentica.ongke@gmail.com
+              </a>
+              <a href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-charcoal transition-colors flex items-center gap-1">
+                <span>LinkedIn</span>
+                <span class="text-xs">↗</span>
+              </a>
+              <button onclick="openResumeModal()" class="text-muted hover:text-charcoal transition-colors flex items-center gap-1">
+                <span>Resume</span>
+                <span class="text-xs">↗</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-10 border-t border-subtleBorder/60 text-xs text-muted font-mono">
+              <p>© 2026 Valentica Ongke. Designed with intention & care.</p>
+              <p>Bali, Indonesia · Remote Worldwide</p>
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    // "More work" at the foot of every case study: the other projects as cards, in the same order
+    // and colours as the home page (Index4), so the reader can keep going without going back.
+    const MORE = {
+      jagakin: { color: '#2B4BB0', phones: ['assets/jagakin-solution/board.png', 'assets/jagakin-solution/inbox.png'] },
+      thump: { color: '#1A1B3A', phones: ['assets/thump/Activity/Start.png', 'assets/thump/Summary/iPhone 17 Copy 10.png'] },
+      tokekmon: { color: '#8A4319', scene: 'assets/images/09-case-studies-3-but-i-tried-to--image.png' }
+    };
+    function moreProjects(currentId) {
+      const others = ['jagakin', 'thump', 'tokekmon']
+        .filter(id => id !== currentId)
+        .map(id => PORTFOLIO_DATA.projects.find(p => p.id === id))
+        .filter(Boolean);
+      const visual = (id) => {
+        const m = MORE[id];
+        if (m.scene) return `<img src="${m.scene}" alt="" class="cs-more-shot absolute left-1/2 bottom-0 w-[78%] -translate-x-1/2 translate-y-[8%] rounded-lg shadow-floating" loading="lazy" decoding="async">`;
+        return `<div class="cs-more-shot absolute inset-x-0 bottom-0 flex justify-center items-start gap-[5%] translate-y-[22%]">
+          ${m.phones.map((src, i) => `<div class="w-[34%] ${i ? 'mt-[8%]' : ''}"><div class="cs-phone"><img class="screen" src="${src}" alt="" loading="lazy" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" loading="lazy" decoding="async"></div></div>`).join('')}
+        </div>`;
+      };
+      return `
+        <section class="space-y-8 pt-10 border-t border-subtleBorder" aria-labelledby="more-title" data-nav="More work">
+          <h2 id="more-title" class="font-serif text-3xl sm:text-4xl font-medium text-charcoal">More work</h2>
+          <div class="grid sm:grid-cols-2 gap-6">
+            ${others.map(p => `
+              <a href="#${p.id}" onclick="navigateTo('${p.id}'); return false;" class="cs-more group block space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 class="font-serif text-2xl font-medium text-charcoal">${p.title}</h3>
+                  <p class="text-sm text-muted">${p.subtitle}</p>
+                </div>
+                <div class="relative aspect-[4/3] rounded-2xl overflow-hidden" style="background:${MORE[p.id].color}">${visual(p.id)}</div>
+              </a>`).join('')}
+          </div>
+          <a href="Index4.html#work" class="cs-back inline-flex items-center min-h-[44px] text-sm text-muted hover:text-charcoal">
+            <span aria-hidden="true">←</span>&nbsp;Back to all selected works
+          </a>
+          <div class="flex justify-center pt-6">
+            <button type="button" onclick="toTop()" class="inline-flex items-center min-h-[44px] px-3 text-sm text-muted hover:text-charcoal">
+              Back to top&nbsp;<span aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </section>`;
+    }
+
+    // Back to top: scroll up and move keyboard focus to the case study title
+    function toTop() {
+      scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const h = document.querySelector('main h1, h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+
+    // 2a. STORY CASE STUDY: used when a project has a `story` in data.js (JagaKin, from the Notion write-up)
+    function buildStoryView(project) {
+      const st = project.story;
+      const para = (list, cls = 'text-base sm:text-lg text-charcoal leading-relaxed') => (list || []).map(t => `<p class="${cls}">${t}</p>`).join('');
+      const label = (t) => `<p class="font-mono text-xs uppercase tracking-wider text-muted font-semibold">${t}</p>`;
+      // Screen walkthroughs: stills played in order, each step can show a tap before the next screen
+      const loopMedia = (f) => {
+        if (f.scene) return sceneMedia(f) + `<button type="button" class="lp-toggle" aria-label="Pause walkthrough"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>`;
+        const steps = f.loop.map(st => `<div class="lp-step${st.t === 'sheet' ? ' lp-sheet' : ''}" data-t="${f.phone ? (st.t || 'fade') : 'fade'}" data-hold="${st.hold || 1800}"${st.pan != null ? ` data-pan="${st.pan}"` : ''}><img src="${encodeURI(st.src)}" alt="" loading="lazy" decoding="async"${f.phone || f.watch ? '' : ' class="rounded-t-xl shadow-card"'}>${st.tap ? `<span class="lp-tap" style="left:${st.tap[0]}%;top:${st.tap[1]}%"></span>` : ''}</div>`).join('');
+        const media = f.phone
+          ? `<div class="w-3/4 lp-pan" style="transform:translateY(12%)"><div class="cs-phone" data-loop role="img" aria-label="${f.alt}"><div class="lp-screen">${steps}<div class="lp-dim"></div></div><img class="frame" src="assets/phone-frame.png" alt="" loading="lazy" decoding="async"></div></div>`
+          : `<div class="lp-cards ${f.watch ? 'cs-watch' : 'w-full mb-8'}" data-loop role="img" aria-label="${f.alt}">${steps}</div>`;
+        return media + `<button type="button" class="lp-toggle" aria-label="Pause walkthrough"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>`;
+      };
+      const phone = (src, alt, load = 'lazy') => `<div class="cs-phone"><img class="screen" src="${src}" alt="${alt}" loading="${load}" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" loading="${load}" decoding="async"></div>`;
+
+      const section = (sec) => {
+        let body = '';
+        if (sec.paragraphs) body += `<div class="max-w-3xl space-y-4">${para(sec.paragraphs)}</div>`;
+        if (sec.participants) body += `
+          <div class="grid sm:grid-cols-2 gap-4">
+            ${sec.participants.map(pt => `
+              <div class="p-6 rounded-2xl bg-surface border border-subtleBorder shadow-card space-y-2">
+                <p class="font-serif text-xl font-medium text-charcoal">${pt.name}</p>
+                <p class="text-sm text-muted">${pt.role}</p>
+                <p class="text-base text-charcoal leading-relaxed pt-1">${pt.text}</p>
+              </div>`).join('')}
+          </div>
+          ${sec.footnote ? `<p class="text-sm text-muted">${sec.footnote}</p>` : ''}`;
+        if (sec.insights) body += `
+          <div class="grid md:grid-cols-2 gap-4">
+            ${sec.insights.map(i => `
+              <div class="p-6 sm:p-8 rounded-2xl bg-canvasMuted space-y-3">
+                ${label(i.label)}
+                <p class="font-serif text-2xl font-medium text-charcoal leading-snug">${i.title}</p>
+                <p class="text-base text-muted leading-relaxed">${i.text}</p>
+              </div>`).join('')}
+          </div>`;
+        if (sec.notes) body += `
+          <ol class="grid sm:grid-cols-2 gap-x-10 gap-y-8 max-w-4xl">
+            ${sec.notes.map(n => `
+              <li class="space-y-2">
+                <p class="font-mono text-sm text-muted">${n.n}</p>
+                <p class="font-serif text-xl font-medium text-charcoal">${n.title}</p>
+                <p class="text-base text-muted leading-relaxed">${n.text}</p>
+              </li>`).join('')}
+          </ol>`;
+        if (sec.sketches) body += `
+          <div class="grid sm:grid-cols-2 gap-6 max-w-5xl items-start">
+            ${sec.sketches.map(s => `
+              <figure class="space-y-3${s.wide ? ' sm:col-span-2' : ''}">
+                <div class="rounded-2xl overflow-hidden bg-canvasMuted border border-subtleBorder">
+                  <img src="${s.src}" alt="${s.alt}" class="w-full h-auto" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="text-sm sm:text-base text-muted leading-relaxed">${s.caption}</figcaption>
+              </figure>`).join('')}
+          </div>`;
+        if (sec.features) {
+          const cats = [...new Set(sec.features.map(f => f.cat))];
+          const uid = 'feat';
+          body += `
+            <div class="cs-feat" data-cs-feat>
+              <div class="cs-tabs" role="tablist" aria-label="Feature groups">
+                ${cats.map((c, i) => `<button type="button" role="tab" id="${uid}-tab-${i}" aria-controls="${uid}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-cs-tab="${i}">${c}</button>`).join('')}
+              </div>
+              ${cats.map((c, i) => {
+                const items = sec.features.filter(f => f.cat === c);
+                const gt = sec.groupTitles && sec.groupTitles[c];
+                return `
+                <div class="cs-panel" role="tabpanel" id="${uid}-panel-${i}" aria-labelledby="${uid}-tab-${i}" ${i === 0 ? '' : 'hidden'}>
+                  ${gt ? `<p class="font-serif text-2xl font-medium text-charcoal">${gt}</p>` : ''}
+                  <div class="cs-cards">
+                    ${items.map(f => `
+                      <div class="rounded-2xl bg-surface border border-subtleBorder overflow-hidden flex flex-col">
+                        <div class="relative bg-canvasMuted aspect-[4/5] flex items-end justify-center overflow-hidden px-8 pt-8">
+                          ${f.loop || f.scene ? loopMedia(f) : f.phone ? `<div class="w-3/4 translate-y-[12%]">${phone(f.src, f.alt)}</div>` : f.watch ? `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="cs-watch" width="416" height="496" loading="lazy" decoding="async">` : `<img src="${f.src}" alt="${f.alt}" class="w-full max-h-full object-contain object-bottom rounded-t-xl shadow-card mb-8" loading="lazy" decoding="async">`}
+                        </div>
+                        <div class="p-5 space-y-2">
+                          <h3 class="font-serif text-xl font-medium text-charcoal">${f.title}</h3>
+                          <p class="text-sm text-charcoal leading-relaxed">${f.what}</p>
+                          <p class="text-sm text-muted leading-relaxed"><span class="font-semibold text-charcoal">Why:</span> ${f.why}</p>
+                        </div>
+                      </div>`).join('')}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>`;
+        }
+        if (sec.list) {
+          // Outcome: the results lead, large and on their own, then the photo and the story, then the caveat.
+          body = `
+            <ul class="cs-results" aria-label="${sec.listTitle}">
+              ${sec.list.map(li => `<li class="cs-result">${li}</li>`).join('')}
+            </ul>
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+              ${sec.image ? `<div class="rounded-2xl overflow-hidden bg-canvasMuted"><img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full h-auto" loading="lazy" decoding="async"></div>` : ''}
+              <div class="space-y-4">${para(sec.paragraphs)}</div>
+            </div>
+            ${sec.after ? `<div class="max-w-3xl space-y-3 pt-2">${para(sec.after, 'text-sm text-muted leading-relaxed')}</div>` : ''}`;
+        } else if (sec.image) {
+          body = `
+          <div class="${sec.image.small ? 'max-w-sm' : 'max-w-3xl'} rounded-2xl overflow-hidden bg-canvasMuted">
+            <img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full h-auto" loading="lazy" decoding="async">
+          </div>` + body;
+        }
+        if (sec.compares) {
+          // Before and after, each screen in the same phone frame as the rest of the site
+          body += sec.compares.map(c => `
+            <div class="max-w-4xl space-y-4">
+              <h3 class="font-serif text-2xl font-medium text-charcoal">${c.title}</h3>
+              ${c.text ? `<p class="max-w-3xl text-base sm:text-lg text-charcoal leading-relaxed">${c.text}</p>` : ''}
+              <div class="grid grid-cols-2 gap-3 sm:gap-6">
+                ${[c.before, c.after].map(x => `
+                  <figure class="space-y-3">
+                    <div class="rounded-2xl bg-canvasMuted border border-subtleBorder p-4 sm:p-10 flex justify-center">
+                      <div class="w-full max-w-[15rem]">${phone(x.src, x.label)}</div>
+                    </div>
+                    <figcaption class="text-sm sm:text-base text-muted">${x.label}</figcaption>
+                  </figure>`).join('')}
+              </div>
+            </div>`).join('');
+        }
+        return `
+          <section class="cs-section space-y-8 pt-10 border-t border-subtleBorder" data-nav="${sec.label}">
+            <div class="max-w-3xl space-y-3">
+              ${label(sec.label)}
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal leading-tight">${sec.heading}</h2>
+            </div>
+            ${body}
+          </section>`;
+      };
+
+      return `
+        <article class="space-y-20 animate-fadeIn">
+          <header class="cs-top" data-nav="Intro">
+            <div class="cs-top-text space-y-6">
+              <h1 class="font-serif text-5xl sm:text-6xl font-medium text-charcoal leading-none">${project.title}</h1>
+              <p class="font-serif italic text-2xl sm:text-3xl text-muted">${project.subtitle}</p>
+              <p class="text-lg sm:text-xl text-charcoal leading-relaxed">${st.intro}</p>
+            </div>
+            <div class="cs-top-phone">${phone(st.hero.src, st.hero.alt, 'eager')}</div>
+            <dl class="cs-top-facts grid gap-5">
+              ${st.facts.map(f => `
+                <div class="space-y-1">
+                  <dt class="text-xs uppercase tracking-wider text-muted">${f.label}</dt>
+                  <dd class="text-base text-charcoal leading-snug">${f.value}</dd>
+                </div>`).join('')}
+            </dl>
+          </header>
+
+          ${st.did ? `
+          <section class="rounded-2xl border border-subtleBorder bg-surface p-6 sm:p-10 space-y-8" aria-labelledby="cs-glance" data-nav="At a glance">
+            <h2 id="cs-glance" class="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-tight">At a glance</h2>
+            <div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
+              <div class="space-y-4">
+                ${label('What I did')}
+                <ul class="divide-y divide-subtleBorder">
+                  ${st.did.map(d => `<li class="py-3 first:pt-0 text-base text-muted leading-relaxed"><span class="font-semibold text-charcoal">${d.lead}</span> ${d.text}</li>`).join('')}
+                </ul>
+              </div>
+              ${st.outcome ? `
+              <div class="space-y-4 lg:border-l lg:border-subtleBorder lg:pl-12">
+                ${label('Outcome')}
+                <ul class="divide-y divide-subtleBorder">
+                  ${[].concat(st.outcome).map(o => `<li class="py-3 first:pt-0 text-base text-muted leading-relaxed">${o.lead ? `<span class="font-semibold text-charcoal">${o.lead}</span> ${o.text}` : o}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+            </div>
+          </section>` : ''}
+
+          ${st.sections.map(section).join('')}
+
+          ${moreProjects(project.id)}
+        </article>
+      `;
+    }
+
+    // Plays each walkthrough while it is on screen; reduced motion starts paused on the last screen
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function initLoops(root) {
+      root.querySelectorAll('[data-loop]').forEach(el => {
+        const steps = [...el.querySelectorAll('.lp-step')];
+        const dim = el.querySelector('.lp-dim');
+        const btn = el.closest('.relative').querySelector('.lp-toggle');
+        let i = 0, timer = null, visible = false, paused = reduceMotion;
+        const show = (n, t) => {
+          const s = steps[n];
+          steps.forEach(x => { x.classList.remove('under', 'in-fade', 'in-push', 'in-up', 'in-sheet'); if (x.classList.contains('on')) { x.classList.remove('on'); if (x !== s) x.classList.add('under'); } });
+          if (n === 0 || t !== 'sheet') setTimeout(() => steps.forEach(x => { if (x !== s && !(t === 'sheet')) x.classList.remove('under'); }), 460);
+          void s.offsetWidth;
+          s.classList.add('on', 'in-' + t);
+          if (dim) dim.classList.toggle('on', t === 'sheet');
+          if (el.parentElement.classList.contains('lp-pan')) el.parentElement.style.transform = `translateY(${s.dataset.pan || 12}%)`;
+        };
+        const stop = () => { clearTimeout(timer); timer = null; };
+        const schedule = () => {
+          stop();
+          if (paused || !visible) return;
+          const s = steps[i], tap = s.querySelector('.lp-tap');
+          timer = setTimeout(() => {
+            const go = () => { i = (i + 1) % steps.length; show(i, i === 0 ? 'fade' : steps[i].dataset.t); schedule(); };
+            if (tap) { tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); timer = setTimeout(go, 550); } else go();
+          }, +s.dataset.hold);
+        };
+        i = reduceMotion ? steps.length - 1 : 0;
+        if (reduceMotion && steps[i].dataset.t === 'sheet' && i > 0) steps[i - 1].classList.add('under');
+        steps[i].classList.add('on');
+        if (dim && steps[i].dataset.t === 'sheet') dim.classList.add('on');
+        const sync = () => { btn.setAttribute('aria-pressed', paused); btn.setAttribute('aria-label', paused ? 'Play walkthrough' : 'Pause walkthrough'); };
+        sync();
+        btn.addEventListener('click', () => { paused = !paused; sync(); schedule(); });
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.4 }).observe(el);
+      });
+      initScenes(root);
+    }
+
+    // Live scenes: the Date & Time card and the Add Task sheet, rebuilt so wheels scroll and text is typed
+    const SCI = {
+      cal: `<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.5" y="4.5" width="21" height="19.5" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9a4.5 4.5 0 0 1 4.5-4.5h12A4.5 4.5 0 0 1 24.5 9v1.5h-21z" fill="currentColor"/>${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${7.7 + c * 3.4}" y="${13 + r * 3.3}" width="2" height="2" rx=".4" fill="currentColor"/>`).join('')).join('')}</svg>`,
+      clock: `<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10.5"/><path d="M14 7.5V14H9.5"/></svg>`,
+      rep: `<svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13.5v-1A4 4 0 0 1 9 8.5h13.5M19 5l3.5 3.5L19 12M23 14.5v1a4 4 0 0 1-4 4H5.5M9 23l-3.5-3.5L9 16"/></svg>`,
+      chev: `<svg viewBox="0 0 9 15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l6 6-6 6"/></svg>`,
+      back: `<svg viewBox="0 0 9 15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 1.5l-6 6 6 6"/></svg>`
+    };
+    const dtCard = () => `
+      <div class="dt">
+        <div class="dt-row" data-r="date"><span class="dt-ic">${SCI.cal}</span><span class="dt-lb">Date<small data-v="date"></small></span><span class="dt-ch">${SCI.chev}</span></div>
+        <div class="dt-x" data-x="date"><div class="dt-cal">
+          <div class="dt-mh"><span data-mh><b data-ml></b><i>${SCI.chev}</i></span><span class="dt-arr"><i>${SCI.back}</i><i>${SCI.chev}</i></span></div>
+          <div class="dt-body">
+            <div class="dt-grid"><div class="dt-wd">${['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(d => `<span>${d}</span>`).join('')}</div><div class="dt-days"></div></div>
+            <div class="wh dt-myw"><div class="wh-band" style="left:28px;right:18px"></div><div class="wh-col" data-w="month" style="left:26px;width:150px;text-align:center"></div><div class="wh-col" data-w="year" style="left:204px;width:110px;text-align:center"></div></div>
+          </div>
+        </div></div>
+        <div class="dt-row" data-r="time"><span class="dt-ic">${SCI.clock}</span><span class="dt-lb">Time<small data-v="time"></small></span><span class="dt-ch">${SCI.chev}</span></div>
+        <div class="dt-x" data-x="time"><div class="wh" style="margin-bottom:8px"><div class="wh-band" style="left:40px;right:41px"></div><div class="wh-col" data-w="hour" style="left:66px;width:60px;text-align:right"></div><div class="wh-col" data-w="min" style="left:150px;width:56px;text-align:center"></div><div class="wh-col" data-w="ap" style="left:215px;width:64px;text-align:center"></div></div></div>
+        <div class="dt-row" data-r="rec"><span class="dt-ic">${SCI.rep}</span><span class="dt-lb">Recurring</span><span class="dt-pop"><b data-v="rec">Never</b><svg viewBox="0 0 10 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.5 5 2l3.5 3.5M1.5 10.5 5 14l3.5-3.5"/></svg></span></div>
+      </div>`;
+    const kbHTML = () => {
+      const k = c => `<span class="kb-k" data-k="${c}">${c}</span>`;
+      return `<div class="kb">
+        <div class="kb-bar"><i></i><i></i></div>
+        <div class="kb-r">${[...'qwertyuiop'].map(k).join('')}</div>
+        <div class="kb-r">${[...'asdfghjkl'].map(k).join('')}</div>
+        <div class="kb-r kb-r3"><span class="kb-f kb-sh"><svg viewBox="0 0 20 20"><path d="M10 2.5 2.5 10.5H7v6h6v-6h4.5z" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="kb-mid">${[...'zxcvbnm'].map(k).join('')}</span><span class="kb-f"><svg viewBox="0 0 24 18"><path d="M8 1h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8L1 9zM12 5.5l7 7M19 5.5l-7 7" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span></div>
+        <div class="kb-r"><span class="kb-f kb-w">123</span><span class="kb-k kb-sp" data-k=" ">space</span><span class="kb-f kb-w kb-ret">return</span></div>
+        <div class="kb-ft"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="14" cy="14" r="11.5"/><circle cx="10" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="11.5" r="1" fill="currentColor"/><path d="M9 16.5c1.2 2 2.9 3 5 3s3.8-1 5-3"/></svg><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="10" y="3" width="8" height="14" rx="4" fill="currentColor"/><path d="M6.5 13.5a7.5 7.5 0 0 0 15 0M14 21v4"/></svg></div>
+      </div>`;
+    };
+    function sceneMedia(f) {
+      if (f.scene === 'carelog') {
+        const L = 'assets/jagakin/Log Screen/';
+        const keys = [['qwertyuiop', 25, 613], ['asdfghjkl', 44, 671], ['zxcvbnm', 85, 722]].map(([r, x0, y]) => [...r].map((c, i) => `<span class="lk" data-k="${c}" style="left:${x0 + i * 39}px;top:${y}px"></span>`).join('')).join('');
+        return `<div class="w-3/4 lp-pan" style="transform:translateY(12%)"><div class="cs-phone" data-scene="carelog" role="img" aria-label="${f.alt}"><div class="lp-screen"><div class="sc sc-phone">
+          <img class="cl-l cl-feed" src="${L}Logs page.png" alt=""><img class="cl-l cl-feed cl-after" src="${encodeURI(L + 'After logging.png')}" alt="">
+          <img class="cl-l cl-top" src="assets/jagakin/scene/log-new.png" alt="">
+          <div class="cl-l cl-sheet cl-new"><img class="cl-l" src="assets/jagakin/scene/log-new.png" alt="">
+            <div class="cl-tx"><span class="tx"></span><i class="caret"></i><span class="ph">What happened with Nirmala today?</span></div>
+            <div class="cl-ph"><img src="assets/jagakin/scene/nana.png" alt=""><i>&#x2715;</i></div>
+            ${keys}<span class="lk lk-sp" data-k=" " style="left:201px;top:781px"></span>
+          </div>
+          <img class="cl-l cl-sheet cl-gal" src="${encodeURI(L + 'Add Photo from gallery nana.png')}" alt="">
+          <img class="cl-l cl-sheet cl-det" src="${encodeURI(L + 'Log detail if clicked.png')}" alt="">
+        </div></div><img class="frame" src="assets/phone-frame.png" alt="" loading="lazy" decoding="async"></div></div>`;
+      }
+      if (f.scene === 'recurring') return `<div class="sc-fit w-full" data-scene="recurring" role="img" aria-label="${f.alt}"><div class="sc sc-card"><p class="sc-h">Date &amp; Time</p>${dtCard()}</div></div>`;
+      return `<div class="w-3/4 lp-pan" style="transform:translateY(12%)"><div class="cs-phone" data-scene="addtask" role="img" aria-label="${f.alt}"><div class="lp-screen"><div class="sc sc-phone">
+        <div class="ti-body"><div class="ti-scroll"><p class="sc-h">Date &amp; Time</p>${dtCard()}<div class="ti-below"><div class="ti-notes"><span class="tx"></span><i class="caret"></i><span class="ph">Notes here...</span></div></div></div></div>
+        <img class="ti-head" src="assets/jagakin/scene/ti-head.png" alt="">
+        <div class="ti-name"><span class="tx"></span><i class="caret"></i><span class="ph">Task Name</span></div>
+        <span class="ti-cnt"></span><span class="ti-ok"></span>
+        ${kbHTML()}
+      </div></div><img class="frame" src="assets/phone-frame.png" alt="" loading="lazy" decoding="async"></div></div>`;
+    }
+
+    // A picker wheel: labels sit on a cylinder and rotate past the selection band
+    function mkWheel(col, labels, loop) {
+      const L = labels.length, nodes = Array.from({ length: 13 }, () => col.appendChild(document.createElement('span')));
+      return {
+        col, pos: 0, last: null, onChange: null,
+        val() { return ((Math.round(this.pos) % L) + L) % L; },
+        set(p) {
+          this.pos = p;
+          const b = Math.round(p);
+          nodes.forEach((n, j) => {
+            const i = b + j - 6, a = (i - p) * 18, ok = Math.abs(a) < 86 && (loop || (i >= 0 && i < L));
+            n.style.visibility = ok ? 'visible' : 'hidden';
+            if (!ok) return;
+            n.textContent = labels[((i % L) + L) % L];
+            n.style.transform = `translateZ(-108px) rotateX(${-a}deg) translateZ(108px)`;
+            n.style.opacity = Math.max(.15, Math.cos(a * Math.PI / 180)).toFixed(3);
+            n.className = Math.abs(i - p) < .5 ? 'on' : '';
+          });
+          if (b !== this.last) { this.last = b; if (this.onChange) this.onChange(this.val()); }
+        },
+        to(t, ms) {
+          return new Promise(res => {
+            const a = this.pos, t0 = performance.now();
+            const f = now => { const x = Math.min(1, (now - t0) / ms); this.set(a + (t - a) * (1 - Math.pow(1 - x, 4))); x < 1 ? requestAnimationFrame(f) : res(); };
+            requestAnimationFrame(f);
+          });
+        }
+      };
+    }
+
+    function dtCtl(sc) {
+      const q = s => sc.querySelector(s), pad = n => String(n).padStart(2, '0');
+      const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const cal = q('.dt-cal'), body = q('.dt-body'), days = q('.dt-days'), ml = q('[data-ml]'), xd = q('[data-x="date"]'), xt = q('[data-x="time"]'), rv = q('[data-v="rec"]'), sd = q('[data-v="date"]'), stt = q('[data-v="time"]');
+      const W = {}, mk = (n, labels, loop) => { W[n] = mkWheel(q(`[data-w="${n}"]`), labels, loop); };
+      mk('month', MN, true);
+      mk('year', Array.from({ length: 16 }, (_, i) => String(2020 + i)), false);
+      mk('hour', Array.from({ length: 12 }, (_, i) => String(i + 1)), true);
+      mk('min', Array.from({ length: 60 }, (_, i) => pad(i)), true);
+      mk('ap', ['AM', 'PM'], false);
+      const c = { sel: null, vy: 2026, vm: 4, wm: false, live: false, open: null, bodyH: 0 };
+      const heights = () => {
+        xd.style.height = c.open === 'date' ? `${48 + c.bodyH}px` : '0px';
+        xt.style.height = c.open === 'time' ? '224px' : '0px';
+        sc.querySelectorAll('.dt-row').forEach(r => r.classList.toggle('open', r.dataset.r === c.open));
+      };
+      const grid = () => {
+        const first = new Date(c.vy, c.vm, 1).getDay(), n = new Date(c.vy, c.vm + 1, 0).getDate();
+        let h = '<span></span>'.repeat(first);
+        for (let d = 1; d <= n; d++) {
+          const s = c.sel && c.sel.getFullYear() === c.vy && c.sel.getMonth() === c.vm && c.sel.getDate() === d;
+          h += `<span data-d="${d}"${s ? ' class="sel"' : ''}><i>${d}</i></span>`;
+        }
+        days.innerHTML = h;
+        c.bodyH = 24 + Math.ceil((first + n) / 7) * 46;
+        body.style.height = `${c.bodyH}px`;
+        heights();
+      };
+      const label = () => { ml.textContent = `${MN[c.vm]} ${c.vy}`; };
+      const dsub = () => { sd.textContent = c.sel ? `${WD[c.sel.getDay()]}, ${c.sel.getDate()} ${MN[c.sel.getMonth()]} ${c.sel.getFullYear()}` : ''; };
+      const tsub = () => { if (c.live) stt.textContent = `${pad((W.hour.val() + 1) % 12 + (W.ap.val() ? 12 : 0))}:${pad(W.min.val())}`; };
+      W.month.onChange = v => { if (c.wm) { c.vm = v; label(); } };
+      W.year.onChange = v => { if (c.wm) { c.vy = 2020 + v; label(); } };
+      W.hour.onChange = W.min.onChange = W.ap.onChange = tsub;
+      // Recurring options open in a pop-up menu, like the repeat picker in Apple Calendar
+      const REP = ['Never', 'Every Day', 'Every Week', 'Every 2 Weeks', 'Every Month', 'Every Year', 'Custom'];
+      const mn = sc.appendChild(document.createElement('div'));
+      mn.className = 'mn';
+      const menu = () => { mn.innerHTML = REP.map(r => `<span data-o="${r}">${r === rv.textContent ? '<svg viewBox="0 0 15 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7.5 5.5 12 13.5 1.5"/></svg>' : ''}${r}</span>`).join(''); };
+      return {
+        W, pop: q('.dt-pop'), mn, mh: q('[data-mh]'),
+        menu(on, box) {
+          if (on) {
+            menu();
+            const b = box(this.pop), h = REP.length * 44 + 16, below = b.y + b.h + 8 + h < sc.parentElement.clientHeight * sc.offsetWidth / sc.parentElement.clientWidth;
+            mn.style.left = `${b.x + b.w + 6 - 250}px`;
+            mn.style.top = `${below ? b.y + b.h + 8 : b.y - 8 - h}px`;
+            mn.style.transformOrigin = below ? '90% 0' : '90% 100%';
+          }
+          mn.classList.toggle('on', on);
+        },
+        option: o => mn.querySelector(`[data-o="${o}"]`),
+        row: r => q(`.dt-row[data-r="${r}"]`),
+        day: n => days.querySelector(`[data-d="${n}"]`),
+        reset({ view, sel = null, time = null, rec = 'Never' }) {
+          c.sel = sel; c.vy = view.getFullYear(); c.vm = view.getMonth(); c.wm = false; c.open = null; c.live = false;
+          cal.classList.remove('wm');
+          W.month.set(c.vm); W.year.set(c.vy - 2020);
+          const t = time || [8, 0];
+          W.hour.set((t[0] % 12 || 12) - 1); W.min.set(t[1]); W.ap.set(t[0] >= 12 ? 1 : 0);
+          stt.textContent = ''; c.live = !!time; tsub();
+          label(); grid(); dsub(); rv.textContent = rec; mn.classList.remove('on');
+        },
+        open(r) { c.open = r; heights(); },
+        wheel(on) { c.wm = on; cal.classList.toggle('wm', on); if (!on) grid(); },
+        pick(n) { c.sel = new Date(c.vy, c.vm, n); grid(); dsub(); },
+        live() { c.live = true; },
+        rec(v) { rv.textContent = v; }
+      };
+    }
+
+    const SCENES = {
+      carelog: (sc, api) => careScene(sc, api),
+      recurring(sc, { wait, tap, drag, box }) {
+        const d = dtCtl(sc);
+        return {
+          reset() { d.reset({ view: new Date(2026, 4, 26), sel: new Date(2026, 4, 26), time: [8, 0] }); },
+          final() { d.reset({ view: new Date(2026, 5, 1), sel: new Date(2026, 5, 1), time: [7, 30], rec: 'Every Day' }); },
+          async play() {
+            await wait(900);
+            await tap(d.row('date')); d.open('date'); await wait(1000);
+            await tap(d.mh); d.wheel(true); await wait(600);
+            await drag(d.W.month, d.W.month.pos + 1); await wait(500);
+            await tap(d.mh); d.wheel(false); await wait(700);
+            await tap(d.day(1)); d.pick(1); await wait(800);
+            await tap(d.row('time')); d.open('time'); await wait(800);
+            await drag(d.W.hour, d.W.hour.pos - 1); await wait(300);
+            await drag(d.W.min, d.W.min.pos + 30); await wait(700);
+            await tap(d.row('time')); d.open(null); await wait(700);
+            await tap(d.pop); d.menu(true, box); await wait(1100);
+            const o = d.option('Every Day');
+            await tap(o); o.classList.add('hl'); await wait(160);
+            d.menu(false); d.rec('Every Day');
+          }
+        };
+      },
+      addtask(sc, { wait, tap, drag, el }) {
+        const d = dtCtl(sc), q = s => sc.querySelector(s);
+        const name = q('.ti-name'), cnt = q('.ti-cnt'), notes = q('.ti-notes'), kb = q('.kb'), scroll = q('.ti-scroll');
+        const NAME = 'Going to hospital', NOTES = "Bring Grandma's ID card and the latest lab results. Ask the doctor about her new medicine.";
+        const pan = v => { el.parentElement.style.transform = `translateY(${v}%)`; };
+        const setName = s => { name.querySelector('.tx').textContent = s; name.classList.toggle('has', !!s); cnt.textContent = `${s ? s.length : ''}/30`; };
+        const setNotes = s => { notes.querySelector('.tx').textContent = s; notes.classList.toggle('has', !!s); };
+        const focus = f => [name, notes].forEach(x => x.classList.toggle('focus', x === f));
+        const type = async (f, text, set, speed) => {
+          f.classList.add('typing');
+          for (let i = 0; i < text.length; i++) {
+            const ch = text[i], key = kb.querySelector(`[data-k="${ch.toLowerCase()}"]`);
+            kb.classList.toggle('up', ch !== ch.toLowerCase());
+            if (key) key.classList.add('p');
+            set(text.slice(0, i + 1));
+            await wait(75);
+            if (key) key.classList.remove('p');
+            await wait(speed * (.5 + Math.random()) + (ch === ' ' ? speed * .6 : 0));
+          }
+          kb.classList.remove('up');
+          f.classList.remove('typing');
+        };
+        const fill = (done) => {
+          setName(done ? NAME : ''); setNotes(done ? NOTES : ''); focus(null);
+          kb.classList.remove('on', 'up'); scroll.style.transform = ''; pan(12);
+          d.reset(done ? { view: new Date(2026, 4, 26), sel: new Date(2026, 4, 26), time: [13, 0] } : { view: new Date(2026, 4, 26) });
+        };
+        return {
+          reset() { fill(false); },
+          final() { fill(true); },
+          async play() {
+            await wait(900);
+            await tap(name); focus(name); kb.classList.add('on'); kb.classList.add('up'); pan(2); await wait(700);
+            await type(name, NAME, setName, 120); await wait(500);
+            await tap(q('.kb-ret')); focus(null); kb.classList.remove('on'); pan(12); await wait(700);
+            await tap(d.row('date')); d.open('date'); pan(-4); await wait(1000);
+            await tap(d.day(26)); d.pick(26); await wait(800);
+            await tap(d.row('time')); d.open('time'); pan(6); await wait(800);
+            d.live();
+            await drag(d.W.hour, d.W.hour.pos + 5); await wait(300);
+            await drag(d.W.ap, 1); await wait(700);
+            await tap(d.row('time')); d.open(null); pan(12); await wait(700);
+            await tap(notes); focus(notes); kb.classList.add('on'); scroll.style.transform = 'translateY(-176px)'; pan(-4); await wait(700);
+            await type(notes, NOTES, setNotes, 55); await wait(800);
+            pan(12); await wait(600);
+            await tap(q('.ti-ok')); focus(null); kb.classList.remove('on'); scroll.style.transform = '';
+          }
+        };
+      }
+    };
+
+    function careScene(sc, { wait, tap }) {
+      const q = s => sc.querySelector(s);
+      const after = q('.cl-after'), top = q('.cl-top'), sheet = q('.cl-new'), gal = q('.cl-gal'), det = q('.cl-det'), tx = q('.cl-tx'), photo = q('.cl-ph');
+      const TEXT = 'Nana is feeling better';
+      // Invisible tap targets at the button positions in the screenshots
+      const spot = (x, y) => Object.assign(sc.appendChild(document.createElement('span')), { style: `position:absolute;left:${x - 10}px;top:${y - 10}px;width:20px;height:20px` });
+      const plus = spot(358, 100), galBtn = spot(42, 495), nana = spot(352, 188), post = spot(350, 99), item = spot(200, 168);
+      const set = v => { tx.querySelector('.tx').textContent = v; tx.classList.toggle('has', !!v); };
+      const state = done => {
+        set(done ? TEXT : ''); tx.classList.remove('focus', 'typing'); photo.classList.toggle('on', done);
+        [top, sheet, gal].forEach(x => x.classList.remove('on'));
+        after.classList.toggle('on', done); det.classList.toggle('on', done);
+      };
+      return {
+        reset() { state(false); },
+        final() { state(true); },
+        async play() {
+          await wait(1100);
+          await tap(plus); sheet.classList.add('on'); top.classList.add('on'); tx.classList.add('focus'); await wait(1000);
+          tx.classList.add('typing');
+          for (let i = 0; i < TEXT.length; i++) {
+            const ch = TEXT[i], key = sc.querySelector(`.lk[data-k="${ch.toLowerCase()}"]`);
+            key.classList.toggle('up', ch !== ch.toLowerCase()); key.classList.add('p'); set(TEXT.slice(0, i + 1));
+            await wait(75); key.classList.remove('p');
+            await wait(115 * (.5 + Math.random()) + (ch === ' ' ? 70 : 0));
+          }
+          tx.classList.remove('typing'); await wait(600);
+          await tap(galBtn); gal.classList.add('on'); await wait(1100);
+          await tap(nana); await wait(120); gal.classList.remove('on'); await wait(380); photo.classList.add('on'); await wait(1400);
+          await tap(post); after.classList.add('on'); sheet.classList.remove('on'); top.classList.remove('on'); tx.classList.remove('focus'); await wait(1700);
+          await tap(item); det.classList.add('on');
+        }
+      };
+    }
+
+    function initScenes(root) {
+      root.querySelectorAll('[data-scene]').forEach(el => {
+        const sc = el.querySelector('.sc'), fit = sc.parentElement;
+        const btn = el.closest('.relative').querySelector('.lp-toggle');
+        let k = 1, paused = reduceMotion, visible = false, started = false;
+        new ResizeObserver(() => { k = fit.clientWidth / sc.offsetWidth; sc.style.transform = `scale(${k})`; }).observe(fit);
+        const dot = sc.appendChild(Object.assign(document.createElement('span'), { className: 'lp-tap' }));
+        // Waits only count down while the scene is on screen and playing
+        const wait = ms => new Promise(res => {
+          let left = ms, last = performance.now();
+          const tick = now => { if (!paused && visible) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); };
+          requestAnimationFrame(tick);
+        });
+        const box = t => { const r = t.getBoundingClientRect(), o = sc.getBoundingClientRect(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; };
+        const pt = t => { const b = box(t); return [b.x + b.w / 2, b.y + b.h / 2]; };
+        const place = (x, y) => { dot.style.left = `${x}px`; dot.style.top = `${y}px`; };
+        const tap = async t => { place(...pt(t)); dot.className = 'lp-tap'; void dot.offsetWidth; dot.classList.add('go'); await wait(230); };
+        const drag = async (w, to) => {
+          const [x, y] = pt(w.col), dir = Math.sign(to - w.pos);
+          dot.className = 'lp-tap'; dot.style.transition = 'none'; place(x, y + 36 * dir); void dot.offsetWidth;
+          dot.style.transition = ''; dot.classList.add('hold'); await wait(180);
+          place(x, y - 36 * dir);
+          const moving = w.to(to, 550 + 40 * Math.abs(to - w.pos));
+          await wait(280); dot.classList.remove('hold'); await moving;
+        };
+        const S = SCENES[el.dataset.scene](sc, { wait, tap, drag, box, el });
+        const instant = fn => { sc.classList.add('sc-now'); fn(); void sc.offsetWidth; sc.classList.remove('sc-now'); };
+        const run = async () => {
+          for (;;) {
+            instant(S.reset); sc.style.opacity = 1;
+            await S.play(); await wait(2600);
+            sc.style.opacity = 0; await wait(400);
+          }
+        };
+        const kick = () => { if (!started && !paused && visible) { started = true; run(); } };
+        const sync = () => { btn.setAttribute('aria-pressed', paused); btn.setAttribute('aria-label', paused ? 'Play walkthrough' : 'Pause walkthrough'); };
+        instant(paused ? S.final : S.reset); sync();
+        btn.addEventListener('click', () => { paused = !paused; sync(); kick(); });
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { threshold: 0.4 }).observe(el);
+      });
+    }
+
+    // Feature tabs in the story view
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-cs-tab]');
+      if (tab) {
+        const root = tab.closest('[data-cs-feat]');
+        root.querySelectorAll('[data-cs-tab]').forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        return;
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      const tab = e.target.closest && e.target.closest('[data-cs-tab]');
+      if (!tab || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      const tabs = [...tab.parentElement.querySelectorAll('[data-cs-tab]')];
+      const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); next.click();
+    });
+
+    // 2. CASE STUDY DEEP DIVE VIEW
+    function buildCaseStudyView(projectId) {
+      const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
+      if (!project) return buildHomeView();
+      if (project.story) return buildStoryView(project);
+
+      return `
+        <article class="space-y-20 animate-fadeIn">
+
+          <!-- 1. SNAPSHOT & HERO -->
+          <header class="space-y-8 max-w-4xl">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-accentTint text-accent font-semibold">${project.badge}</span>
+              </div>
+              <h1 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal leading-tight">
+                ${project.title}
+              </h1>
+              <p class="font-serif text-2xl sm:text-3xl text-muted italic">
+                ${project.subtitle}
+              </p>
+              <p class="text-base sm:text-lg text-charcoal font-sans leading-relaxed pt-2">
+                ${project.tagline}
+              </p>
+            </div>
+
+            <!-- SNAPSHOT GRID -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-surface border border-subtleBorder shadow-card">
+              <div class="space-y-1">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">My Role</p>
+                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.role}</p>
+              </div>
+              <div class="space-y-1">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Team</p>
+                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.team}</p>
+              </div>
+              <div class="space-y-1">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Timeline</p>
+                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.timeline}</p>
+              </div>
+              <div class="space-y-1">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Tools & Stack</p>
+                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.tools}</p>
+              </div>
+            </div>
+
+            <!-- HERO MOCKUP -->
+            <div class="w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-surface border border-subtleBorder overflow-hidden p-6 sm:p-12 flex items-center justify-center shadow-device">
+              <img src="${project.coverImage}" alt="${project.title} Full Showcase" class="max-h-full max-w-full object-contain rounded-xl" />
+            </div>
+
+            ${project.playableUrl ? `
+              <div class="p-4 rounded-xl bg-accentTint border border-accent/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <p class="font-medium text-xs text-charcoal">Playable Build Live on itch.io</p>
+                  <p class="text-xs text-muted">Playable in your desktop web browser with arrow keys + E to interact.</p>
+                </div>
+                <a href="${project.playableUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover transition-colors shrink-0">
+                  Play Tokekmon ↗
+                </a>
+              </div>
+            ` : ''}
+          </header>
+
+          <!-- 2. PROBLEM & THE INITIAL WRONG HYPOTHESIS -->
+          <section class="max-w-3xl space-y-6 pt-6 border-t border-subtleBorder">
+            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">01 · The Problem</span>
+            <h2 class="font-serif text-3xl font-medium text-charcoal">
+              ${project.problem.hook}
+            </h2>
+            <p class="text-base text-muted leading-relaxed font-sans">
+              ${project.problem.description}
+            </p>
+
+            <!-- Trade-off / Pivot Callout Box -->
+            <div class="p-6 rounded-2xl bg-surface border border-subtleBorder shadow-card space-y-2">
+              <p class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">The Pivot: Killing our initial assumption</p>
+              <p class="text-xs text-muted italic">"${project.problem.initialAssumption}"</p>
+              <p class="text-sm text-charcoal font-medium pt-1">
+                ${project.problem.pivotQuote}
+              </p>
+            </div>
+          </section>
+
+          <!-- 3. RESEARCH & WHAT PEOPLE ACTUALLY SAID -->
+          <section class="max-w-3xl space-y-6 pt-6 border-t border-subtleBorder">
+            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">02 · Qualitative Research</span>
+            <h2 class="font-serif text-3xl font-medium text-charcoal">
+              Listening deeply before pushing pixels
+            </h2>
+            <p class="text-base text-muted leading-relaxed font-sans">
+              ${project.research.methodology}
+            </p>
+
+            <!-- Participant Comparison Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              ${project.research.participants.map(part => `
+                <div class="p-5 rounded-xl bg-surface border border-subtleBorder space-y-2 shadow-card">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-accent font-semibold">${part.group}</span>
+                  <h4 class="font-serif text-base font-medium text-charcoal">${part.name}</h4>
+                  <p class="text-xs text-muted leading-relaxed">${part.insight}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Emotional Friction List -->
+            <div class="space-y-2 pt-2">
+              <p class="text-xs font-mono text-charcoal uppercase tracking-wider font-semibold">Core Emotional Pain Points Uncovered:</p>
+              <ul class="space-y-2 text-sm text-muted list-disc list-inside">
+                ${project.research.emotionalPains.map(pain => `<li>${pain}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-canvas border border-subtleBorder font-sans text-xs text-charcoal font-medium">
+              💡 <span class="font-semibold">Core Research Takeaway:</span> ${project.research.coreInsight}
+            </div>
+          </section>
+
+          <!-- 4. KEY DECISIONS & TRADE-OFFS (WHY THIS, NOT THAT) -->
+          <section class="space-y-8 pt-6 border-t border-subtleBorder">
+            <div class="max-w-3xl space-y-2">
+              <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">03 · Design Decisions</span>
+              <h2 class="font-serif text-3xl font-medium text-charcoal">
+                Trade-offs: Why this, not that
+              </h2>
+              <p class="text-sm text-muted">
+                Senior product design is defined by trade-offs under constraints, not arbitrary visual choices.
+              </p>
+            </div>
+
+            <div class="space-y-8">
+              ${project.keyDecisions.map((kd, idx) => `
+                <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-subtleBorder space-y-6 shadow-card">
+                  <div class="space-y-2">
+                    <span class="font-mono text-xs text-accent font-semibold">Decision 0${idx + 1}</span>
+                    <h3 class="font-serif text-2xl font-medium text-charcoal">${kd.decision}</h3>
+                    <p class="text-sm text-muted leading-relaxed font-sans">${kd.why}</p>
+                  </div>
+
+                  <!-- Before & After Comparison if images exist -->
+                  ${kd.beforeImage && kd.afterImage ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                      <div class="space-y-2">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-canvas border border-subtleBorder flex items-center justify-center p-3">
+                          <img src="${kd.beforeImage}" alt="${kd.beforeLabel}" class="max-h-full max-w-full object-contain" />
+                        </div>
+                        <p class="text-[11px] font-mono text-muted text-center">❌ ${kd.beforeLabel}</p>
+                      </div>
+
+                      <div class="space-y-2">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-canvas border border-accent/40 flex items-center justify-center p-3">
+                          <img src="${kd.afterImage}" alt="${kd.afterLabel}" class="max-h-full max-w-full object-contain" />
+                        </div>
+                        <p class="text-[11px] font-mono text-accent text-center font-medium">✓ ${kd.afterLabel}</p>
+                      </div>
+                    </div>
+                  ` : (kd.beforeLabel && kd.afterLabel) ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono pt-2">
+                      <div class="p-3 rounded-lg bg-canvas text-muted border border-subtleBorder">${kd.beforeLabel}</div>
+                      <div class="p-3 rounded-lg bg-accentTint text-accent border border-accent/30 font-semibold">${kd.afterLabel}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 5. FINAL SCREENS & SYSTEM ARCHITECTURE -->
+          <section class="space-y-8 pt-6 border-t border-subtleBorder">
+            <div class="max-w-3xl space-y-2">
+              <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">04 · The Shipped Experience</span>
+              <h2 class="font-serif text-3xl font-medium text-charcoal">
+                ${project.finalDesign.headline}
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              ${project.finalDesign.features.map(feat => `
+                <div class="p-6 rounded-2xl bg-surface border border-subtleBorder space-y-4 shadow-card">
+                  <div class="aspect-[16/11] rounded-xl bg-canvas border border-subtleBorder overflow-hidden flex items-center justify-center p-4">
+                    <img src="${feat.image}" alt="${feat.title}" class="max-h-full max-w-full object-contain rounded-lg shadow-sm" loading="lazy" />
+                  </div>
+                  <div class="space-y-1">
+                    <h3 class="font-serif text-xl font-medium text-charcoal">${feat.title}</h3>
+                    <p class="text-xs text-muted leading-relaxed font-sans">${feat.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- 6. COLLABORATION WITH DEVELOPERS -->
+          <section class="max-w-3xl space-y-4 pt-6 border-t border-subtleBorder">
+            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">05 · Engineering Collaboration</span>
+            <h2 class="font-serif text-3xl font-medium text-charcoal">${project.collaboration.title}</h2>
+            <p class="text-sm text-muted leading-relaxed font-sans">
+              ${project.collaboration.notes}
+            </p>
+          </section>
+
+          <!-- 7. RESULTS, FEEDBACK & WHAT I WOULD MEASURE NEXT -->
+          <section class="max-w-3xl space-y-6 pt-6 border-t border-subtleBorder">
+            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">06 · Evaluation & Reflections</span>
+            <h2 class="font-serif text-3xl font-medium text-charcoal">
+              What happened & what I learned
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-xl bg-surface border border-subtleBorder space-y-1.5 shadow-card">
+                <p class="font-mono text-xs uppercase text-accent font-semibold">User Testing & Feedback</p>
+                <p class="text-xs text-muted leading-relaxed">${project.results.findings}</p>
+              </div>
+              <div class="p-5 rounded-xl bg-surface border border-subtleBorder space-y-1.5 shadow-card">
+                <p class="font-mono text-xs uppercase text-accent font-semibold">Metrics to Track at Scale</p>
+                <p class="text-xs text-muted leading-relaxed">${project.results.metricsToTrack}</p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-canvas border border-subtleBorder space-y-2">
+              <p class="font-mono text-xs text-charcoal font-semibold uppercase tracking-wider">Personal Reflection</p>
+              <p class="text-sm text-muted leading-relaxed font-sans italic">
+                "${project.results.reflection}"
+              </p>
+            </div>
+          </section>
+
+          <!-- MORE PROJECTS -->
+          ${moreProjects(project.id)}
+
+        </article>
+      `;
+    }
+
+    // ---------- Case study menu ----------
+    // On a case study the side menu (and the phone top bar) lists that case study's sections,
+    // using the small label above each heading. Each item jumps to its section and lights up while you read it.
+    const deskNav = document.querySelector('#sideNav nav');
+    const mobNav = document.querySelector('header.sticky nav');
+    const homeNav = { desk: deskNav.innerHTML, mob: mobNav.innerHTML, mobClass: mobNav.className };
+    let caseSpy = null;
+    // On a case study the "Valentica" name takes you back to the works list on the main page.
+    const brandLinks = [...document.querySelectorAll('[data-brand]')];
+    function setBrandLinks(onCase) {
+      brandLinks.forEach(a => {
+        a.href = onCase ? 'Index4.html#work' : '#intro';
+        a.onclick = onCase ? null : (e) => scrollToSection('intro', e);
+        if (onCase) a.setAttribute('aria-label', 'Valentica, back to all selected works');
+        else a.removeAttribute('aria-label');
+      });
+    }
+
+    function restoreHomeNav() {
+      setBrandLinks(false);
+      if (caseSpy) { window.removeEventListener('scroll', caseSpy); caseSpy = null; }
+      deskNav.innerHTML = homeNav.desk;
+      mobNav.innerHTML = homeNav.mob;
+      mobNav.className = homeNav.mobClass;
+    }
+
+    function setCaseNav() {
+      const art = document.querySelector('#app article');
+      if (!art) return;
+      setBrandLinks(true);
+      initLoops(art);
+      // older case study layouts: name each section after its "01 · The Problem" style label, the header is the intro
+      const head = art.querySelector(':scope > header');
+      if (head && !head.dataset.nav) head.dataset.nav = 'Intro';
+      art.querySelectorAll(':scope > section:not([data-nav])').forEach(sec => {
+        const tag = sec.querySelector('span.font-mono, p.font-mono');
+        if (tag) sec.dataset.nav = tag.textContent.replace(/^\s*\d+\s*·\s*/, '').trim();
+      });
+      const items = [...art.querySelectorAll('[data-nav]')].map((el, i) => {
+        if (!el.id) el.id = 'cs-' + i + '-' + el.dataset.nav.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        return { id: el.id, label: el.dataset.nav.charAt(0).toUpperCase() + el.dataset.nav.slice(1).toLowerCase() };
+      });
+      deskNav.innerHTML = items.map(it => `<button type="button" data-target="${it.id}" class="nav-item block text-left text-xs xl:text-sm font-medium text-muted hover:text-charcoal transition-colors">${it.label}</button>`).join('');
+      mobNav.className = 'flex items-center gap-4 text-xs font-medium text-muted overflow-x-auto whitespace-nowrap min-w-0 ml-6 cs-mobnav';
+      mobNav.innerHTML = items.map(it => `<button type="button" data-target="${it.id}" class="mobile-nav-link shrink-0 min-h-[44px] hover:text-charcoal transition-colors">${it.label}</button>`).join('');
+
+      // the section whose top has passed 30% of the screen is the one being read
+      const els = items.map(it => document.getElementById(it.id));
+      caseSpy = () => {
+        const line = window.innerHeight * 0.3;
+        let cur = els[0];
+        els.forEach(el => { if (el.getBoundingClientRect().top <= line) cur = el; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = els[els.length - 1];
+        document.querySelectorAll('[data-target]').forEach(b => {
+          const on = b.dataset.target === cur.id;
+          b.classList.toggle('active', on);
+          if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+          if (on && b.classList.contains('mobile-nav-link')) {
+            const row = b.parentElement, r = row.getBoundingClientRect(), br = b.getBoundingClientRect();
+            row.scrollTo({ left: row.scrollLeft + (br.left - r.left) - (row.clientWidth - br.width) / 2, behavior: 'smooth' });
+          }
+        });
+      };
+      window.addEventListener('scroll', caseSpy, { passive: true });
+      caseSpy();
+    }
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-target]');
+      if (!b) return;
+      const el = document.getElementById(b.dataset.target);
+      if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // Render Router
+    function renderApp() {
+      const view = appState.currentView;
+      if (view === 'home' || view === 'intro' || view === 'work' || view === 'about' || view === 'contact') {
+        restoreHomeNav();
+        appContainer.innerHTML = buildHomeView();
+        setTimeout(initScrollSpy, 50);
+      } else {
+        const project = PORTFOLIO_DATA.projects.find(p => p.id === view);
+        if (project) {
+          appContainer.innerHTML = `
+            <div class="space-y-8 animate-fadeIn">
+              ${buildCaseStudyView(view)}
+            </div>
+          `;
+          setCaseNav();
+        } else {
+          restoreHomeNav();
+          appContainer.innerHTML = buildHomeView();
+          setTimeout(initScrollSpy, 50);
+        }
+      }
+    }
+
+    // Hash change handler for browser history
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      if (['intro', 'work', 'about', 'contact'].includes(hash)) {
+        if (appState.currentView !== 'home') {
+          appState.currentView = 'home';
+          renderApp();
+        }
+        setTimeout(() => {
+          const el = document.getElementById(hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      } else if (appState.currentView !== hash) {
+        appState.currentView = hash;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderApp();
+      }
+    });
+
+    // Initialize App
+    const initialHash = window.location.hash.replace('#', '') || 'home';
+    if (['intro', 'work', 'about', 'contact'].includes(initialHash)) {
+      appState.currentView = 'home';
+      renderApp();
+      setTimeout(() => {
+        const el = document.getElementById(initialHash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    } else {
+      appState.currentView = initialHash;
+      renderApp();
+    }
+  </script>
+</body>
+</html>
