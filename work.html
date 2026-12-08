@@ -109,13 +109,6 @@
     .cs-more:hover img.cs-more-shot { transform: translate(-50%, 4%); }
     .cs-more:focus-visible { outline: 2px solid #141414; outline-offset: 6px; border-radius: 1rem; }
     @media (prefers-reduced-motion: reduce) { .cs-more-shot { transition: none; } }
-    /* Outcome results: big statements in a two-by-two grid, separated by hairlines, ahead of everything else in the section */
-    .cs-results { display: grid; border-top: 1px solid #141414; list-style: none; margin: 0; padding: 0; }
-    .cs-result { padding: 1.25rem 0; border-bottom: 1px solid #E3E0DA; font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; font-weight: 500; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; color: #141414; text-wrap: balance; }
-    @media (min-width: 52em) {
-      .cs-results { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
-      .cs-result { padding: 1.75rem 0; }
-    }
     #app article p { text-wrap: pretty; }
     /* JagaKin header and At a glance, from the Figma redesign */
     .cs-name { font-size: 1.875rem; line-height: 1; }
@@ -127,6 +120,16 @@
     .cs-glance-card li > span { display: block; margin-top: .375rem; font-size: 1.125rem; line-height: 1.6; color: #5F5E5B; text-wrap: pretty; }
     .cs-glance-card li + li { padding-top: 1.25rem; border-top: 1px solid rgba(20, 20, 20, .1); }
     @media (min-width: 52em) { .cs-glance { grid-template-columns: 1fr 1fr; } .cs-top:has(.cs-title) { column-gap: 2.5rem; } }
+    .cs-quote { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(14rem, 40vw, 24rem); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 1.5rem; background: #F1EEE9; }
+    .cs-quote > p:last-child { margin-top: .75rem; font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.25rem); line-height: 1.05; letter-spacing: -.02em; }
+    .cs-play { display: inline-flex; align-items: center; gap: .375rem; min-height: 48px; margin-top: 1.25rem; padding: 0 1.375rem; border-radius: 999px; background: #141414; color: #FFFFFF; font-weight: 500; }
+    .cs-play:hover { background: #000000; }
+    .cs-play:focus-visible, .cs-credits a:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+    .cs-credits a { text-decoration: underline; text-underline-offset: 3px; }
+    .cs-credits a:hover { color: #141414; }
+    .cs-top-wide .cs-top-phone { width: 100%; max-width: 28rem; }
+    .cs-top-wide .cs-top-phone img { border-radius: 1rem; }
+    @media (min-width: 72em) { .cs-top.cs-top-wide { grid-template-columns: minmax(0, 1fr) 27rem; } }
     /* JagaKin beats */
     .cs-load { background: #F1EEE9; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem); }
     .cs-load-pick { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: #FAF8F5; }
@@ -155,19 +158,13 @@
     .cs-slide input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; touch-action: pan-y; }
     .cs-slide:has(input:focus-visible) { outline: 2px solid #141414; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) { .cs-load-face { transition: none; } }
-    /* Solution features: tabs per group, then that group's feature cards */
-    .cs-feat { border: 1px solid #E3E0DA; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: #FFFFFF; }
-    .cs-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding: .25rem; border-radius: 999px; background: #F1EEE9; margin-bottom: 1.75rem; }
-    .cs-tabs button { min-height: 44px; border-radius: 999px; font-size: 1rem; color: #5F5E5B; transition: background-color .2s, color .2s; }
-    .cs-tabs button[aria-selected="true"] { background: #FFFFFF; color: #141414; font-weight: 600; box-shadow: 0 1px 3px rgba(20, 20, 20, .08); }
-    .cs-tabs button:hover { color: #141414; }
-    .cs-panel > p { margin-bottom: 1.25rem; }
+    /* Solution cards */
     .cs-cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 18rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
     .cs-cards > * { scroll-snap-align: start; }
     @media (min-width: 52em) { .cs-cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } }
     @media (min-width: 52em) { .cs-cards.cs-swipe { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 17rem; gap: 1.5rem; overflow-x: auto; } }
+    @media (min-width: 52em) { .cs-cards.cs-swipe-wide { grid-auto-columns: 27rem; } }
     .cs-swipe:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
-    @media (prefers-reduced-motion: reduce) { .cs-tabs button { transition: none; } }
     /* Screen walkthroughs in the solution cards */
     .lp-screen { position: absolute; left: 4.457%; top: 2.979%; width: 91.304%; height: 95.146%; border-radius: 15% / 7%; box-shadow: 0 0 0 6px #000; overflow: hidden; background: #FFFFFF; }
     .lp-screen .lp-step { position: absolute; inset: 0; opacity: 0; }
@@ -377,9 +374,6 @@
       header.sticky { position: static !important; }
       /* the swipeable feature row becomes a two-column grid so every card is on paper */
       /* print: every group and every feature open, each with its own screen */
-      .cs-tabs { display: none !important; }
-      .cs-panel[hidden] { display: block !important; }
-      .cs-panel { margin-bottom: 1.5rem; }
       .cs-cards { grid-auto-flow: row !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; overflow: visible !important; }
       .rounded-2xl, figure, li { break-inside: avoid; }
       h1, h2 { break-after: avoid; }
@@ -526,7 +520,6 @@
       
           // The story told in Notion (Revision 2). buildStoryView renders this instead of the older fields below when it exists.
           story: {
-            "layout": "v2",
             "intro": "JagaKin is an iOS app for when your mum or dad gets sick and you suddenly become their caregiver. It helps you hand out care tasks to the rest of the family, so you're not doing it all alone.",
             "skills": "Research synthesis · Feature ideation · End-to-end UX",
             "facts": [
@@ -548,7 +541,6 @@
             ],
             // Paraphrased from a conversation, so it never goes in quote marks
             "feedback": {
-              "light": true,
               "label": "What's next",
               "heading": "Preloaded task templates, so the initial setup is less overwhelming.",
               "text": "I had the opportunity to receive feedback from <strong>Mohamed Samir, Apple's Human Interface Guidelines Lead</strong>. I told him we wanted to make the load as light as possible. He pointed out that making tasks one by one is also a load, so if they're repeatable, we could preload them based on the patient's needs."
@@ -760,21 +752,23 @@
               { "label": "My role", "value": "Lead Designer" },
               { "label": "Type", "value": "Tech & Framework Challenge at Apple Developer Academy" },
               { "label": "Team", "value": "5 people" },
-              { "label": "Skills", "value": "UI/UX design, research synthesis, designing for iPhone and Apple Watch" },
-              { "label": "Built", "value": "Working prototype: Apple Watch, iPhone and an ESP32 smart pillow" }
+              { "label": "Product", "value": "Working prototype: Apple Watch, iPhone and an ESP32 smart pillow" }
             ],
             "did": [
-              { "lead": "Designed for two devices,", "text": "iPhone and Apple Watch, plus the pillow they connect to" },
+              { "lead": "Designed for 2 devices", "text": "iPhone and Apple Watch, plus the pillow they connect to" },
               { "lead": "Worked closely with the developers", "text": "to understand the heart rate data and its limitations" },
-              { "lead": "Set four things to keep in mind", "text": "before designing, starting with careful wording" },
-              { "lead": "Revised the tracking screen", "text": "so the punch counter and timer sit at the centre" },
-              { "lead": "Simplified the summary graph", "text": "into a session detail sheet with a clearer heart rate chart" }
+              { "lead": "Revised 2 screens", "text": "so the punch counter and timer sit at the centre, and the heart rate chart is clearer" }
             ],
             "outcome": [
               { "lead": "Working prototype", "text": "connecting Apple Watch, iPhone and a custom ESP32 smart pillow" },
               { "lead": "Complete session flow", "text": "with punch and recovery tracking, running in the background" },
               { "lead": "Demonstrated", "text": "at the Apple Developer Academy challenge" }
             ],
+            "feedback": {
+              "label": "What's next",
+              "heading": "Make the experience friendlier and warmer while keeping it professional.",
+              "text": "If I were to continue working on Thump, I'd also want to test the wording and visual indicators with actual users, and explore how Thump could support activities involving movement."
+            },
             "hero": {
               "src": "assets/thump/Activity/Start.png",
               "alt": "Thump tracking a studying session: 2 times pillow punched, a timer at 01:00:10 and a pause button"
@@ -821,40 +815,25 @@
                 "heading": "Maybe we didn't need to know how someone felt after all.",
                 "paragraphs": [
                   "This made us rethink what we wanted Thump to do. Instead of trying to detect stress, we decided to focus on noticing possible tension episodes.",
-                  "This became the principle behind Thump:",
-                  "<span class=\"block font-serif text-3xl sm:text-4xl font-medium text-charcoal py-2\">Notice, not diagnose.</span>",
-                  "We wanted Thump to help users notice what was happening without telling them how they should feel.",
-                  "There were a few things I kept in mind when designing the experience:"
+                  "We wanted Thump to help users notice what was happening without telling them how they should feel."
                 ],
-                "notes": [
-                  {
-                    "n": "01",
-                    "title": "Be careful with our wording",
-                    "text": "We should describe what the app observes rather than label users as stressed."
-                  },
-                  {
-                    "n": "02",
-                    "title": "Work with what the technology can do",
-                    "text": "The devices worked best when users were stationary, so we focused on activities such as studying, coding and gaming."
-                  },
-                  {
-                    "n": "03",
-                    "title": "Make the device connections easy to understand",
-                    "text": "Since the experience involved an Apple Watch, iPhone and pillow, users needed to know what was connected and what was happening."
-                  },
-                  {
-                    "n": "04",
-                    "title": "Don't make health claims",
-                    "text": "We're not health professionals, so the app shouldn't present its readings as medical conclusions."
-                  }
-                ]
+                "idea": {
+                  "quoteLabel": "The principle behind Thump",
+                  "quote": "Notice, not diagnose.",
+                  "listTitle": "Design notes I kept in mind",
+                  "list": [
+                    { "title": "Be careful with our wording", "text": "We should describe what the app observes rather than label users as stressed." },
+                    { "title": "Work with what the technology can do", "text": "The devices worked best when users were stationary, so we focused on activities such as studying, coding and gaming." },
+                    { "title": "Make the device connections easy to understand", "text": "Since the experience involved an Apple Watch, iPhone and pillow, users needed to know what was connected and what was happening." },
+                    { "title": "Don't make health claims", "text": "We're not health professionals, so the app shouldn't present its readings as medical conclusions." }
+                  ]
+                }
               },
               {
                 "label": "The solution",
                 "heading": "Three devices working together to help users let it out.",
-                "features": [
+                "cards": [
                   {
-                    "cat": "Recognise",
                     "title": "Possible tension detection",
                     "what": "Uses elevated heart rate while stationary, compared with the user's resting heart rate, to flag a possible tension episode.",
                     "why": "Helps users notice possible tension without claiming to know how they feel.",
@@ -863,7 +842,6 @@
                     "alt": "Apple Watch notification: Possible Tension Detected. Try to smash the pillow to release your tension"
                   },
                   {
-                    "cat": "Recognise",
                     "title": "Activity status indicator",
                     "what": "Shows whether the app is listening, paused, detecting possible tension or disconnected.",
                     "why": "Helps users understand what's happening across the connected devices.",
@@ -872,7 +850,6 @@
                     "loop": [{"src": "assets/thump/Activity/Start.png", "hold": 1800}, {"src": "assets/thump/Activity/Pause tracking.png", "hold": 1800}, {"src": "assets/thump/Activity/During tracking, but tense detected.png", "hold": 2200}]
                   },
                   {
-                    "cat": "Release",
                     "title": "Tension relief session",
                     "what": "Invites users to punch the pillow while the sensor measures the impact.",
                     "why": "Gives users a physical way to release tension.",
@@ -881,7 +858,6 @@
                     "loop": [{"src": "assets/thump/Activity/Choose activity screen.png", "hold": 1600, "tap": [88, 30]}, {"src": "assets/thump/Activity/Start.png", "t": "push", "hold": 2400}]
                   },
                   {
-                    "cat": "Release",
                     "title": "Session tracking",
                     "what": "Records punch activity and how long it takes for the user's heart rate to recover.",
                     "why": "Gives users a record of each session.",
@@ -890,7 +866,6 @@
                     "loop": [{"src": "assets/thump/Apple Watch - Main Screen/4.png", "hold": 1800, "tap": [71, 82]}, {"src": "assets/thump/Apple Watch - Session Active/Series 11 46mm Copy@2x.png", "hold": 2200}]
                   },
                   {
-                    "cat": "Keep track",
                     "title": "Activity summary",
                     "what": "Brings together activity, punch count, tense duration and average recovery time.",
                     "why": "Helps users become more aware of when possible tension episodes happen during their activities.",
@@ -899,7 +874,6 @@
                     "alt": "Sessions summary filtered by day, with tensest activity, total punches, tense duration, average recovery time and history"
                   },
                   {
-                    "cat": "Keep track",
                     "title": "Session details",
                     "what": "Shows more information about an individual session, including its heart rate chart.",
                     "why": "Lets users explore their own records and decide what they want to take away from them.",
@@ -914,7 +888,8 @@
                 "heading": "From exploring frameworks to building something we could actually use.",
                 "image": {
                   "src": "assets/images/06-case-studies-2-but-i-tried-to--photo-2026-07-11-09-55-26.jpg",
-                  "alt": "The Thump team holding cards next to the Thump screens at the Apple Developer Academy challenge"
+                  "alt": "The Thump team holding cards next to the Thump screens at the Apple Developer Academy challenge",
+                  "crop": "50% 79%"
                 },
                 "paragraphs": [
                   "We managed to build a working prototype connecting the Apple Watch, iPhone and custom smart pillow.",
@@ -922,26 +897,7 @@
                   "The experience also worked in the background.",
                   "Other learners who tried the prototype found punching the pillow fun. One thing they wished for was the ability to use Thump during activities involving movement, rather than only stationary activities."
                 ],
-                "listTitle": "Project outcome",
-                "list": [
-                  "Working prototype connecting Apple Watch, iPhone and a custom ESP32 smart pillow.",
-                  "Core Bluetooth integration between the iPhone and pillow.",
-                  "Complete session flow with punch and recovery tracking.",
-                  "Demonstrated at the Apple Developer Academy challenge."
-                ],
-                "after": [
-                  "Since this was an Academy challenge, we didn't have post-launch metrics to measure its actual impact on users."
-                ]
-              },
-              {
-                "label": "Reflection",
-                "heading": "Sometimes, knowing what not to design is just as important.",
-                "paragraphs": [
-                  "One of the biggest things I learned from Thump was that I couldn't design an experience based only on what we wanted the technology to do. I needed to understand what it could actually do.",
-                  "Working closely with the developers helped me understand the data and its limitations. It also changed how I approached the interface, especially when deciding what information to show and how to communicate it.",
-                  "I also learned how much a single word can change the way someone perceives an experience. We initially wanted to detect stress, but eventually realised that simply noticing possible tension was a more responsible approach.",
-                  "If I were to continue working on Thump, I'd like to make the experience friendlier and warmer while keeping it professional. I'd also want to test the wording and visual indicators with actual users, and explore how Thump could support activities involving movement."
-                ]
+                "footnote2": "Since this was an Academy challenge, we didn't have post-launch metrics to measure its actual impact on users."
               },
               {
                 "label": "Challenges",
@@ -971,6 +927,15 @@
                       "label": "After: a session detail sheet with one heart rate chart"
                     }
                   }
+                ]
+              },
+              {
+                "label": "Reflection",
+                "heading": "Sometimes, knowing what not to design is just as important.",
+                "paragraphs": [
+                  "One of the biggest things I learned from Thump was that I couldn't design an experience based only on what we wanted the technology to do. I needed to understand what it could actually do.",
+                  "Working closely with the developers helped me understand the data and its limitations. It also changed how I approached the interface, especially when deciding what information to show and how to communicate it.",
+                  "I also learned how much a single word can change the way someone perceives an experience. We initially wanted to detect stress, but eventually realised that simply noticing possible tension was a more responsible approach."
                 ]
               }
             ]
@@ -1078,6 +1043,122 @@
           tagline: "Turning a quirky gecko idea into a playable, cozy management loop.",
           playableUrl: "https://mayunngrh.itch.io/tokekmon",
           
+          // Told in Valen's own words, from the Notion write-up (Revision 2).
+          story: {
+            "intro": "Tokekmon is a game jam project where we turned a random idea about gecko breeding into a cozy shop‑management simulation.",
+            "facts": [
+              { "label": "My role", "value": "Game and UI Designer" },
+              { "label": "Type", "value": "Game jam at Game Seed Indonesia" },
+              { "label": "Team", "value": "Me, Mayun and Jessi" },
+              { "label": "Timeline", "value": "3 weeks" },
+              { "label": "Product", "value": "Browser game on itch.io" }
+            ],
+            "did": [
+              { "lead": "Shaped the idea into a game", "text": "defining its objectives, gameplay loop and overall experience" },
+              { "lead": "Designed 3 gameplay systems", "text": "breeding, adventures, and a shop with negotiation" },
+              { "lead": "Designed the UI and visual direction", "text": "with wireframes and references for the artist, and a Game Design Document for the team" }
+            ],
+            "outcome": [
+              { "lead": "Playable prototype in 3 weeks", "text": "by a team of 3 with no experience making games" },
+              { "lead": "Breeding and shop systems", "text": "implemented and playable" },
+              { "lead": "Adventure system partially built", "text": "players can dispatch geckos, but we didn't finish the full trait progression" }
+            ],
+            "hero": {
+              "src": "assets/images/09-case-studies-3-but-i-tried-to--image.png",
+              "alt": "Tokekmon: the player in their bedroom, with the gecko tank, bed and desk",
+              "wide": true,
+              "play": "https://mayunngrh.itch.io/tokekmon",
+              "note": "Use the arrow keys to move around and E to interact."
+            },
+            "feedback": {
+              "label": "What's next",
+              "heading": "Finish by our goal, instead of an all-nighter on the last day.",
+              "text": "I want to get better at keeping deadlines, and at communication as well."
+            },
+            "credits": "Tokekmon was created using a combination of original team work and free assets. Music: <a href='https://chajamakesmusic.itch.io/cute-and-silly-rpg-music-pack'>Cute and Silly RPG Music Pack</a>. Map: <a href='https://amanz.itch.io/fantasy-map-assets-pack-lite'>Fantasy Map Assets Pack Lite</a>. House: <a href='https://isbace26.itch.io/house-opening-and-closing-the-door'>House Opening and Closing the Door</a>. Sky: Free Sky with Clouds Pixel Art Set. UI: <a href='https://dobo-ui.itch.io/vector-ui-pack'>Vector UI Pack</a>, <a href='https://hazmat-game-studios.itch.io/hand-drawn-ui-pack'>Hand Drawn UI Pack</a> and <a href='https://amanz.itch.io/skymon-icon-pack-free'>Skymon Icon Pack</a>. Font: <a href='https://fonts.google.com/specimen/Patrick+Hand'>Patrick Hand</a>.",
+            "sections": [
+              {
+                "label": "Context",
+                "heading": "We had three weeks, a team of three, and absolutely no experience making games.",
+                "paragraphs": [
+                  "When we joined Game Seed Indonesia, we were given a theme and challenged to turn it into a playable game.",
+                  "We didn't want to spend too much time worrying about making the perfect game. <strong>Instead, we agreed to focus on learning, experimenting, and seeing how far we could take our ideas.</strong>"
+                ]
+              },
+              {
+                "label": "Brainstorm",
+                "heading": "After an hour of discussion, we landed on geckos.",
+                "paragraphs": [
+                  "After the theme was dropped (Inner Childhood Dreams; So Absurd, It's Cool; Meme Driven), we brainstormed what kind of game we wanted to make for each theme.",
+                  "<strong>We collectively decided to explore the idea of gecko breeding and farming.</strong>"
+                ],
+                "sketches": [
+                  { "src": "assets/images/11-case-studies-3-but-i-tried-to--image.png", "alt": "Sticky notes of game ideas for the theme So Absurd, It's Cool, with a vote on Tokek Catcher", "caption": "Board of our brainstorming ideas", "wide": true }
+                ]
+              },
+              {
+                "label": "Approach",
+                "heading": "Turning the idea into a game experience",
+                "paragraphs": [
+                  "From there, I took the lead in shaping the idea into a more defined game experience. I proposed a 2D top-down simulation game where players could breed, raise, and sell geckos while managing a small shop.",
+                  "<strong>Instead of focusing on battles or competition, the main experience would be about discovering new gecko varieties and gradually growing the shop.</strong>"
+                ],
+                "idea": {
+                  "image": { "src": "assets/images/12-case-studies-3-but-i-tried-to--image.png", "alt": "The core gameplay loop: breed, hatch, raise the price value with quality feed, dispatch to evolve the gecko, sell, then upgrade and expand the shop", "caption": "The core gameplay loop" },
+                  "listTitle": "Design notes I kept in mind",
+                  "list": [
+                    { "title": "Cozy and approachable" },
+                    { "title": "A simple cycle players could understand" },
+                    { "title": "Reasons to keep experimenting" },
+                    { "title": "Meaningful decisions to make" }
+                  ]
+                },
+                "sketches": [
+                  { "src": "assets/images/15-case-studies-3-but-i-tried-to--image.png", "alt": "A layout of the house and shop with arrows to hand-drawn wireframes and reference images", "caption": "The sketch I used to communicate how the game should look, with the references", "wide": true }
+                ]
+              },
+              {
+                "label": "The solution",
+                "heading": "I wanted each system to have its own purpose.",
+                "wideCards": true,
+                "cards": [
+                  { "title": "Breeding and color inheritance", "what": "Geckos inherit different color genes from their parents, so players can discover uncommon, rare, and legendary colors.", "why": "Makes breeding feel like more than just producing another gecko. Each pairing could lead to a new discovery.", "still": true, "src": "assets/images/09-case-studies-3-but-i-tried-to--image.png", "pos": "0% 100%", "zoom": 1.6, "zoomAt": "4% 53%", "alt": "The gecko tank in the corner of the player's bedroom" },
+                  { "title": "Traits through adventures", "what": "Geckos earn traits through repeated adventures, inspired by epigenetics. A trip to the baseball field would eventually lead to a baseball-related trait.", "why": "Gives players another reason to explore different locations and develop their geckos over time.", "still": true, "src": "assets/images/14-case-studies-3-but-i-tried-to--image.png", "pos": "100% 50%", "alt": "The dispatch screen: a list of available geckos over the map, with the Sausage Factory selected" },
+                  { "title": "Shop and negotiation", "what": "Some customers accept the listed price, while others try to negotiate. Players can accept the lower offer, hold their price, or reject the deal.", "why": "Creates small decisions without making the game feel too stressful.", "still": true, "src": "assets/images/13-case-studies-3-but-i-tried-to--image.png", "pos": "50% 50%", "alt": "The selling screen: available geckos on the left and the sell box on the right" }
+                ],
+                "credit": "I designed the UI screens and used freely available UI assets to help establish a consistent visual direction within our limited time and resources."
+              },
+              {
+                "label": "Outcome",
+                "heading": "From a random idea to a playable prototype",
+                "paragraphs": [
+                  "We developed a playable prototype of Tokekmon for the game jam. The breeding and shop systems were implemented and playable.",
+                  "The adventure system was partially implemented: players could dispatch geckos, but the full trait-development progression was not completed within the game jam scope.",
+                  "Although we did not complete every planned mechanic, <strong>we were able to turn the initial idea into a playable experience with its own gameplay systems, visual direction, and progression concept.</strong>"
+                ]
+              },
+              {
+                "label": "Challenges",
+                "heading": "We realised there was too much to do.",
+                "paragraphs": [
+                  "In the middle of it, we just took our time building and then realised that there was too much to do. <strong>The timeline board we used wasn't really utilised.</strong>",
+                  "We set aside some planned features, such as Town Board submissions, to keep the project manageable."
+                ],
+                "sketches": [
+                  { "src": "assets/images/16-case-studies-3-but-i-tried-to--image.png", "alt": "Timeline board from mid June to early July: ideation, prototype, polishing, pitch deck and final submission", "caption": "Our timeline board", "wide": true }
+                ]
+              },
+              {
+                "label": "Reflection",
+                "heading": "Having a good idea is only one part of the process.",
+                "paragraphs": [
+                  "Working with a small team taught me how important it is to understand each teammate's role, communicate ideas clearly, and consider what is realistic for everyone to build. Creating the GDD, wireframes, and references helped us stay aligned, while discussions allowed us to adjust our ideas together.",
+                  "I also became more aware of how each role contributes to the bigger picture and where I could step in to support the team. <strong>It taught me that good design isn't just about what I envision, but also about making sure the team can bring that vision to life together.</strong>"
+                ]
+              }
+            ]
+          },
+
           snapshot: {
             role: "Game & UI Designer (Core loop design, breeding systems, UI wireframes, asset sourcing)",
             team: "3 (Mayun: Programmer, Jessi: Artist, Valen: Designer)",
@@ -1656,6 +1737,13 @@
       };
       const phone = (src, alt, load = 'lazy') => `<div class="cs-phone"><img class="screen" src="${src}" alt="${alt}" loading="${load}" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" loading="${load}" decoding="async"></div>`;
 
+      const cardMedia = (f) => {
+        if (f.loop || f.scene) return loopMedia(f);
+        if (f.still) return `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="w-full h-full object-cover" style="object-position:${f.pos}${f.zoom ? `;transform:scale(${f.zoom});transform-origin:${f.zoomAt}` : ''}" loading="lazy" decoding="async">`;
+        if (f.watch) return `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="cs-watch" width="416" height="496" loading="lazy" decoding="async">`;
+        return `<div class="w-3/4 translate-y-[12%]">${phone(encodeURI(f.src), f.alt)}</div>`;
+      };
+
       const section = (sec) => {
         let body = '';
         if (sec.paragraphs) body += `<div class="max-w-3xl space-y-4">${para(sec.paragraphs)}</div>`;
@@ -1692,11 +1780,27 @@
               ${sec.slider.note ? `<p class="pt-4 text-lg text-muted leading-relaxed">${sec.slider.note}</p>` : ''}
             </div>
           </div>`;
+        if (sec.idea) body += `
+          <div class="cs-idea">
+            ${sec.idea.image ? `
+            <figure class="space-y-3">
+              <div class="rounded-3xl overflow-hidden bg-white p-4"><img src="${sec.idea.image.src}" alt="${sec.idea.image.alt}" class="w-full h-auto" loading="lazy" decoding="async"></div>
+              <figcaption class="text-base text-muted">${sec.idea.image.caption}</figcaption>
+            </figure>` : `
+            <div class="cs-quote">
+              ${label(sec.idea.quoteLabel)}
+              <p class="font-serif font-medium">${sec.idea.quote}</p>
+            </div>`}
+            <div>
+              ${label(sec.idea.listTitle)}
+              <ul class="cs-rules">${sec.idea.list.map(x => `<li><span class="font-serif">${x.title}</span>${x.text ? `<p class="mt-1 text-lg font-normal text-muted leading-relaxed">${x.text}</p>` : ''}</li>`).join('')}</ul>
+            </div>
+          </div>`;
         if (sec.cards) body += `
-          <div class="cs-cards cs-swipe" tabindex="0" role="region" aria-label="Features, swipe or scroll sideways">
+          <div class="cs-cards cs-swipe${sec.wideCards ? ' cs-swipe-wide' : ''}" tabindex="0" role="region" aria-label="Features, swipe or scroll sideways">
             ${sec.cards.map(f => `
               <div class="space-y-4">
-                <div class="relative rounded-2xl bg-canvasMuted aspect-[4/5] flex items-end justify-center overflow-hidden px-8 pt-8">${loopMedia(f)}</div>
+                <div class="relative rounded-2xl bg-canvasMuted ${sec.wideCards ? 'aspect-[5/3]' : 'aspect-[4/5]'} flex items-end justify-center overflow-hidden${f.still ? '' : ' px-8 pt-8'}">${cardMedia(f)}</div>
                 <div class="space-y-1">
                   <h3 class="font-serif text-2xl font-medium text-charcoal">${f.title}</h3>
                   <p class="text-lg text-charcoal leading-relaxed">${f.what}</p>
@@ -1704,9 +1808,7 @@
                 </div>
               </div>`).join('')}
           </div>
-          <div class="max-w-3xl space-y-3">
-            <p class="text-base text-muted">${sec.credit}</p>
-          </div>`;
+          ${sec.credit ? `<p class="max-w-3xl text-base text-muted">${sec.credit}</p>` : ''}`;
         if (sec.participants) body += `
           <div class="grid sm:grid-cols-2 gap-4">
             ${sec.participants.map(pt => `
@@ -1729,71 +1831,20 @@
         if (sec.people) body += `
           <ul class="max-w-3xl space-y-2">${sec.people.map(x => `<li class="text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">${x.name}</span> ${x.text}</li>`).join('')}</ul>
           ${sec.footnote ? `<p class="text-base text-muted">${sec.footnote}</p>` : ''}`;
-        if (sec.notes) body += `
-          <ol class="grid sm:grid-cols-2 gap-x-10 gap-y-8 max-w-4xl">
-            ${sec.notes.map(n => `
-              <li class="space-y-2">
-                <p class="font-mono text-sm text-muted">${n.n}</p>
-                <p class="font-serif text-xl font-medium text-charcoal">${n.title}</p>
-                <p class="text-lg text-muted leading-relaxed">${n.text}</p>
-              </li>`).join('')}
-          </ol>`;
         if (sec.sketches) body += `
           <div class="grid sm:grid-cols-2 gap-6 max-w-5xl items-start">
             ${sec.sketches.map(s => `
               <figure class="space-y-3${s.wide ? ' sm:col-span-2' : ''}">
-                <div class="rounded-2xl overflow-hidden bg-canvasMuted border border-subtleBorder">
+                <div class="rounded-2xl overflow-hidden bg-canvasMuted">
                   <img src="${s.src}" alt="${s.alt}" class="w-full h-auto" loading="lazy" decoding="async">
                 </div>
-                <figcaption class="text-base sm:text-lg text-muted leading-relaxed">${s.caption}</figcaption>
+                <figcaption class="text-base text-muted">${s.caption}</figcaption>
               </figure>`).join('')}
           </div>`;
-        if (sec.features) {
-          const cats = [...new Set(sec.features.map(f => f.cat))];
-          const uid = 'feat';
-          body += `
-            <div class="cs-feat" data-cs-feat>
-              <div class="cs-tabs" role="tablist" aria-label="Feature groups">
-                ${cats.map((c, i) => `<button type="button" role="tab" id="${uid}-tab-${i}" aria-controls="${uid}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-cs-tab="${i}">${c}</button>`).join('')}
-              </div>
-              ${cats.map((c, i) => {
-                const items = sec.features.filter(f => f.cat === c);
-                const gt = sec.groupTitles && sec.groupTitles[c];
-                return `
-                <div class="cs-panel" role="tabpanel" id="${uid}-panel-${i}" aria-labelledby="${uid}-tab-${i}" ${i === 0 ? '' : 'hidden'}>
-                  ${gt ? `<p class="font-serif text-2xl font-medium text-charcoal">${gt}</p>` : ''}
-                  <div class="cs-cards">
-                    ${items.map(f => `
-                      <div class="rounded-2xl bg-surface border border-subtleBorder overflow-hidden flex flex-col">
-                        <div class="relative bg-canvasMuted aspect-[4/5] flex items-end justify-center overflow-hidden px-8 pt-8">
-                          ${f.loop || f.scene ? loopMedia(f) : f.phone ? `<div class="w-3/4 translate-y-[12%]">${phone(f.src, f.alt)}</div>` : f.watch ? `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="cs-watch" width="416" height="496" loading="lazy" decoding="async">` : `<img src="${f.src}" alt="${f.alt}" class="w-full max-h-full object-contain object-bottom rounded-t-xl shadow-card mb-8" loading="lazy" decoding="async">`}
-                        </div>
-                        <div class="p-5 space-y-2">
-                          <h3 class="font-serif text-2xl font-medium text-charcoal">${f.title}</h3>
-                          <p class="text-base sm:text-lg text-charcoal leading-relaxed">${f.what}</p>
-                          <p class="text-base sm:text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">Why:</span> ${f.why}</p>
-                        </div>
-                      </div>`).join('')}
-                  </div>
-                </div>`;
-              }).join('')}
-            </div>`;
-        }
-        if (sec.list) {
-          // Outcome: the results lead, large and on their own, then the photo and the story, then the caveat.
-          body = `
-            <ul class="cs-results" aria-label="${sec.listTitle}">
-              ${sec.list.map(li => `<li class="cs-result">${li}</li>`).join('')}
-            </ul>
-            <div class="grid lg:grid-cols-2 gap-8 items-start">
-              ${sec.image ? `<div class="rounded-2xl overflow-hidden bg-canvasMuted"><img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full h-auto" loading="lazy" decoding="async"></div>` : ''}
-              <div class="space-y-4">${para(sec.paragraphs)}</div>
-            </div>
-            ${sec.after ? `<div class="max-w-3xl space-y-3 pt-2">${para(sec.after, 'text-base sm:text-lg text-muted leading-relaxed')}</div>` : ''}`;
-        } else if (sec.image) {
+        if (sec.image) {
           body = `
           <div class="${sec.image.small ? 'max-w-sm' : 'max-w-3xl'} rounded-2xl overflow-hidden bg-canvasMuted">
-            <img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full h-auto" loading="lazy" decoding="async">
+            <img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full ${sec.image.crop ? 'aspect-[4/3] object-cover' : 'h-auto'}"${sec.image.crop ? ` style="object-position:${sec.image.crop}"` : ''} loading="lazy" decoding="async">
           </div>` + body;
         }
         if (sec.compares) {
@@ -1826,16 +1877,17 @@
 
       return `
         <article class="space-y-20 animate-fadeIn">
-          <header class="cs-top" data-nav="Intro">
+          <header class="cs-top${st.hero.wide ? ' cs-top-wide' : ''}" data-nav="Intro">
             <div class="cs-top-text">
-              ${st.layout === 'v2' ? `
               <p class="cs-name font-serif font-medium text-charcoal">${project.title}</p>
-              <h1 class="cs-title font-bold text-charcoal">${project.subtitle}</h1>` : `
-              <h1 class="font-serif text-5xl sm:text-6xl font-medium text-charcoal leading-none">${project.title}</h1>
-              <p class="mt-4 font-serif italic text-xl sm:text-2xl text-muted">${project.subtitle}</p>`}
+              <h1 class="cs-title font-bold text-charcoal">${project.subtitle}</h1>
               <p class="mt-8 max-w-xl text-lg sm:text-xl text-charcoal leading-relaxed">${st.intro}</p>
             </div>
-            <div class="cs-top-phone">${phone(st.hero.src, st.hero.alt, 'eager')}</div>
+            <div class="cs-top-phone">${st.hero.wide
+              ? `<img src="${st.hero.src}" alt="${st.hero.alt}" class="w-full h-auto" decoding="async">
+                <a href="${st.hero.play}" target="_blank" rel="noopener noreferrer" class="cs-play">Play it on itch.io <span aria-hidden="true">↗</span></a>
+                <p class="mt-3 text-base text-muted">${st.hero.note}</p>`
+              : phone(st.hero.src, st.hero.alt, 'eager')}</div>
             <dl class="cs-top-facts">
               ${st.facts.map(f => `
                 <div>
@@ -1845,7 +1897,7 @@
             </dl>
           </header>
 
-          ${st.did && st.layout === 'v2' ? `
+          ${st.did ? `
           <section class="space-y-6" aria-labelledby="cs-glance" data-nav="At a glance">
             <h2 id="cs-glance" class="font-serif text-3xl font-medium text-charcoal">At a glance</h2>
             <div class="cs-glance">
@@ -1854,24 +1906,6 @@
                 ${label(t)}
                 <ul>${list.map(x => `<li><strong>${x.lead}</strong><span>${x.text}</span></li>`).join('')}</ul>
               </div>`).join('')}
-            </div>
-          </section>` : st.did ? `
-          <section class="rounded-2xl border border-subtleBorder bg-surface p-6 sm:p-10 space-y-8" aria-labelledby="cs-glance" data-nav="At a glance">
-            <h2 id="cs-glance" class="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-tight">At a glance</h2>
-            <div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
-              <div class="space-y-4">
-                ${label('What I did')}
-                <ul class="divide-y divide-subtleBorder">
-                  ${st.did.map(d => `<li class="py-3 first:pt-0 text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">${d.lead}</span> ${d.text}</li>`).join('')}
-                </ul>
-              </div>
-              ${st.outcome ? `
-              <div class="space-y-4 lg:border-l lg:border-subtleBorder lg:pl-12">
-                ${label('Outcome')}
-                <ul class="divide-y divide-subtleBorder">
-                  ${[].concat(st.outcome).map(o => `<li class="py-3 first:pt-0 text-lg text-muted leading-relaxed">${o.lead ? `<span class="font-semibold text-charcoal">${o.lead}</span> ${o.text}` : o}</li>`).join('')}
-                </ul>
-              </div>` : ''}
             </div>
           </section>` : ''}
 
@@ -1890,11 +1924,13 @@
           ${st.sections.map(section).join('')}
 
           ${st.feedback ? `
-          <section class="rounded-2xl ${st.feedback.light ? 'bg-canvasMuted text-charcoal' : 'bg-charcoal text-white'} p-6 sm:p-12 space-y-5" data-nav="${st.feedback.label}">
-            <p class="text-sm uppercase tracking-wider font-semibold" style="color:${st.feedback.light ? '#5F5E5B' : '#C9C5BE'}">${st.feedback.label}</p>
+          <section class="rounded-2xl bg-canvasMuted text-charcoal p-6 sm:p-12 space-y-5" data-nav="${st.feedback.label}">
+            ${label(st.feedback.label)}
             <h2 class="max-w-3xl font-serif text-3xl sm:text-4xl font-medium leading-tight">${st.feedback.heading}</h2>
-            <p class="max-w-3xl text-lg sm:text-xl leading-relaxed" style="color:${st.feedback.light ? '#141414' : '#E3E0DA'}">${st.feedback.text}</p>
+            <p class="max-w-3xl text-lg sm:text-xl leading-relaxed">${st.feedback.text}</p>
           </section>` : ''}
+
+          ${st.credits ? `<p class="cs-credits max-w-3xl text-base text-muted leading-relaxed">${st.credits}</p>` : ''}
 
           ${moreProjects(project.id)}
         </article>
@@ -2284,258 +2320,11 @@
       });
     }
 
-    // Feature tabs in the story view
-    document.addEventListener('click', (e) => {
-      const tab = e.target.closest('[data-cs-tab]');
-      if (tab) {
-        const root = tab.closest('[data-cs-feat]');
-        root.querySelectorAll('[data-cs-tab]').forEach(t => {
-          const on = t === tab;
-          t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-        });
-        return;
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      const tab = e.target.closest && e.target.closest('[data-cs-tab]');
-      if (!tab || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-      const tabs = [...tab.parentElement.querySelectorAll('[data-cs-tab]')];
-      const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus(); next.click();
-    });
-
     // 2. CASE STUDY DEEP DIVE VIEW
     function buildCaseStudyView(projectId) {
       const project = PORTFOLIO_DATA.projects.find(p => p.id === projectId);
       if (!project) return buildHomeView();
-      if (project.story) return buildStoryView(project);
-
-      return `
-        <article class="space-y-20 animate-fadeIn">
-
-          <!-- 1. SNAPSHOT & HERO -->
-          <header class="space-y-8 max-w-4xl">
-            <div class="space-y-3">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-accentTint text-accent font-semibold">${project.badge}</span>
-              </div>
-              <h1 class="font-serif text-4xl sm:text-5xl font-medium text-charcoal leading-tight">
-                ${project.title}
-              </h1>
-              <p class="font-serif text-2xl sm:text-3xl text-muted italic">
-                ${project.subtitle}
-              </p>
-              <p class="text-base sm:text-lg text-charcoal font-sans leading-relaxed pt-2">
-                ${project.tagline}
-              </p>
-            </div>
-
-            <!-- SNAPSHOT GRID -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-surface border border-subtleBorder shadow-card">
-              <div class="space-y-1">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">My Role</p>
-                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.role}</p>
-              </div>
-              <div class="space-y-1">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Team</p>
-                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.team}</p>
-              </div>
-              <div class="space-y-1">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Timeline</p>
-                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.timeline}</p>
-              </div>
-              <div class="space-y-1">
-                <p class="font-mono text-[11px] uppercase tracking-wider text-muted">Tools & Stack</p>
-                <p class="text-xs font-semibold text-charcoal leading-snug">${project.snapshot.tools}</p>
-              </div>
-            </div>
-
-            <!-- HERO MOCKUP -->
-            <div class="w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-surface border border-subtleBorder overflow-hidden p-6 sm:p-12 flex items-center justify-center shadow-device">
-              <img src="${project.coverImage}" alt="${project.title} Full Showcase" class="max-h-full max-w-full object-contain rounded-xl" />
-            </div>
-
-            ${project.playableUrl ? `
-              <div class="p-4 rounded-xl bg-accentTint border border-accent/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div>
-                  <p class="font-medium text-xs text-charcoal">Playable Build Live on itch.io</p>
-                  <p class="text-xs text-muted">Playable in your desktop web browser with arrow keys + E to interact.</p>
-                </div>
-                <a href="${project.playableUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accentHover transition-colors shrink-0">
-                  Play Tokekmon ↗
-                </a>
-              </div>
-            ` : ''}
-          </header>
-
-          <!-- 2. PROBLEM & THE INITIAL WRONG HYPOTHESIS -->
-          <section class="max-w-3xl space-y-6 pt-6 border-t border-subtleBorder">
-            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">01 · The Problem</span>
-            <h2 class="font-serif text-3xl font-medium text-charcoal">
-              ${project.problem.hook}
-            </h2>
-            <p class="text-base text-muted leading-relaxed font-sans">
-              ${project.problem.description}
-            </p>
-
-            <!-- Trade-off / Pivot Callout Box -->
-            <div class="p-6 rounded-2xl bg-surface border border-subtleBorder shadow-card space-y-2">
-              <p class="font-mono text-xs uppercase tracking-wider text-accent font-semibold">The Pivot: Killing our initial assumption</p>
-              <p class="text-xs text-muted italic">"${project.problem.initialAssumption}"</p>
-              <p class="text-sm text-charcoal font-medium pt-1">
-                ${project.problem.pivotQuote}
-              </p>
-            </div>
-          </section>
-
-          <!-- 3. RESEARCH & WHAT PEOPLE ACTUALLY SAID -->
-          <section class="max-w-3xl space-y-6 pt-6 border-t border-subtleBorder">
-            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">02 · Qualitative Research</span>
-            <h2 class="font-serif text-3xl font-medium text-charcoal">
-              Listening deeply before pushing pixels
-            </h2>
-            <p class="text-base text-muted leading-relaxed font-sans">
-              ${project.research.methodology}
-            </p>
-
-            <!-- Participant Comparison Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              ${project.research.participants.map(part => `
-                <div class="p-5 rounded-xl bg-surface border border-subtleBorder space-y-2 shadow-card">
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-accent font-semibold">${part.group}</span>
-                  <h4 class="font-serif text-base font-medium text-charcoal">${part.name}</h4>
-                  <p class="text-xs text-muted leading-relaxed">${part.insight}</p>
-                </div>
-              `).join('')}
-            </div>
-
-            <!-- Emotional Friction List -->
-            <div class="space-y-2 pt-2">
-              <p class="text-xs font-mono text-charcoal uppercase tracking-wider font-semibold">Core Emotional Pain Points Uncovered:</p>
-              <ul class="space-y-2 text-sm text-muted list-disc list-inside">
-                ${project.research.emotionalPains.map(pain => `<li>${pain}</li>`).join('')}
-              </ul>
-            </div>
-
-            <div class="p-4 rounded-xl bg-canvas border border-subtleBorder font-sans text-xs text-charcoal font-medium">
-              💡 <span class="font-semibold">Core Research Takeaway:</span> ${project.research.coreInsight}
-            </div>
-          </section>
-
-          <!-- 4. KEY DECISIONS & TRADE-OFFS (WHY THIS, NOT THAT) -->
-          <section class="space-y-8 pt-6 border-t border-subtleBorder">
-            <div class="max-w-3xl space-y-2">
-              <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">03 · Design Decisions</span>
-              <h2 class="font-serif text-3xl font-medium text-charcoal">
-                Trade-offs: Why this, not that
-              </h2>
-              <p class="text-sm text-muted">
-                Senior product design is defined by trade-offs under constraints, not arbitrary visual choices.
-              </p>
-            </div>
-
-            <div class="space-y-8">
-              ${project.keyDecisions.map((kd, idx) => `
-                <div class="p-6 sm:p-8 rounded-2xl bg-surface border border-subtleBorder space-y-6 shadow-card">
-                  <div class="space-y-2">
-                    <span class="font-mono text-xs text-accent font-semibold">Decision 0${idx + 1}</span>
-                    <h3 class="font-serif text-2xl font-medium text-charcoal">${kd.decision}</h3>
-                    <p class="text-sm text-muted leading-relaxed font-sans">${kd.why}</p>
-                  </div>
-
-                  <!-- Before & After Comparison if images exist -->
-                  ${kd.beforeImage && kd.afterImage ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                      <div class="space-y-2">
-                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-canvas border border-subtleBorder flex items-center justify-center p-3">
-                          <img src="${kd.beforeImage}" alt="${kd.beforeLabel}" class="max-h-full max-w-full object-contain" />
-                        </div>
-                        <p class="text-[11px] font-mono text-muted text-center">❌ ${kd.beforeLabel}</p>
-                      </div>
-
-                      <div class="space-y-2">
-                        <div class="aspect-[4/3] rounded-xl overflow-hidden bg-canvas border border-accent/40 flex items-center justify-center p-3">
-                          <img src="${kd.afterImage}" alt="${kd.afterLabel}" class="max-h-full max-w-full object-contain" />
-                        </div>
-                        <p class="text-[11px] font-mono text-accent text-center font-medium">✓ ${kd.afterLabel}</p>
-                      </div>
-                    </div>
-                  ` : (kd.beforeLabel && kd.afterLabel) ? `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono pt-2">
-                      <div class="p-3 rounded-lg bg-canvas text-muted border border-subtleBorder">${kd.beforeLabel}</div>
-                      <div class="p-3 rounded-lg bg-accentTint text-accent border border-accent/30 font-semibold">${kd.afterLabel}</div>
-                    </div>
-                  ` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- 5. FINAL SCREENS & SYSTEM ARCHITECTURE -->
-          <section class="space-y-8 pt-6 border-t border-subtleBorder">
-            <div class="max-w-3xl space-y-2">
-              <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">04 · The Shipped Experience</span>
-              <h2 class="font-serif text-3xl font-medium text-charcoal">
-                ${project.finalDesign.headline}
-              </h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              ${project.finalDesign.features.map(feat => `
-                <div class="p-6 rounded-2xl bg-surface border border-subtleBorder space-y-4 shadow-card">
-                  <div class="aspect-[16/11] rounded-xl bg-canvas border border-subtleBorder overflow-hidden flex items-center justify-center p-4">
-                    <img src="${feat.image}" alt="${feat.title}" class="max-h-full max-w-full object-contain rounded-lg shadow-sm" loading="lazy" />
-                  </div>
-                  <div class="space-y-1">
-                    <h3 class="font-serif text-xl font-medium text-charcoal">${feat.title}</h3>
-                    <p class="text-xs text-muted leading-relaxed font-sans">${feat.desc}</p>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <!-- 6. COLLABORATION WITH DEVELOPERS -->
-          <section class="max-w-3xl space-y-4 pt-6 border-t border-subtleBorder">
-            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">05 · Engineering Collaboration</span>
-            <h2 class="font-serif text-3xl font-medium text-charcoal">${project.collaboration.title}</h2>
-            <p class="text-sm text-muted leading-relaxed font-sans">
-              ${project.collaboration.notes}
-            </p>
-          </section>
-
-          <!-- 7. RESULTS, FEEDBACK & WHAT I WOULD MEASURE NEXT -->
-          <section class="max-w-3xl space-y-6 pt-6 border-t border-subtleBorder">
-            <span class="font-mono text-xs text-accent uppercase font-semibold tracking-wider">06 · Evaluation & Reflections</span>
-            <h2 class="font-serif text-3xl font-medium text-charcoal">
-              What happened & what I learned
-            </h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-5 rounded-xl bg-surface border border-subtleBorder space-y-1.5 shadow-card">
-                <p class="font-mono text-xs uppercase text-accent font-semibold">User Testing & Feedback</p>
-                <p class="text-xs text-muted leading-relaxed">${project.results.findings}</p>
-              </div>
-              <div class="p-5 rounded-xl bg-surface border border-subtleBorder space-y-1.5 shadow-card">
-                <p class="font-mono text-xs uppercase text-accent font-semibold">Metrics to Track at Scale</p>
-                <p class="text-xs text-muted leading-relaxed">${project.results.metricsToTrack}</p>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-canvas border border-subtleBorder space-y-2">
-              <p class="font-mono text-xs text-charcoal font-semibold uppercase tracking-wider">Personal Reflection</p>
-              <p class="text-sm text-muted leading-relaxed font-sans italic">
-                "${project.results.reflection}"
-              </p>
-            </div>
-          </section>
-
-          <!-- MORE PROJECTS -->
-          ${moreProjects(project.id)}
-
-        </article>
-      `;
+      return buildStoryView(project);
     }
 
     // ---------- Case study menu ----------
