@@ -35,7 +35,7 @@ const PORTFOLIO_DATA = {
       
       snapshot: {
         role: "Lead Product Designer (Research synthesis, user flows, UI design, iOS HIG compliance)",
-        team: "5 (1 Lead Designer, 1 Support Designer, 3 iOS Engineers)",
+        team: "6 (1 Lead Designer, 1 Support Designer, 4 iOS Engineers)",
         timeline: "6 Weeks (May – June 2026)",
         platform: "iOS (Tested on TestFlight & exhibited)",
         tools: "Figma, Sketch, Swift/SwiftUI, Apple Human Interface Guidelines"
@@ -126,7 +126,7 @@ const PORTFOLIO_DATA = {
 
       collaboration: {
         title: "Working with iOS Developers",
-        notes: "As lead designer alongside 3 iOS engineers, I translated design components into Swift-friendly modular tokens and native iOS HIG components (SF Symbols, native sheets, standard navigation controllers). When engineering hit constraints on custom timeline rendering, we collaboratively adapted standard UICollectionViews to ship a responsive build on TestFlight on time."
+        notes: "As lead designer alongside 4 iOS engineers, I translated design components into Swift-friendly modular tokens and native iOS HIG components (SF Symbols, native sheets, standard navigation controllers). When engineering hit constraints on custom timeline rendering, we collaboratively adapted standard UICollectionViews to ship a responsive build on TestFlight on time."
       }
     },
 
