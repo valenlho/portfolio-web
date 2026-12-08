@@ -122,7 +122,6 @@
     .cs-title { margin-top: 1.5rem; font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
     .cs-glance { display: grid; gap: 1.5rem; }
     .cs-glance-card { padding: 1.5rem; border-radius: 1.5rem; background: #F1EEE9; }
-    .cs-glance-blue { background: #E9EAF1; }
     .cs-glance-card ul { display: grid; gap: 1.25rem; margin-top: 1rem; }
     .cs-glance-card strong { display: block; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 700; line-height: 1.2; color: #141414; text-wrap: balance; }
     .cs-glance-card li > span { display: block; margin-top: .375rem; font-size: 1.125rem; line-height: 1.6; color: #5F5E5B; text-wrap: pretty; }
@@ -1850,8 +1849,8 @@
           <section class="space-y-6" aria-labelledby="cs-glance" data-nav="At a glance">
             <h2 id="cs-glance" class="font-serif text-3xl font-medium text-charcoal">At a glance</h2>
             <div class="cs-glance">
-              ${[['What I did', st.did, ' cs-glance-blue'], ['Outcome', st.outcome, '']].map(([t, list, c]) => `
-              <div class="cs-glance-card${c}">
+              ${[['What I did', st.did], ['Outcome', st.outcome]].map(([t, list]) => `
+              <div class="cs-glance-card">
                 ${label(t)}
                 <ul>${list.map(x => `<li><strong>${x.lead}</strong><span>${x.text}</span></li>`).join('')}</ul>
               </div>`).join('')}
