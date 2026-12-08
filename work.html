@@ -21,6 +21,7 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    if (!location.hash) location.replace('index.html');
     tailwind.config = {
       theme: {
         extend: {
@@ -83,11 +84,14 @@
     .cs-top { display: grid; gap: 3rem; grid-template-areas: "text" "phone" "facts"; padding: clamp(1rem, 4vw, 3rem) 0 clamp(2rem, 6vw, 5rem); }
     .cs-top-text { grid-area: text; }
     .cs-top-phone { grid-area: phone; width: min(70%, 18rem); justify-self: center; }
-    .cs-top-facts { grid-area: facts; }
+    .cs-top-facts { grid-area: facts; max-width: 36rem; display: grid; gap: .75rem; }
+    .cs-top-facts > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: baseline; line-height: 1.4; }
+    .cs-top-facts dt { font-size: 1rem; color: #5F5E5B; }
+    .cs-top-facts dd { font-size: 1.0625rem; color: #141414; text-wrap: pretty; }
     @media (min-width: 52em) {
-      .cs-top { grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); grid-template-areas: "text phone" "facts phone"; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 7vw, 6rem); row-gap: 3.5rem; align-items: start; }
+      .cs-top { grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); grid-template-areas: "text phone" "facts phone"; grid-template-rows: auto 1fr; column-gap: clamp(3rem, 7vw, 6rem); row-gap: 2.5rem; align-items: start; }
       .cs-top-phone { width: 100%; justify-self: end; }
-      .cs-top-facts { align-self: end; }
+      .cs-top-facts { align-self: start; }
     }
     /* With the side menu showing, the case study title shares a top line with the "Valentica" name.
        The menu sits 2rem (3rem from xl) from the top and the page column 4rem, and the two lines differ in size.
@@ -112,6 +116,46 @@
       .cs-results { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
       .cs-result { padding: 1.75rem 0; }
     }
+    #app article p { text-wrap: pretty; }
+    /* JagaKin header and At a glance, from the Figma redesign */
+    .cs-name { font-size: 1.875rem; line-height: 1; }
+    .cs-title { margin-top: 1.5rem; font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+    .cs-glance { display: grid; gap: 1.5rem; }
+    .cs-glance-card { padding: 1.5rem; border-radius: 1.5rem; background: #F1EEE9; }
+    .cs-glance-blue { background: #E9EAF1; }
+    .cs-glance-card ul { display: grid; gap: 1.25rem; margin-top: 1rem; }
+    .cs-glance-card strong { display: block; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 700; line-height: 1.2; color: #141414; text-wrap: balance; }
+    .cs-glance-card li > span { display: block; margin-top: .375rem; font-size: 1.125rem; line-height: 1.6; color: #5F5E5B; text-wrap: pretty; }
+    .cs-glance-card li + li { padding-top: 1.25rem; border-top: 1px solid rgba(20, 20, 20, .1); }
+    @media (min-width: 52em) { .cs-glance { grid-template-columns: 1fr 1fr; } .cs-top:has(.cs-title) { column-gap: 2.5rem; } }
+    /* JagaKin beats */
+    .cs-load { background: #F1EEE9; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem); }
+    .cs-load-pick { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: #FAF8F5; }
+    .cs-load-pick button { min-height: 44px; padding: 0 1.1rem; border-radius: 999px; color: #5F5E5B; font-size: 1rem; }
+    .cs-load-pick button[aria-pressed="true"] { background: #141414; color: #FFFFFF; font-weight: 600; }
+    .cs-load-pick button:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+    .cs-load-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.375rem, 2vw, 1.25rem); margin-top: 1.25rem; }
+    .cs-load-col { display: flex; flex-direction: column; align-items: center; }
+    .cs-load-pile { display: flex; flex-direction: column-reverse; gap: 4px; width: 100%; height: 23.5rem; margin-bottom: .75rem; }
+    .cs-load-task { display: flex; align-items: center; justify-content: center; flex: none; height: 2.65rem; padding: 0 .25rem; border-radius: .6rem; background: #FFFFFF; border: 1px solid #E3E0DA; font-size: clamp(.8125rem, .7rem + .5vw, 1.0625rem); line-height: 1.1; text-align: center; }
+    /* Faces come from the app's own timeline screenshot (402px wide, 70px circles 92px apart) */
+    .cs-load-face { width: 56px; height: 56px; border-radius: 50%; background: url("assets/jagakin-solution/board.png") calc(-16.8px - var(--i) * 73.6px) -170.4px / 321.6px auto; transition: opacity .4s; }
+    .cs-load-name { margin-top: .35rem; font-size: 1rem; }
+    .cs-load[data-mode="alone"] .cs-load-col:not(:first-child) .cs-load-face { opacity: .35; }
+    @media (min-width: 40em) { .cs-load-pile { height: 19.75rem; } .cs-load-task { height: 2.25rem; } }
+    .cs-idea { display: grid; gap: 2.5rem; }
+    @media (min-width: 52em) { .cs-idea { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: 4rem; align-items: center; } }
+    .cs-rules { margin-top: .75rem; border-top: 1px solid #141414; }
+    .cs-rules li { padding: 1rem 0; border-bottom: 1px solid #E3E0DA; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 500; line-height: 1.2; }
+    .cs-slide { position: relative; aspect-ratio: 555 / 789; border-radius: 1.5rem; overflow: hidden; background: #F1EEE9; }
+    .cs-slide-after { position: absolute; inset: 0; display: grid; place-items: center; }
+    .cs-slide-phone { width: 62%; }
+    .cs-slide-before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+    .cs-slide-bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #141414; pointer-events: none; }
+    .cs-slide-bar svg { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; padding: 10px; margin: -22px 0 0 -22px; border-radius: 50%; background: #141414; color: #FFFFFF; }
+    .cs-slide input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; touch-action: pan-y; }
+    .cs-slide:has(input:focus-visible) { outline: 2px solid #141414; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .cs-load-face { transition: none; } }
     /* Solution features: tabs per group, then that group's feature cards */
     .cs-feat { border: 1px solid #E3E0DA; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: #FFFFFF; }
     .cs-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding: .25rem; border-radius: 999px; background: #F1EEE9; margin-bottom: 1.75rem; }
@@ -122,6 +166,8 @@
     .cs-cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 18rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
     .cs-cards > * { scroll-snap-align: start; }
     @media (min-width: 52em) { .cs-cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } }
+    @media (min-width: 52em) { .cs-cards.cs-swipe { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 17rem; gap: 1.5rem; overflow-x: auto; } }
+    .cs-swipe:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
     @media (prefers-reduced-motion: reduce) { .cs-tabs button { transition: none; } }
     /* Screen walkthroughs in the solution cards */
     .lp-screen { position: absolute; left: 4.457%; top: 2.979%; width: 91.304%; height: 95.146%; border-radius: 15% / 7%; box-shadow: 0 0 0 6px #000; overflow: hidden; background: #FFFFFF; }
@@ -341,6 +387,11 @@
       .cs-section { break-before: page; border-top: 0 !important; }
       .cs-top { break-inside: avoid; grid-template-columns: minmax(0, 1fr) 13rem !important; grid-template-areas: "text phone" "facts phone" !important; }
     }
+    /* no single word left alone on the last line */
+    p, li, dd, dt, figcaption { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+    /* key phrases inside the story, so a skimming reader catches the point of each paragraph */
+    .cs-section p strong, .cs-section li strong { font-weight: 600; color: #141414; }
   </style>
 </head>
 <body class="bg-canvas text-charcoal min-h-screen flex flex-col relative">
@@ -476,28 +527,33 @@
       
           // The story told in Notion (Revision 2). buildStoryView renders this instead of the older fields below when it exists.
           story: {
-            "intro": "JagaKin is an iOS app that helps family caregivers hand out care tasks to the rest of the family, so one person isn't carrying everything.",
+            "layout": "v2",
+            "intro": "JagaKin is an iOS app for when your mum or dad gets sick and you suddenly become their caregiver. It helps you hand out care tasks to the rest of the family, so you're not doing it all alone.",
             "skills": "Research synthesis · Feature ideation · End-to-end UX",
             "facts": [
               { "label": "My role", "value": "Lead Designer" },
-              { "label": "Type", "value": "Course project at Apple Developer Academy" },
+              { "label": "Type", "value": "Project at Apple Developer Academy" },
               { "label": "Team", "value": "Me, Najwa Keira, Arthaz, Christopher Jonathan and Bishal" },
               { "label": "Timeline", "value": "5 weeks" },
-              { "label": "Shipped", "value": "iOS app on TestFlight" }
+              { "label": "Product", "value": "iOS app on TestFlight" }
             ],
             "did": [
-              { "lead": "Led design", "text": "from research to the shipped app, with a support designer and three programmers" },
-              { "lead": "Interviewed caregivers", "text": "with the team and turned what we heard into the two insights that changed our direction" },
-              { "lead": "Proposed the core idea", "text": "of treating care like project management, which became the base of the app" },
-              { "lead": "Ran the whiteboard sessions", "text": "with lo-fi sketches I drew, where the team shaped the flows" },
-              { "lead": "Designed the end-to-end flows:", "text": "task board, assignment, recurring tasks, care logs, patient info" },
-              { "lead": "Redesigned task ownership", "text": "after exhibition visitors pointed out initials weren't clear enough" }
+              { "lead": "Led end-to-end product design", "text": "in a cross-functional team of 5, with 1 support designer and 3 engineers" },
+              { "lead": "Synthesized 4 user interviews", "text": "into 2 key insights, reframing the problem from caregiver education to task delegation" },
+              { "lead": "Defined the product concept and led whiteboarding sessions", "text": "to map user flows and <span class='whitespace-nowrap'>low-fidelity</span> wireframes" }
             ],
             "outcome": [
-              { "lead": "Shipped on TestFlight", "text": "as a working iOS app" },
-              { "lead": "Demoed at the Academy exhibition", "text": "where visitors tried the app themselves" },
-              { "lead": "Understood with little explanation", "text": "by visitors and by Dana, one of the caregivers we interviewed" }
+              { "lead": "7 core features in 5 weeks", "text": "submitted to iOS app on TestFlight" },
+              { "lead": "1 usability issue resolved", "text": "after exhibition testing, by replacing initials with photos and full names" },
+              { "lead": "Minimal explanation needed", "text": "15 booth visitors understood how to use the app" }
             ],
+            // Paraphrased from a conversation, so it never goes in quote marks
+            "feedback": {
+              "light": true,
+              "label": "What's next",
+              "heading": "Preloaded task templates, so the initial setup is less overwhelming.",
+              "text": "I had the opportunity to receive feedback from <strong>Mohamed Samir, Apple's Human Interface Guidelines Lead</strong>. I told him we wanted to make the load as light as possible. He pointed out that making tasks one by one is also a load, so if they're repeatable, we could preload them based on the patient's needs."
+            },
             "hero": {
               "src": "assets/jagakin-solution/board.png",
               "alt": "JagaKin timeline: the family at the top and the day's tasks, each with who owns it"
@@ -507,237 +563,85 @@
                 "label": "Context",
                 "heading": "We thought caregivers needed to learn how to care. We were wrong.",
                 "paragraphs": [
-                  "Imagine suddenly becoming responsible for caring for someone you love.",
-                  "You're learning medication schedules, managing daily routines, answering questions from family members, and watching someone close to you become more and more unwell.",
-                  "It's a lot to handle, especially when you've never been a caregiver before.",
-                  "Our first assumption was that these caregivers needed better guidance on how to give physical care. We thought an educational app would help them feel more prepared.",
-                  "Then we spoke with actual caregivers, and found something different."
+                  "Imagine suddenly becoming responsible for caring for someone you love. It's a lot to handle, especially when you've never been a caregiver before.",
+                  "We thought an educational app would help them feel more prepared. <strong>But after speaking with actual caregivers, we discovered something different.</strong>"
                 ]
               },
               {
                 "label": "Investigation",
                 "heading": "The biggest burden wasn't the caregiving. It was carrying it alone.",
-                "paragraphs": [
-                  "Our mentors recommended interviews as our main research method, and through the process I understood why it was the right one. The whole team took part in the interviews; I ran mine with Lenny. We spoke with two groups, and talking to both showed us how caregiving changes depending on someone's experience and responsibilities."
+                "lead": [
+                  "When investigating, we chose interviews to find unmet needs, build team empathy and challenge our assumptions.",
+                  "We found 4 people to interview, 1 trained professional caregiver and 3 untrained caregivers.",
+                  "Who we interviewed: Caca*, a hospital caregiver in Japan, and Rena*, Sekar*, and Putri* untrained family caregivers.<span class='block mt-1 text-base text-muted'>*Names are pseudonyms.</span>",
+                  "Here's what I found."
                 ],
-                "participants": [
-                  {
-                    "name": "Caca*",
-                    "role": "Hospital caregiver, Japan",
-                    "text": "Worked within an established system of schedules, instructions and evaluations. Her main challenge was the language barrier."
-                  },
-                  {
-                    "name": "Rena, Sekar and Putri*",
-                    "role": "Untrained family caregivers",
-                    "text": "Faced emotional exhaustion, family disagreements, uncooperative patients and the pressure of managing everything alone."
-                  }
-                ],
-                "footnote": "*Names are pseudonyms.",
+                "load": {
+                  "people": ["Sri", "Aninda", "Bambang", "Fajar"],
+                  "tasks": ["Breakfast", "Medicine", "Diaper change", "Bath", "Hospital visit", "Feeding", "Care log", "Family updates"]
+                },
                 "insights": [
-                  {
-                    "label": "Insight 01",
-                    "title": "They didn't need another caregiving lesson. They needed someone to share the responsibility.",
-                    "text": "Nurses could teach the physical techniques. The harder part was the emotional weight of watching a loved one decline while managing everything alone."
-                  },
-                  {
-                    "label": "Insight 02",
-                    "title": "Asking for help was another task on the caregiver's to-do list.",
-                    "text": "Delegating meant explaining what needed to be done, how to do it and when. Even when others were willing to help, the primary caregiver still had to manage everything."
-                  }
-                ]
+                  { "label": "Insight 01", "title": "They didn't need another caregiving lesson. They needed someone to share the responsibility.", "text": "Physical techniques could be learned from nurses. Watching a loved one decline while managing everything alone was harder." },
+                  { "label": "Insight 02", "title": "Asking for help was another task on the caregiver's <span class='whitespace-nowrap'>to-do</span> list.", "text": "Delegating meant explaining what needed to be done, how to do it and when." }
+                ],
+                "footnote": ""
               },
               {
                 "label": "Approach",
-                "heading": "Running care like a small project",
+                "heading": "Project management, combined with caregiving",
                 "paragraphs": [
-                  "Sharing responsibility reminded me of project management: one person sets up the work and everyone else picks up their part. I pitched that to the team, and it became the base of the app.",
-                  "The primary caregiver stays in charge, setting up and assigning tasks, while other family members contribute through a shared system. The idea was never to take control away from the primary caregiver. It was to make that responsibility easier to share.",
-                  "These are the four principles I set for the team before we designed anything:"
+                  "When thinking of sharing responsibility, what came to mind was project management. The primary caregiver remains in charge, while the rest of the family contributes through a shared system.",
+                  "<strong>The idea wasn't to take control away from the primary caregiver. It was to make that responsibility easier to share.</strong>"
                 ],
-                "notes": [
-                  {
-                    "n": "01",
-                    "title": "Make responsibilities visible",
-                    "text": "Everyone should know what needs to be done and who's responsible, without constantly asking the primary caregiver."
-                  },
-                  {
-                    "n": "02",
-                    "title": "Keep the primary caregiver in control",
-                    "text": "Let them organise and delegate care, while others take ownership of the tasks assigned to them."
-                  },
-                  {
-                    "n": "03",
-                    "title": "Keep important information accessible",
-                    "text": "Give everyone access to patient information and care records, so the primary caregiver doesn't have to explain the same thing again and again."
-                  },
-                  {
-                    "n": "04",
-                    "title": "Design for iOS from the start",
-                    "text": "Aside from, well, coming from Apple Developer Academy where we design iOS apps, we chose native iOS patterns because caregivers shouldn't have to learn an unfamiliar interface while already dealing with an overwhelming situation. Familiar interactions make it easier to get started."
-                  }
-                ]
-              },
-              {
-                "label": "Process",
-                "heading": "From whiteboard to flows",
-                "paragraphs": [
-                  "I sketched the first lo-fi screens on the whiteboard and used them to run our design sessions. I set what we'd discuss each round and which parts needed detail before the programmers could start, so the team spent its time on decisions instead of redrawing screens."
-                ],
-                "sketches": [
-                  {
-                    "src": "assets/images/41-jagakin-lofi-make-task-board.webp",
-                    "alt": "Whiteboard sketch of a day timeline with time slots and a task detail sheet",
-                    "caption": "First take on making a task: a timeline of the day with time slots, opening into a task detail sheet."
-                  },
-                  {
-                    "src": "assets/images/39-jagakin-lofi-task-list.png",
-                    "alt": "Whiteboard sketch of the task list with All Task and My Task tabs and initials on each task",
-                    "caption": "Splitting “All Task” and “My Task” so each helper sees their own work first."
-                  },
-                  {
-                    "src": "assets/images/40-jagakin-lofi-create-assign.webp",
-                    "alt": "Whiteboard sketches of creating a task, picking a time, assigning a person, a profile and contacts",
-                    "caption": "Creating a task: time, who it's assigned to, instructions, and a photo attachment, so nobody has to ask “which one?”",
-                    "wide": true
-                  }
-                ]
+                "slider": {
+                  "before": { "src": "assets/images/39-jagakin-lofi-task-list.png", "alt": "Whiteboard sketch of the task list, with All Task and My Task tabs and initials on each task", "label": "My whiteboard sketch" },
+                  "after": { "src": "assets/jagakin/ownership-before.png", "alt": "The same task list as a designed iOS screen", "label": "First design" },
+                  "listTitle": "Design notes I kept in mind",
+                  "list": ["Make responsibilities visible", "Keep the primary caregiver in control", "Keep important information accessible", "Designed for iOS from the start"],
+                  "note": "Aside from, well, coming from Apple Developer Academy, we chose native iOS patterns because caregivers shouldn't have to learn an unfamiliar interface while already overwhelmed."
+                }
               },
               {
                 "label": "The solution",
                 "heading": "Making caregiving easier to coordinate",
-                "paragraphs": [
-                  "I designed the core flows and set the visual direction. Keira designed the care log screen, which I then refined, and the programmers built the app in SwiftUI."
+                "cards": [
+                  { "title": "Shared task board", "what": "Gives everyone a shared view of tasks, their status and who's responsible.", "why": "Family members don't have to constantly approach the primary caregiver for updates.", "phone": true, "alt": "Walkthrough: the board fills with the day's tasks, a tap on Sri Wahyuni shows only her tasks, then the calendar opens", "loop": [{"src": "assets/jagakin/Task Board/1.png", "hold": 1400}, {"src": "assets/jagakin/Task Board/2.png.png", "hold": 1800, "tap": [14, 28]}, {"src": "assets/jagakin/Task Board/3.png", "hold": 2000, "tap": [22, 10]}, {"src": "assets/jagakin/Task Board/Calendar Pop up after 26 may 2026 is clicked.png", "t": "sheet", "hold": 2200}] },
+                  { "title": "Task assignment", "what": "Lets the primary caregiver create tasks and assign them to other caregivers.", "why": "Keeps the primary caregiver in control while making it easier for others to contribute.", "phone": false, "alt": "Walkthrough: Assign Task is switched on, Aninda Putri Prasetyo is picked as primary and Bambang Prasetyo as backup", "loop": [{"src": "assets/jagakin/Add Task/Assign family 1.png", "hold": 1400, "tap": [39, 37]}, {"src": "assets/jagakin/Add Task/Assign family 2.png", "hold": 1400, "tap": [62, 77]}, {"src": "assets/jagakin/Add Task/Assign family 3.png", "hold": 2200}] },
+                  { "title": "Notifications and reminders", "what": "Tells the primary caregiver when a task is accepted and reminds the others of their tasks.", "why": "Everyone stays informed, and assigned tasks don't get forgotten.", "phone": true, "alt": "Walkthrough: the inbox icon opens five task requests, Accept All clears them", "loop": [{"src": "assets/jagakin/Task Board/2.png.png", "hold": 1400, "tap": [75, 10]}, {"src": "assets/jagakin/Inbox Page/1.png", "t": "push", "hold": 1800, "tap": [79, 23]}, {"src": "assets/jagakin/Inbox Page/2.png", "hold": 2000}] },
+                  { "title": "Repeatable tasks", "what": "Medication, feeding and other daily routines get scheduled automatically.", "why": "Cuts the manual input for tasks that happen every day.", "phone": false, "alt": "Walkthrough: the month wheel is turned to June, the 1st is picked, the time wheels are turned to 07:30, then Recurring is set to Every Day from a pop-up menu", "scene": "recurring" },
+                  { "title": "Task instructions", "what": "Lets the primary caregiver add details so others know exactly how to do a task.", "why": "No need to repeatedly explain how to do a task when delegating it.", "phone": true, "alt": "Walkthrough: Going to hospital is typed as the task name, 26 May is picked, the time wheels are turned to 1 PM, notes are typed, then the task is saved", "scene": "addtask" },
+                  { "title": "Care logs", "what": "Records completed tasks and caregiving activities.", "why": "Important information is documented instead of relying on the primary caregiver's memory.", "phone": true, "alt": "Walkthrough: Nana is feeling better is typed as a new log, a photo of Nirmala is added from the gallery, the update is posted to the feed and opened", "scene": "carelog" },
+                  { "title": "Medical information hub", "what": "Stores patient information in one place for the whole caregiving group.", "why": "Avoids explaining the patient's condition again to each family member.", "phone": true, "alt": "Walkthrough: Profile opens Patient Details with allergies, health profile and basic information", "loop": [{"src": "assets/jagakin/Settings Page/Profile Settings.png", "hold": 1500, "tap": [32, 39]}, {"src": "assets/jagakin/Settings Page/Patient Details when clicked.png", "t": "push", "hold": 2600}] }
                 ],
-                "groupTitles": { "Coordinate": "Share the workload" },
-                "features": [
-                  {
-                    "cat": "Coordinate",
-                    "title": "Shared task board",
-                    "what": "Gives everyone a shared view of tasks, their status and who's responsible.",
-                    "why": "Family members don't have to keep asking the primary caregiver for updates.",
-                    "phone": true,
-                    "alt": "Walkthrough: the board fills with the day's tasks, a tap on Sri Wahyuni shows only her tasks, then the calendar opens",
-                    "loop": [{"src": "assets/jagakin/Task Board/1.png", "hold": 1400}, {"src": "assets/jagakin/Task Board/2.png.png", "hold": 1800, "tap": [14, 28]}, {"src": "assets/jagakin/Task Board/3.png", "hold": 2000, "tap": [22, 10]}, {"src": "assets/jagakin/Task Board/Calendar Pop up after 26 may 2026 is clicked.png", "t": "sheet", "hold": 2200}]
-                  },
-                  {
-                    "cat": "Coordinate",
-                    "title": "Task assignment",
-                    "what": "Lets the primary caregiver create tasks and assign them to other caregivers.",
-                    "why": "Keeps the primary caregiver in control while making it easier for others to help.",
-                    "phone": false,
-                    "alt": "Walkthrough: Assign Task is switched on, Aninda Putri Prasetyo is picked as primary and Bambang Prasetyo as backup",
-                    "loop": [{"src": "assets/jagakin/Add Task/Assign family 1.png", "hold": 1400, "tap": [39, 37]}, {"src": "assets/jagakin/Add Task/Assign family 2.png", "hold": 1400, "tap": [62, 77]}, {"src": "assets/jagakin/Add Task/Assign family 3.png", "hold": 2200}]
-                  },
-                  {
-                    "cat": "Coordinate",
-                    "title": "Notifications and reminders",
-                    "what": "Tells the primary caregiver when a task is accepted and reminds the others of their tasks.",
-                    "why": "Everyone stays informed, and assigned tasks don't get forgotten.",
-                    "phone": true,
-                    "alt": "Walkthrough: the inbox icon opens five task requests, Accept All clears them",
-                    "loop": [{"src": "assets/jagakin/Task Board/2.png.png", "hold": 1400, "tap": [75, 10]}, {"src": "assets/jagakin/Inbox Page/1.png", "t": "push", "hold": 1800, "tap": [79, 23]}, {"src": "assets/jagakin/Inbox Page/2.png", "hold": 2000}]
-                  },
-                  {
-                    "cat": "Simplify",
-                    "title": "Repeatable tasks",
-                    "what": "Schedules daily routines, like medication and feeding, automatically.",
-                    "why": "Cuts the manual input for tasks that happen every day.",
-                    "phone": false,
-                    "alt": "Walkthrough: the month wheel is turned to June, the 1st is picked, the time wheels are turned to 07:30, then Recurring is set to Every Day from a pop-up menu",
-                    "scene": "recurring"
-                  },
-                  {
-                    "cat": "Simplify",
-                    "title": "Task instructions",
-                    "what": "Lets the primary caregiver add details so others know exactly how to do a task.",
-                    "why": "Cuts the repeated explaining that comes with delegating.",
-                    "phone": true,
-                    "alt": "Walkthrough: Going to hospital is typed as the task name, 26 May is picked, the time wheels are turned to 1 PM, notes are typed, then the task is saved",
-                    "scene": "addtask"
-                  },
-                  {
-                    "cat": "Keep track",
-                    "title": "Care logs",
-                    "what": "Records completed tasks and caregiving activities.",
-                    "why": "Important information gets written down instead of living in the primary caregiver's memory.",
-                    "phone": true,
-                    "alt": "Walkthrough: Nana is feeling better is typed as a new log, a photo of Nirmala is added from the gallery, the update is posted to the feed and opened",
-                    "scene": "carelog"
-                  },
-                  {
-                    "cat": "Keep track",
-                    "title": "Medical information hub",
-                    "what": "Stores patient information in one place for the whole caregiving group.",
-                    "why": "Nobody has to explain the patient's condition to each family member separately.",
-                    "phone": true,
-                    "alt": "Walkthrough: Profile opens Patient Details with allergies, health profile and basic information",
-                    "loop": [{"src": "assets/jagakin/Settings Page/Profile Settings.png", "hold": 1500, "tap": [32, 39]}, {"src": "assets/jagakin/Settings Page/Patient Details when clicked.png", "t": "push", "hold": 2600}]
-                  }
-                ]
+                "credit": "I designed the core flows and set the visual direction. Keira designed the care log screen, which I then refined, and the programmers built the app in SwiftUI."
               },
               {
                 "label": "Outcome",
                 "heading": "From conversations with caregivers to a working product",
-                "image": {
-                  "src": "assets/images/19-case-studies-but-i-tried-to-ma-whatsapp-image-2026-06-13-at-13-57-53.jpeg",
-                  "alt": "The JagaKin team at the Apple Developer Academy exhibition"
-                },
+                "image": { "src": "assets/images/19-case-studies-but-i-tried-to-ma-whatsapp-image-2026-06-13-at-13-57-53.jpeg", "alt": "The JagaKin team at the Apple Developer Academy exhibition" },
                 "paragraphs": [
-                  "We presented JagaKin at our Apple Developer Academy exhibition, where visitors could try the app themselves.",
-                  "The feedback was encouraging. Visitors found the app simple and easy to understand, with little explanation needed.",
-                  "Dana*, one of the caregivers we interviewed, also tried the final product and found it easy to understand. It meant a lot to see someone who had shaped our research recognise the value of what we built."
+                  "Visitors at our Academy exhibition found the app simple and easy to understand, with minimal explanation needed.",
+                  "<strong>Rena*, one of our interview participants, did too.</strong> It was particularly meaningful to see someone who had contributed to our research recognise the value of what we made."
                 ],
-                "listTitle": "Project outcome",
-                "list": [
-                  "Working iOS app on TestFlight.",
-                  "Presented and tested at the Academy exhibition.",
-                  "Positive feedback from visitors on how simple and easy to understand it was.",
-                  "Insights from our interviews turned into a practical coordination tool."
-                ],
-                "after": [
-                  "Since this was an Academy project, we didn't have post-launch metrics or a way to measure its long-term effect on caregiver burnout.",
-                  "What we hoped for was to help primary caregivers share responsibilities more easily, giving them more room to focus on the person they care for. JagaKin isn't meant to replace WhatsApp. Families still chat there; JagaKin holds the tasks and records that get lost in a group chat."
-                ]
-              },
-              {
-                "label": "Reflection",
-                "heading": "Designing with reasons, not just instinct.",
-                "paragraphs": [
-                  "One of the biggest things I learned from JagaKin is that every design decision should have a reason behind it.",
-                  "Before this project, I often changed things based on instinct or what looked cleaner. Through research, testing and iteration, I learned to connect those decisions back to what users actually needed.",
-                  "The biggest example was our change in direction. We started out wanting to teach caregivers how to give care, but research showed that what they really needed was a way to share the responsibility.",
-                  "Leading the design also meant leading the conversation. I ran our lo-fi sessions and decided what we needed to agree on and what could wait. I kept coming back to the same question: does this information need to be here? That's how the settings screen got trimmed to what caregivers actually use.",
-                  "I also got feedback from Mohamed Samir, a member of Apple's Human Interface Guidelines team. He suggested preloaded task templates, so a new caregiver doesn't start from an empty board. That's the next thing I'd like to explore, because setting everything up by hand is the heaviest part of the app today."
-                ]
+                "footnote2": "Since this was an Academy project, we didn't have post-launch metrics."
               },
               {
                 "label": "Challenges",
                 "heading": "Good ideas didn't always translate into clear interfaces.",
+                "paragraphs": ["At the exhibition, visitors pointed out that families often share a surname, so initials can differ by one letter. <strong>I switched to photos and full names, because a face is faster to recognise than a letter.</strong>"],
                 "compares": [
                   {
-                    "title": "Task ownership",
-                    "text": "Early on, each task showed the assignee's initial. You can see it in my first whiteboard sketches: just an A, a B or an S in a circle. At the exhibition, visitors pointed out a problem we hadn't caught: families often share a surname, so initials can differ by a single letter, and it gets hard to tell who owns a task at a glance. I made the call to switch to photos and full names, because a face is faster to recognise than a letter.",
-                    "before": {
-                      "src": "assets/jagakin/ownership-before.png",
-                      "label": "Before: initials only"
-                    },
-                    "after": {
-                      "src": "assets/jagakin/ownership-after.png",
-                      "label": "After: photos and full names"
-                    }
-                  },
-                  {
-                    "title": "The add button",
-                    "text": "At first, the plus button sat at the bottom next to the tab bar, following the action button beside search in the App Store. After feedback from our design mentor, we moved it to the top right.",
-                    "before": {
-                      "src": "assets/jagakin/ownership-after.png",
-                      "label": "Before: plus button at the bottom, next to the tab bar"
-                    },
-                    "after": {
-                      "src": "assets/jagakin-solution/board.png",
-                      "label": "After: plus button at the top right"
-                    }
+                    "before": { "src": "assets/jagakin/ownership-before.png", "label": "Before: initials only" },
+                    "after": { "src": "assets/jagakin/ownership-after.png", "label": "After: photos and full names" }
                   }
+                ]
+              },
+              {
+                "label": "Reflection",
+                "heading": "Designing with reasons, not just instincts.",
+                "paragraphs": [
+                  "One of the biggest things I learned from JagaKin was that every design decision should have a reason behind it.",
+                  "Before this project, I often changed things based on instinct or what looked cleaner. Through research, testing and iteration, I learned to connect those decisions back to what users actually needed."
                 ]
               }
             ]
@@ -1740,8 +1644,8 @@
     // 2a. STORY CASE STUDY: used when a project has a `story` in data.js (JagaKin, from the Notion write-up)
     function buildStoryView(project) {
       const st = project.story;
-      const para = (list, cls = 'text-base sm:text-lg text-charcoal leading-relaxed') => (list || []).map(t => `<p class="${cls}">${t}</p>`).join('');
-      const label = (t) => `<p class="font-mono text-xs uppercase tracking-wider text-muted font-semibold">${t}</p>`;
+      const para = (list, cls = 'text-lg sm:text-xl text-charcoal leading-relaxed') => (list || []).map(t => `<p class="${cls}">${t}</p>`).join('');
+      const label = (t) => `<p class="font-mono text-sm uppercase tracking-wider text-muted font-semibold">${t}</p>`;
       // Screen walkthroughs: stills played in order, each step can show a tap before the next screen
       const loopMedia = (f) => {
         if (f.scene) return sceneMedia(f) + `<button type="button" class="lp-toggle" aria-label="Pause walkthrough"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>`;
@@ -1756,32 +1660,83 @@
       const section = (sec) => {
         let body = '';
         if (sec.paragraphs) body += `<div class="max-w-3xl space-y-4">${para(sec.paragraphs)}</div>`;
+        if (sec.load) body = `
+          ${sec.lead ? `<div class="max-w-3xl mb-8 space-y-4">${para(sec.lead)}</div>` : ''}
+          <div class="cs-load" data-load>
+            <div class="cs-load-pick" role="group" aria-label="Who carries the tasks">
+              <button type="button" data-mode="alone" aria-pressed="true">Carrying it alone</button>
+              <button type="button" data-mode="shared" aria-pressed="false">Sharing it</button>
+            </div>
+            <div class="cs-load-stage">
+              ${sec.load.people.map((n, i) => `
+                <div class="cs-load-col">
+                  <div class="cs-load-pile">${i === 0 ? sec.load.tasks.map(t => `<span class="cs-load-task">${t}</span>`).join('') : ''}</div>
+                  <span class="cs-load-face" style="--i:${i}" aria-hidden="true"></span>
+                  <span class="cs-load-name">${n}</span>
+                </div>`).join('')}
+            </div>
+          </div>` + body;
+        if (sec.slider) body += `
+          <div class="cs-idea">
+            <div class="space-y-3">
+              <div class="cs-slide" data-slide style="--x:50%">
+                <div class="cs-slide-after"><div class="cs-slide-phone">${phone(sec.slider.after.src, sec.slider.after.alt)}</div></div>
+                <img class="cs-slide-before" src="${sec.slider.before.src}" alt="${sec.slider.before.alt}" loading="lazy" decoding="async">
+                <span class="cs-slide-bar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+                <input type="range" min="0" max="100" value="50" aria-label="Compare the sketch with the first design">
+              </div>
+              <p class="flex justify-between gap-4 text-base text-muted"><span>${sec.slider.before.label}</span><span>${sec.slider.after.label}</span></p>
+            </div>
+            <div>
+              ${label(sec.slider.listTitle)}
+              <ol class="cs-rules">${sec.slider.list.map(x => `<li class="font-serif">${x}</li>`).join('')}</ol>
+              ${sec.slider.note ? `<p class="pt-4 text-lg text-muted leading-relaxed">${sec.slider.note}</p>` : ''}
+            </div>
+          </div>`;
+        if (sec.cards) body += `
+          <div class="cs-cards cs-swipe" tabindex="0" role="region" aria-label="Features, swipe or scroll sideways">
+            ${sec.cards.map(f => `
+              <div class="space-y-4">
+                <div class="relative rounded-2xl bg-canvasMuted aspect-[4/5] flex items-end justify-center overflow-hidden px-8 pt-8">${loopMedia(f)}</div>
+                <div class="space-y-1">
+                  <h3 class="font-serif text-2xl font-medium text-charcoal">${f.title}</h3>
+                  <p class="text-lg text-charcoal leading-relaxed">${f.what}</p>
+                  ${f.why ? `<p class="pt-1 text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">Why:</span> ${f.why}</p>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="max-w-3xl space-y-3">
+            <p class="text-base text-muted">${sec.credit}</p>
+          </div>`;
         if (sec.participants) body += `
           <div class="grid sm:grid-cols-2 gap-4">
             ${sec.participants.map(pt => `
               <div class="p-6 rounded-2xl bg-surface border border-subtleBorder shadow-card space-y-2">
                 <p class="font-serif text-xl font-medium text-charcoal">${pt.name}</p>
-                <p class="text-sm text-muted">${pt.role}</p>
-                <p class="text-base text-charcoal leading-relaxed pt-1">${pt.text}</p>
+                <p class="text-base text-muted">${pt.role}</p>
+                <p class="text-lg text-charcoal leading-relaxed pt-1">${pt.text}</p>
               </div>`).join('')}
           </div>
-          ${sec.footnote ? `<p class="text-sm text-muted">${sec.footnote}</p>` : ''}`;
+          ${sec.footnote ? `<p class="text-base text-muted">${sec.footnote}</p>` : ''}`;
         if (sec.insights) body += `
-          <div class="grid md:grid-cols-2 gap-4">
+          <div class="grid md:grid-cols-2 gap-6">
             ${sec.insights.map(i => `
-              <div class="p-6 sm:p-8 rounded-2xl bg-canvasMuted space-y-3">
+              <div class="p-6 sm:p-8 rounded-3xl bg-canvasMuted space-y-3">
                 ${label(i.label)}
                 <p class="font-serif text-2xl font-medium text-charcoal leading-snug">${i.title}</p>
-                <p class="text-base text-muted leading-relaxed">${i.text}</p>
+                <p class="text-lg text-muted leading-relaxed">${i.text}</p>
               </div>`).join('')}
           </div>`;
+        if (sec.people) body += `
+          <ul class="max-w-3xl space-y-2">${sec.people.map(x => `<li class="text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">${x.name}</span> ${x.text}</li>`).join('')}</ul>
+          ${sec.footnote ? `<p class="text-base text-muted">${sec.footnote}</p>` : ''}`;
         if (sec.notes) body += `
           <ol class="grid sm:grid-cols-2 gap-x-10 gap-y-8 max-w-4xl">
             ${sec.notes.map(n => `
               <li class="space-y-2">
                 <p class="font-mono text-sm text-muted">${n.n}</p>
                 <p class="font-serif text-xl font-medium text-charcoal">${n.title}</p>
-                <p class="text-base text-muted leading-relaxed">${n.text}</p>
+                <p class="text-lg text-muted leading-relaxed">${n.text}</p>
               </li>`).join('')}
           </ol>`;
         if (sec.sketches) body += `
@@ -1791,7 +1746,7 @@
                 <div class="rounded-2xl overflow-hidden bg-canvasMuted border border-subtleBorder">
                   <img src="${s.src}" alt="${s.alt}" class="w-full h-auto" loading="lazy" decoding="async">
                 </div>
-                <figcaption class="text-sm sm:text-base text-muted leading-relaxed">${s.caption}</figcaption>
+                <figcaption class="text-base sm:text-lg text-muted leading-relaxed">${s.caption}</figcaption>
               </figure>`).join('')}
           </div>`;
         if (sec.features) {
@@ -1815,9 +1770,9 @@
                           ${f.loop || f.scene ? loopMedia(f) : f.phone ? `<div class="w-3/4 translate-y-[12%]">${phone(f.src, f.alt)}</div>` : f.watch ? `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="cs-watch" width="416" height="496" loading="lazy" decoding="async">` : `<img src="${f.src}" alt="${f.alt}" class="w-full max-h-full object-contain object-bottom rounded-t-xl shadow-card mb-8" loading="lazy" decoding="async">`}
                         </div>
                         <div class="p-5 space-y-2">
-                          <h3 class="font-serif text-xl font-medium text-charcoal">${f.title}</h3>
-                          <p class="text-sm text-charcoal leading-relaxed">${f.what}</p>
-                          <p class="text-sm text-muted leading-relaxed"><span class="font-semibold text-charcoal">Why:</span> ${f.why}</p>
+                          <h3 class="font-serif text-2xl font-medium text-charcoal">${f.title}</h3>
+                          <p class="text-base sm:text-lg text-charcoal leading-relaxed">${f.what}</p>
+                          <p class="text-base sm:text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">Why:</span> ${f.why}</p>
                         </div>
                       </div>`).join('')}
                   </div>
@@ -1835,7 +1790,7 @@
               ${sec.image ? `<div class="rounded-2xl overflow-hidden bg-canvasMuted"><img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full h-auto" loading="lazy" decoding="async"></div>` : ''}
               <div class="space-y-4">${para(sec.paragraphs)}</div>
             </div>
-            ${sec.after ? `<div class="max-w-3xl space-y-3 pt-2">${para(sec.after, 'text-sm text-muted leading-relaxed')}</div>` : ''}`;
+            ${sec.after ? `<div class="max-w-3xl space-y-3 pt-2">${para(sec.after, 'text-base sm:text-lg text-muted leading-relaxed')}</div>` : ''}`;
         } else if (sec.image) {
           body = `
           <div class="${sec.image.small ? 'max-w-sm' : 'max-w-3xl'} rounded-2xl overflow-hidden bg-canvasMuted">
@@ -1845,20 +1800,21 @@
         if (sec.compares) {
           // Before and after, each screen in the same phone frame as the rest of the site
           body += sec.compares.map(c => `
-            <div class="max-w-4xl space-y-4">
-              <h3 class="font-serif text-2xl font-medium text-charcoal">${c.title}</h3>
-              ${c.text ? `<p class="max-w-3xl text-base sm:text-lg text-charcoal leading-relaxed">${c.text}</p>` : ''}
+            <div class="space-y-4">
+              ${c.title ? `<h3 class="font-serif text-2xl font-medium text-charcoal">${c.title}</h3>` : ''}
+              ${c.text ? `<p class="max-w-3xl text-lg sm:text-xl text-charcoal leading-relaxed">${c.text}</p>` : ''}
               <div class="grid grid-cols-2 gap-3 sm:gap-6">
                 ${[c.before, c.after].map(x => `
                   <figure class="space-y-3">
-                    <div class="rounded-2xl bg-canvasMuted border border-subtleBorder p-4 sm:p-10 flex justify-center">
+                    <div class="rounded-2xl bg-canvasMuted p-4 sm:p-10 flex justify-center">
                       <div class="w-full max-w-[15rem]">${phone(x.src, x.label)}</div>
                     </div>
-                    <figcaption class="text-sm sm:text-base text-muted">${x.label}</figcaption>
+                    <figcaption class="text-base text-muted">${x.label}</figcaption>
                   </figure>`).join('')}
               </div>
             </div>`).join('');
         }
+        if (sec.footnote2) body += `<p class="text-base text-muted">${sec.footnote2}</p>`;
         return `
           <section class="cs-section space-y-8 pt-10 border-t border-subtleBorder" data-nav="${sec.label}">
             <div class="max-w-3xl space-y-3">
@@ -1872,42 +1828,74 @@
       return `
         <article class="space-y-20 animate-fadeIn">
           <header class="cs-top" data-nav="Intro">
-            <div class="cs-top-text space-y-6">
+            <div class="cs-top-text">
+              ${st.layout === 'v2' ? `
+              <p class="cs-name font-serif font-medium text-charcoal">${project.title}</p>
+              <h1 class="cs-title font-bold text-charcoal">${project.subtitle}</h1>` : `
               <h1 class="font-serif text-5xl sm:text-6xl font-medium text-charcoal leading-none">${project.title}</h1>
-              <p class="font-serif italic text-2xl sm:text-3xl text-muted">${project.subtitle}</p>
-              <p class="text-lg sm:text-xl text-charcoal leading-relaxed">${st.intro}</p>
+              <p class="mt-4 font-serif italic text-xl sm:text-2xl text-muted">${project.subtitle}</p>`}
+              <p class="mt-8 max-w-xl text-lg sm:text-xl text-charcoal leading-relaxed">${st.intro}</p>
             </div>
             <div class="cs-top-phone">${phone(st.hero.src, st.hero.alt, 'eager')}</div>
-            <dl class="cs-top-facts grid gap-5">
+            <dl class="cs-top-facts">
               ${st.facts.map(f => `
-                <div class="space-y-1">
-                  <dt class="text-xs uppercase tracking-wider text-muted">${f.label}</dt>
-                  <dd class="text-base text-charcoal leading-snug">${f.value}</dd>
+                <div>
+                  <dt>${f.label}</dt>
+                  <dd>${f.value}</dd>
                 </div>`).join('')}
             </dl>
           </header>
 
-          ${st.did ? `
+          ${st.did && st.layout === 'v2' ? `
+          <section class="space-y-6" aria-labelledby="cs-glance" data-nav="At a glance">
+            <h2 id="cs-glance" class="font-serif text-3xl font-medium text-charcoal">At a glance</h2>
+            <div class="cs-glance">
+              ${[['What I did', st.did, ' cs-glance-blue'], ['Outcome', st.outcome, '']].map(([t, list, c]) => `
+              <div class="cs-glance-card${c}">
+                ${label(t)}
+                <ul>${list.map(x => `<li><strong>${x.lead}</strong><span>${x.text}</span></li>`).join('')}</ul>
+              </div>`).join('')}
+            </div>
+          </section>` : st.did ? `
           <section class="rounded-2xl border border-subtleBorder bg-surface p-6 sm:p-10 space-y-8" aria-labelledby="cs-glance" data-nav="At a glance">
             <h2 id="cs-glance" class="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-tight">At a glance</h2>
             <div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
               <div class="space-y-4">
                 ${label('What I did')}
                 <ul class="divide-y divide-subtleBorder">
-                  ${st.did.map(d => `<li class="py-3 first:pt-0 text-base text-muted leading-relaxed"><span class="font-semibold text-charcoal">${d.lead}</span> ${d.text}</li>`).join('')}
+                  ${st.did.map(d => `<li class="py-3 first:pt-0 text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">${d.lead}</span> ${d.text}</li>`).join('')}
                 </ul>
               </div>
               ${st.outcome ? `
               <div class="space-y-4 lg:border-l lg:border-subtleBorder lg:pl-12">
                 ${label('Outcome')}
                 <ul class="divide-y divide-subtleBorder">
-                  ${[].concat(st.outcome).map(o => `<li class="py-3 first:pt-0 text-base text-muted leading-relaxed">${o.lead ? `<span class="font-semibold text-charcoal">${o.lead}</span> ${o.text}` : o}</li>`).join('')}
+                  ${[].concat(st.outcome).map(o => `<li class="py-3 first:pt-0 text-lg text-muted leading-relaxed">${o.lead ? `<span class="font-semibold text-charcoal">${o.lead}</span> ${o.text}` : o}</li>`).join('')}
                 </ul>
               </div>` : ''}
             </div>
           </section>` : ''}
 
+          ${st.screens ? `
+          <section class="space-y-6" aria-labelledby="cs-screens" data-nav="The app">
+            <h2 id="cs-screens" class="font-serif text-2xl sm:text-3xl font-medium text-charcoal leading-tight">${st.screensTitle || 'The app in four screens'}</h2>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              ${st.screens.map(x => `
+                <figure class="space-y-3">
+                  <div class="rounded-2xl bg-canvasMuted px-4 pt-6 sm:px-6 sm:pt-8 overflow-hidden aspect-[4/5]"><div class="translate-y-0">${phone(x.src, x.alt)}</div></div>
+                  <figcaption class="text-base sm:text-lg text-charcoal leading-snug"><span class="font-semibold">${x.title}</span> <span class="text-muted">${x.text}</span></figcaption>
+                </figure>`).join('')}
+            </div>
+          </section>` : ''}
+
           ${st.sections.map(section).join('')}
+
+          ${st.feedback ? `
+          <section class="rounded-2xl ${st.feedback.light ? 'bg-canvasMuted text-charcoal' : 'bg-charcoal text-white'} p-6 sm:p-12 space-y-5" data-nav="${st.feedback.label}">
+            <p class="text-sm uppercase tracking-wider font-semibold" style="color:${st.feedback.light ? '#5F5E5B' : '#C9C5BE'}">${st.feedback.label}</p>
+            <h2 class="max-w-3xl font-serif text-3xl sm:text-4xl font-medium leading-tight">${st.feedback.heading}</h2>
+            <p class="max-w-3xl text-lg sm:text-xl leading-relaxed" style="color:${st.feedback.light ? '#141414' : '#E3E0DA'}">${st.feedback.text}</p>
+          </section>` : ''}
 
           ${moreProjects(project.id)}
         </article>
@@ -1951,6 +1939,36 @@
         new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.4 }).observe(el);
       });
       initScenes(root);
+      initBeats(root);
+    }
+
+    // JagaKin's interactive beats: the shared load and the sketch slider
+    function initBeats(root) {
+      const whenSeen = (el, threshold, fn) => {
+        const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { threshold });
+        io.observe(el);
+      };
+      root.querySelectorAll('[data-slide]').forEach(el => {
+        el.querySelector('input').addEventListener('input', e => el.style.setProperty('--x', e.target.value + '%'));
+      });
+      root.querySelectorAll('[data-load]').forEach(el => {
+        const tasks = [...el.querySelectorAll('.cs-load-task')], piles = [...el.querySelectorAll('.cs-load-pile')], btns = [...el.querySelectorAll('button')];
+        let touched = false;
+        const set = mode => {
+          const from = tasks.map(t => t.getBoundingClientRect());
+          tasks.forEach((t, i) => piles[mode === 'alone' ? 0 : i % piles.length].appendChild(t));
+          btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+          el.dataset.mode = mode;
+          if (reduceMotion) return;
+          tasks.forEach((t, i) => {
+            const r = t.getBoundingClientRect();
+            t.animate([{ transform: `translate(${from[i].left - r.left}px, ${from[i].top - r.top}px)` }, { transform: 'none' }], { duration: 650, delay: i * 45, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'backwards' });
+          });
+        };
+        btns.forEach(b => b.addEventListener('click', () => { touched = true; if (el.dataset.mode !== b.dataset.mode) set(b.dataset.mode); }));
+        set('alone');
+        whenSeen(el, .7, () => setTimeout(() => { if (!touched) set('shared'); }, 1400));
+      });
     }
 
     // Live scenes: the Date & Time card and the Add Task sheet, rebuilt so wheels scroll and text is typed
