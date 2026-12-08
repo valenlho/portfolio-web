@@ -153,11 +153,13 @@
     .meta { margin: 0; display: grid; gap: .75rem 2.5rem; }
     .meta dt { font-size: .875rem; color: var(--muted); }
     .meta dd { margin: .125rem 0 0; max-width: 30em; font-weight: 600; }
-    @media (min-width: 40em) { .meta { flex: 1 1 36rem; max-width: 46rem; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+    @media (min-width: 40em) { .meta { flex: 1 1 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    /* second column starts where the About text does */
+    @media (min-width: 52em) { .meta { grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); column-gap: 3rem; } }
     .scroll-cue {
-      display: flex; flex-direction: column; align-items: center; gap: .25rem;
-      align-self: center; margin-top: clamp(2.5rem, 9vh, 5.5rem);
-      min-height: 44px; padding: .25rem .75rem;
+      display: flex; flex-direction: column; align-items: flex-start; gap: .25rem;
+      align-self: flex-start; margin-top: clamp(2.5rem, 9vh, 5.5rem);
+      min-height: 44px; padding: .25rem 0;
       font-size: .875rem; color: var(--muted); text-decoration: none;
     }
     .scroll-cue svg { width: 18px; height: 18px; transition: transform .4s cubic-bezier(.22, .61, .36, 1); }
@@ -183,7 +185,7 @@
        above the first rule, so it never competes with the big centred project titles. */
     .projects-band {
       --pad: clamp(1rem, 3vw, 2.5rem);
-      padding: clamp(4rem, 9vw, 8rem) var(--right) clamp(1rem, 2vw, 1.5rem) calc(var(--gutter) + var(--rail) - 3px + var(--pad));
+      padding: clamp(4rem, 9vw, 8rem) var(--right) clamp(1rem, 2vw, 1.5rem) var(--col);
     }
     @media (max-width: 63.99em) { .projects-band { padding-left: var(--pad); padding-right: var(--pad); } }
     .projects-title {
@@ -200,7 +202,7 @@
       --ease: cubic-bezier(.22, .61, .36, 1);
       --pad: clamp(1rem, 3vw, 2.5rem);
       --media-h: clamp(15rem, 24vw, 21rem);
-      padding: 0 var(--right) 0 calc(var(--gutter) + var(--rail) - 3px);
+      padding: 0 var(--right) 0 var(--col);
     }
     @media (max-width: 63.99em) { .works { padding: 0; } }
 
@@ -227,10 +229,13 @@
 
     .work-head {
       position: relative; z-index: 1;
-      display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: .5rem 1rem;
       padding: clamp(1.25rem, 2.4vw, 2rem) var(--pad);
+      transition: padding .5s var(--ease);
     }
+    /* closed rows sit flush with the rules; the open row steps in from its own colour */
+    @media (min-width: 64em) { .work:not(.is-open) .work-head { padding-inline: 0; } }
     .work-title {
       font-family: var(--display); font-weight: 500;
       font-size: clamp(3rem, 7vw, 6rem);
@@ -239,8 +244,7 @@
     }
     /* the one-line summary stays visible when the row is closed, so a reader who never hovers still learns what each project is */
     .work-head .work-sub {
-      flex: 0 0 100%; text-align: center;
-      max-width: 34em; margin: .25rem auto 0;
+      flex: 0 0 100%; margin-top: .25rem;
       transition: color .38s var(--ease);
     }
     .work-title a { text-decoration: none; }
@@ -251,16 +255,14 @@
 
     .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
     .work .tags {
-      flex-direction: column; align-items: flex-start;
-      margin-top: clamp(.375rem, 1.1vw, 1rem);
-      transition: color .38s var(--ease);
+            transition: color .38s var(--ease);
     }
     .tags li {
       border: 1px solid currentColor; border-radius: 999px;
       padding: .0625rem .5625rem; font-size: .8125rem; line-height: 1.5; white-space: nowrap;
     }
     @media (max-width: 39.99em) {
-      .work .tags { flex-direction: row; justify-content: center; width: 100%; margin-top: 0; }
+      .work .tags { width: 100%; }
     }
 
     .work.is-open .work-title,
@@ -272,12 +274,11 @@
     .works.has-open .work:not(.is-open) .work-sub { color: var(--muted); }
 
     .work-detail { position: relative; z-index: 1; min-height: 0; overflow: hidden; }
-    /* Open row, one centred column: the line about the role, then the screen rising out of the colour */
+    /* Open row: the line about the role on the left, the screens rising out of the colour on the right */
     .work-detail-inner {
       position: relative;
-      display: flex; flex-direction: column; align-items: center;
+      display: flex; flex-direction: column; align-items: flex-start;
       padding: 0 var(--pad);
-      text-align: center;
       color: #FFFFFF;
     }
 
@@ -291,7 +292,7 @@
       font-family: var(--display); font-weight: 500;
       font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem); line-height: 1.2;
     }
-    .work-proof { color: var(--c-soft); font-size: 1.125rem; margin: 0 auto; text-wrap: balance; }
+    .work-proof { color: var(--c-soft); font-size: 1.125rem; text-wrap: balance; }
     .work-cta {
       display: inline-flex; align-items: center; gap: .5rem;
       margin-top: .75rem; font-weight: 600;
@@ -335,6 +336,12 @@
     .work.is-open .pop-phone, .work.is-open .pop-scene { opacity: 1; transform: none; transition-delay: .12s; }
     .work.is-open .pop-phone:nth-child(2) { transition-delay: .22s; }
 
+    @media (min-width: 64em) {
+      .work-detail-inner { flex-direction: row; justify-content: space-between; gap: 2rem; }
+      .work-copy { flex: 0 1 24rem; }
+      .work-media { flex: 1 1 0; width: auto; margin-top: 0; justify-content: flex-end; }
+    }
+
     /* motifs lifted from each product's own UI, sitting in the colour layer */
     .motif {
       position: absolute; left: 0; right: 0; top: clamp(.75rem, 2vw, 1.5rem);
@@ -359,22 +366,21 @@
 
     /* Narrow screens: a bigger main sheet, the second image peeking from closer in */
     @media (max-width: 47.99em) {
-      .work-extra { margin-left: 0; margin-top: .25rem; display: flex; justify-content: center; }
+      .work-extra { margin-left: 0; margin-top: .25rem; display: flex; }
       .work-media { height: clamp(14rem, 62vw, 18rem); margin-top: 1.25rem; }
       .pop-phone { width: 38vw; }
       .pop-scene { width: 88%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .work, .work-fill, .work-copy, .pop-phone, .pop-scene, .work-title, .tags, .work-cta span { transition-duration: .01s !important; transition-delay: 0s !important; }
+      .work, .work-head, .work-fill, .work-copy, .pop-phone, .pop-scene, .work-title, .tags, .work-cta span { transition-duration: .01s !important; transition-delay: 0s !important; }
     }
 
     /* ---------- About ---------- */
     /* About and contact are separated by space alone: a lot of it, on both sides,
        so the end of one section and the start of the next can't run together. */
     .about {
-      margin-top: clamp(7rem, 14vw, 12rem);
-      padding: clamp(6rem, 12vw, 10rem) var(--right) clamp(7rem, 14vw, 12rem) var(--col);
+      padding: clamp(6rem, 12vw, 10rem) var(--right) 0 var(--col);
     }
     .about-grid { display: grid; gap: 1.5rem; }
     .about-title {
@@ -387,14 +393,13 @@
     .about-copy p + p { margin-top: 1.25em; }
     @media (min-width: 52em) {
       .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); column-gap: 3rem; }
-      .about-copy p { font-size: 1.3125rem; }
+      .about-copy p { font-size: 1.3125rem; max-width: none; text-align: justify; text-wrap: wrap; }
     }
 
     /* ---------- Contact ----------
-       The page ends on one centred line in two voices: display for the question, italic for the invitation.
+       The page ends on one line in two voices: display for the question, italic for the invitation.
        No address on show: the pills underneath are what people press, and Email opens a new message to Valen. */
     .contact {
-      text-align: center;
       padding: clamp(6rem, 12vw, 10rem) var(--right) clamp(3rem, 6vw, 5rem) var(--col);
     }
     .contact h2 {
@@ -407,7 +412,7 @@
       font-family: var(--body); font-style: italic; font-weight: 400; letter-spacing: -.03em;
     }
     .contact-actions {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem;
+      display: flex; flex-wrap: wrap; gap: .75rem;
       margin-top: clamp(1.75rem, 3vw, 2.5rem);
     }
     .contact-actions a, .contact-actions button {
@@ -454,12 +459,12 @@
     /* ---------- Outside the Academy ----------
        Proof of the learning that happens outside class: one card per event, each with its real photo or screen. */
     .lately { padding: clamp(6rem, 12vw, 10rem) var(--right) 0 var(--col); }
-    .lately-head { display: grid; gap: 1rem; max-width: 46rem; }
+    .lately-head { display: grid; gap: 1rem; }
     .lately-title {
       font-family: var(--display); font-weight: 500;
       font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -.03em;
     }
-    .lately-lede { font-size: 1.1875rem; line-height: 1.55; color: var(--muted); max-width: 34em; }
+    .lately-lede { font-size: 1.1875rem; line-height: 1.55; color: var(--muted); }
     .lately-list { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
     @media (min-width: 40em) { .lately-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; } }
     @media (min-width: 64em) { .lately-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

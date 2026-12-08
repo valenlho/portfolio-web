@@ -103,13 +103,18 @@
       .cs-top { margin-top: -0.95rem; }
     }
     /* Content column: centred in the space to the right of the menu, never wider than a comfortable reading layout */
-    #app > * { max-width: 64rem; margin-inline: auto; }
+    #app > * { max-width: 56rem; margin-inline: auto; }
     .cs-more-shot { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
     .cs-more:hover .cs-more-shot { transform: translateY(14%); }
     .cs-more:hover img.cs-more-shot { transform: translate(-50%, 4%); }
     .cs-more:focus-visible { outline: 2px solid #141414; outline-offset: 6px; border-radius: 1rem; }
     @media (prefers-reduced-motion: reduce) { .cs-more-shot { transition: none; } }
     #app article p { text-wrap: pretty; }
+    /* Photo beside its text, so the pair fills the column edge to edge */
+    .cs-side { display: grid; gap: 2rem; align-items: start; }
+    @media (min-width: 52em) { .cs-side { grid-template-columns: 20rem minmax(0, 1fr); gap: 2.5rem; } }
+    /* Justified only where the line is long enough to avoid wide gaps between words */
+    @media (min-width: 52em) { #app .cs-prose p { text-align: justify; text-wrap: wrap; } #app .cs-side .cs-prose p { text-align: start; text-wrap: pretty; } }
     /* JagaKin header and At a glance, from the Figma redesign */
     .cs-name { font-size: 1.875rem; line-height: 1; }
     .cs-title { margin-top: 1.5rem; font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2rem); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
@@ -129,7 +134,38 @@
     .cs-credits a:hover { color: #141414; }
     .cs-top-wide .cs-top-phone { width: 100%; max-width: 28rem; }
     .cs-top-wide .cs-top-phone img { border-radius: 1rem; }
-    @media (min-width: 72em) { .cs-top.cs-top-wide { grid-template-columns: minmax(0, 1fr) 27rem; } }
+    @media (min-width: 72em) { .cs-top.cs-top-wide { grid-template-columns: minmax(0, 1fr) 23rem; } }
+    /* ---------- Opening: name on the left, one line on the right, then one big picture of the app ---------- */
+    .cs-land { padding: 2.5rem 1.25rem 0; }
+    .cs-land-brand { display: none; }
+    .cs-land-head { display: grid; gap: .75rem; }
+    .cs-land-name { font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem); font-weight: 500; line-height: 1.05; color: #141414; }
+    .cs-land-name:focus { outline: none; }
+    .cs-land-line { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); line-height: 1.3; letter-spacing: -.01em; color: #5F5E5B; text-wrap: balance; }
+    .cs-land-line strong { font-weight: 500; color: #141414; }
+    .cs-land-panel { --w: 52vw; display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--w) * .14); height: 112vw; margin-top: 2rem; padding-top: 12vw; border-radius: 1rem; overflow: hidden; }
+    .cs-land-phone { flex: none; width: var(--w); }
+    .cs-land-phone:not(:nth-child(2)) { margin-top: calc(var(--w) * .22); }
+    @media (min-width: 40em) {
+      .cs-land { padding-inline: 2.5rem; }
+      .cs-land-head { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
+      .cs-land-panel { --w: 20vw; height: 44vw; padding-top: 5vw; }
+    }
+    @media (min-width: 64rem) {
+      .cs-land { padding: clamp(9rem, 24svh, 15rem) 2rem 0; position: relative; }
+      .cs-land-brand { display: block; position: absolute; top: 2rem; left: 2rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; color: #141414; }
+      .cs-land-brand:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
+      .cs-land-panel { margin-top: 3rem; }
+      /* fades in once the opening is gone, hides at once on the way back so it never sits on the picture */
+      #sideNav { transition: opacity .25s; }
+      .on-landing #sideNav { opacity: 0; visibility: hidden; transition: none; }
+    }
+    @media (min-width: 80rem) { .cs-land { padding-inline: 3rem; } .cs-land-brand { top: 3rem; left: 3rem; font-size: 1.5rem; } }
+    /* Under the opening: the intro on the left, the facts on the right */
+    .cs-start { display: grid; gap: 2.5rem; padding-top: clamp(1.5rem, 4vw, 4rem); }
+    #app .cs-start .cs-top-facts { grid-area: auto; max-width: none; align-content: start; }
+    .cs-start-intro { font-size: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem); line-height: 1.6; color: #141414; }
+    @media (min-width: 64rem) { .cs-start { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
     /* JagaKin beats */
     .cs-load { background: #F1EEE9; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem); }
     .cs-load-pick { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: #FAF8F5; }
@@ -146,7 +182,7 @@
     .cs-load[data-mode="alone"] .cs-load-col:not(:first-child) .cs-load-face { opacity: .35; }
     @media (min-width: 40em) { .cs-load-pile { height: 19.75rem; } .cs-load-task { height: 2.25rem; } }
     .cs-idea { display: grid; gap: 2.5rem; }
-    @media (min-width: 52em) { .cs-idea { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: 4rem; align-items: center; } }
+    @media (min-width: 52em) { .cs-idea { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; align-items: center; } }
     .cs-rules { margin-top: .75rem; border-top: 1px solid #141414; }
     .cs-rules li { padding: 1rem 0; border-bottom: 1px solid #E3E0DA; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); font-weight: 500; line-height: 1.2; }
     .cs-slide { position: relative; aspect-ratio: 555 / 789; border-radius: 1.5rem; overflow: hidden; background: #F1EEE9; }
@@ -157,6 +193,12 @@
     .cs-slide-bar svg { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; padding: 10px; margin: -22px 0 0 -22px; border-radius: 50%; background: #141414; color: #FFFFFF; }
     .cs-slide input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; touch-action: pan-y; }
     .cs-slide:has(input:focus-visible) { outline: 2px solid #141414; outline-offset: 4px; }
+    .cs-load.is-waiting .cs-load-task { opacity: 0; }
+    @media print { .cs-load.is-waiting .cs-load-task { opacity: 1; } }
+    .cs-load-pick button:hover { color: #141414; }
+    .cs-load-pick button[aria-pressed="true"]:hover { color: #FFFFFF; }
+    .cs-load.is-hinting [data-mode="shared"] { color: #141414; animation: load-hint 1.6s ease-out 4; }
+    @keyframes load-hint { from { box-shadow: 0 0 0 0 rgba(20, 20, 20, .4); } 70%, to { box-shadow: 0 0 0 .75rem rgba(20, 20, 20, 0); } }
     @media (prefers-reduced-motion: reduce) { .cs-load-face { transition: none; } }
     /* Solution cards */
     .cs-cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 18rem); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
@@ -165,6 +207,25 @@
     @media (min-width: 52em) { .cs-cards.cs-swipe { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 17rem; gap: 1.5rem; overflow-x: auto; } }
     @media (min-width: 52em) { .cs-cards.cs-swipe-wide { grid-auto-columns: 27rem; } }
     .cs-swipe:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
+    /* ---------- Breathing room: far apart between sections, closer inside one ----------
+       The ids outrank Tailwind's space-y and leading classes, whose sm:text-xl resets line-height to 1.4. */
+    #app article > * + * { margin-top: clamp(6rem, 10vw, 9rem); }
+    #app article > .cs-section { padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+    #app .cs-section > * + * { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+    #app .cs-section h2 { margin-top: 1rem; line-height: 1.2; }
+    #app .cs-prose p { line-height: 1.7; }
+    #app .cs-prose p + p { margin-top: 1.5rem; }
+    #app .cs-top p.leading-relaxed { line-height: 1.65; }
+    .cs-top-facts { gap: 1rem; }
+    .cs-glance { gap: 2rem; }
+    .cs-glance-card { padding: clamp(1.75rem, 3vw, 2.5rem); }
+    .cs-glance-card ul { gap: 1.75rem; margin-top: 1.5rem; }
+    .cs-glance-card li + li { padding-top: 1.75rem; }
+    .cs-glance-card li > span { margin-top: .5rem; }
+    .cs-rules li { padding: 1.375rem 0; }
+    #app .cs-cards h3 + p { margin-top: .625rem; }
+    #app .cs-cards p + p { margin-top: .75rem; }
+    @media (min-width: 52em) { .cs-prose p { font-size: 1.3125rem; } .cs-idea, .cs-side { gap: 3.5rem; } .cs-cards.cs-swipe { grid-auto-columns: 19rem; gap: 2rem; } .cs-cards.cs-swipe-wide { grid-auto-columns: 28rem; } }
     /* Screen walkthroughs in the solution cards */
     .lp-screen { position: absolute; left: 4.457%; top: 2.979%; width: 91.304%; height: 95.146%; border-radius: 15% / 7%; box-shadow: 0 0 0 6px #000; overflow: hidden; background: #FFFFFF; }
     .lp-screen .lp-step { position: absolute; inset: 0; opacity: 0; }
@@ -178,7 +239,12 @@
     .lp-pan { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
     .lp-cards { display: grid; align-items: end; }
     /* Apple Watch screens come with their own rounded corners, so they sit centred in the card with no extra frame */
-    .cs-watch { width: 62%; align-self: center; margin-bottom: 2rem; filter: drop-shadow(0 14px 24px rgba(20, 20, 20, .18)); }
+    /* Apple Watch bezel (assets/watch-frame.png, 276x450): the screen sits behind the frame, filling its 184x224 hole */
+    .cs-watch { position: relative; flex: none; width: 88%; aspect-ratio: 276 / 450; align-self: center; margin-bottom: 2rem; filter: drop-shadow(0 14px 24px rgba(20, 20, 20, .18)); }
+    .cs-watch-screen { position: absolute; left: 15.9%; top: 24.7%; width: 68.2%; height: 50.4%; overflow: hidden; border-radius: 16% / 13.5%; background: #000; }
+    .cs-watch-screen > img, .cs-watch-screen .lp-step img { width: 100%; height: 100%; object-fit: cover; }
+    .cs-watch-screen .lp-cards, .cs-watch-screen .lp-step { height: 100%; }
+    .cs-watch > .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .lp-cards .lp-step { grid-area: 1 / 1; position: relative; opacity: 0; transition: opacity .4s; }
     .lp-cards .lp-step.on { opacity: 1; }
     .lp-cards .lp-step img { display: block; width: 100%; }
@@ -436,6 +502,9 @@
     </nav>
   </header>
 
+  <!-- Full-width opening of a case study, filled by renderLanding -->
+  <div id="landing" hidden></div>
+
   <!-- 3. MAIN SCROLLING CONTENT CANVAS -->
   <main id="app" class="flex-grow min-h-screen w-full px-5 sm:px-10 py-8 sm:py-16 lg:pl-[calc(13rem+5rem)] lg:pr-16 xl:pl-[calc(15rem+7rem)] xl:pr-28">
     <!-- Dynamic View Injected via JS -->
@@ -520,7 +589,7 @@
       
           // The story told in Notion (Revision 2). buildStoryView renders this instead of the older fields below when it exists.
           story: {
-            "intro": "JagaKin is an iOS app for when your mum or dad gets sick and you suddenly become their caregiver. It helps you hand out care tasks to the rest of the family, so you're not doing it all alone.",
+            "intro": "JagaKin is an iOS app for when someone you love, like an elderly family member, gets sick and you suddenly become their caregiver. It helps you hand out care tasks to the rest of the family, so you're not doing it all alone.",
             "skills": "Research synthesis · Feature ideation · End-to-end UX",
             "facts": [
               { "label": "My role", "value": "Lead Designer" },
@@ -548,6 +617,15 @@
             "hero": {
               "src": "assets/jagakin-solution/board.png",
               "alt": "JagaKin timeline: the family at the top and the day's tasks, each with who owns it"
+            },
+            "landing": {
+              "background": "linear-gradient(to bottom, #EEF0F7 0%, #C3CEF2 38%, #6C86DD 74%, #2B4BB0 100%)",
+              "line": "Making caregiving a <strong>shared responsibility</strong>",
+              "phones": [
+                { "src": "assets/jagakin-solution/inbox.png", "alt": "JagaKin inbox: task requests to accept or decline" },
+                { "src": "assets/jagakin-solution/board.png", "alt": "JagaKin timeline: the family at the top and the day's tasks, each with who owns it" },
+                { "src": "assets/jagakin-solution/logs.png", "alt": "JagaKin care logs: a photo update saying Nana is feeling better" }
+              ]
             },
             "sections": [
               {
@@ -1696,7 +1774,7 @@
           <div class="grid sm:grid-cols-2 gap-6">
             ${others.map(p => `
               <a href="#${p.id}" onclick="navigateTo('${p.id}'); return false;" class="cs-more group block space-y-3">
-                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <div class="space-y-1">
                   <h3 class="font-serif text-2xl font-medium text-charcoal">${p.title}</h3>
                   <p class="text-sm text-muted">${p.subtitle}</p>
                 </div>
@@ -1706,8 +1784,8 @@
           <a href="index.html#work" class="cs-back inline-flex items-center min-h-[44px] text-sm text-muted hover:text-charcoal">
             <span aria-hidden="true">←</span>&nbsp;Back to all selected works
           </a>
-          <div class="flex justify-center pt-6">
-            <button type="button" onclick="toTop()" class="inline-flex items-center min-h-[44px] px-3 text-sm text-muted hover:text-charcoal">
+          <div>
+            <button type="button" onclick="toTop()" class="inline-flex items-center min-h-[44px] text-sm text-muted hover:text-charcoal">
               Back to top&nbsp;<span aria-hidden="true">↑</span>
             </button>
           </div>
@@ -1726,13 +1804,15 @@
       const st = project.story;
       const para = (list, cls = 'text-lg sm:text-xl text-charcoal leading-relaxed') => (list || []).map(t => `<p class="${cls}">${t}</p>`).join('');
       const label = (t) => `<p class="font-mono text-sm uppercase tracking-wider text-muted font-semibold">${t}</p>`;
+      const watch = (screen) => `<div class="cs-watch"><div class="cs-watch-screen">${screen}</div><img class="frame" src="assets/watch-frame.png" alt="" loading="lazy" decoding="async"></div>`;
       // Screen walkthroughs: stills played in order, each step can show a tap before the next screen
       const loopMedia = (f) => {
         if (f.scene) return sceneMedia(f) + `<button type="button" class="lp-toggle" aria-label="Pause walkthrough"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>`;
         const steps = f.loop.map(st => `<div class="lp-step${st.t === 'sheet' ? ' lp-sheet' : ''}" data-t="${f.phone ? (st.t || 'fade') : 'fade'}" data-hold="${st.hold || 1800}"${st.pan != null ? ` data-pan="${st.pan}"` : ''}><img src="${encodeURI(st.src)}" alt="" loading="lazy" decoding="async"${f.phone || f.watch ? '' : ' class="rounded-t-xl shadow-card"'}>${st.tap ? `<span class="lp-tap" style="left:${st.tap[0]}%;top:${st.tap[1]}%"></span>` : ''}</div>`).join('');
         const media = f.phone
           ? `<div class="w-3/4 lp-pan" style="transform:translateY(12%)"><div class="cs-phone" data-loop role="img" aria-label="${f.alt}"><div class="lp-screen">${steps}<div class="lp-dim"></div></div><img class="frame" src="assets/phone-frame.png" alt="" loading="lazy" decoding="async"></div></div>`
-          : `<div class="lp-cards ${f.watch ? 'cs-watch' : 'w-full mb-8'}" data-loop role="img" aria-label="${f.alt}">${steps}</div>`;
+          : f.watch ? watch(`<div class="lp-cards" data-loop role="img" aria-label="${f.alt}">${steps}</div>`)
+          : `<div class="lp-cards w-full mb-8" data-loop role="img" aria-label="${f.alt}">${steps}</div>`;
         return media + `<button type="button" class="lp-toggle" aria-label="Pause walkthrough"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>`;
       };
       const phone = (src, alt, load = 'lazy') => `<div class="cs-phone"><img class="screen" src="${src}" alt="${alt}" loading="${load}" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" loading="${load}" decoding="async"></div>`;
@@ -1740,15 +1820,15 @@
       const cardMedia = (f) => {
         if (f.loop || f.scene) return loopMedia(f);
         if (f.still) return `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="w-full h-full object-cover" style="object-position:${f.pos}${f.zoom ? `;transform:scale(${f.zoom});transform-origin:${f.zoomAt}` : ''}" loading="lazy" decoding="async">`;
-        if (f.watch) return `<img src="${encodeURI(f.src)}" alt="${f.alt}" class="cs-watch" width="416" height="496" loading="lazy" decoding="async">`;
+        if (f.watch) return watch(`<img src="${encodeURI(f.src)}" alt="${f.alt}" loading="lazy" decoding="async">`);
         return `<div class="w-3/4 translate-y-[12%]">${phone(encodeURI(f.src), f.alt)}</div>`;
       };
 
       const section = (sec) => {
         let body = '';
-        if (sec.paragraphs) body += `<div class="max-w-3xl space-y-4">${para(sec.paragraphs)}</div>`;
+        if (sec.paragraphs) body += `<div class="cs-prose space-y-4">${para(sec.paragraphs)}</div>`;
         if (sec.load) body = `
-          ${sec.lead ? `<div class="max-w-3xl mb-8 space-y-4">${para(sec.lead)}</div>` : ''}
+          ${sec.lead ? `<div class="cs-prose mb-8 space-y-4">${para(sec.lead)}</div>` : ''}
           <div class="cs-load" data-load>
             <div class="cs-load-pick" role="group" aria-label="Who carries the tasks">
               <button type="button" data-mode="alone" aria-pressed="true">Carrying it alone</button>
@@ -1808,7 +1888,7 @@
                 </div>
               </div>`).join('')}
           </div>
-          ${sec.credit ? `<p class="max-w-3xl text-base text-muted">${sec.credit}</p>` : ''}`;
+          ${sec.credit ? `<p class="text-base text-muted">${sec.credit}</p>` : ''}`;
         if (sec.participants) body += `
           <div class="grid sm:grid-cols-2 gap-4">
             ${sec.participants.map(pt => `
@@ -1829,7 +1909,7 @@
               </div>`).join('')}
           </div>`;
         if (sec.people) body += `
-          <ul class="max-w-3xl space-y-2">${sec.people.map(x => `<li class="text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">${x.name}</span> ${x.text}</li>`).join('')}</ul>
+          <ul class="space-y-2">${sec.people.map(x => `<li class="text-lg text-muted leading-relaxed"><span class="font-semibold text-charcoal">${x.name}</span> ${x.text}</li>`).join('')}</ul>
           ${sec.footnote ? `<p class="text-base text-muted">${sec.footnote}</p>` : ''}`;
         if (sec.sketches) body += `
           <div class="grid sm:grid-cols-2 gap-6 max-w-5xl items-start">
@@ -1843,16 +1923,16 @@
           </div>`;
         if (sec.image) {
           body = `
-          <div class="${sec.image.small ? 'max-w-sm' : 'max-w-3xl'} rounded-2xl overflow-hidden bg-canvasMuted">
+          <div class="${sec.image.small ? 'cs-side' : 'space-y-8'}"><div class="rounded-2xl overflow-hidden bg-canvasMuted">
             <img src="${sec.image.src}" alt="${sec.image.alt}" class="w-full ${sec.image.crop ? 'aspect-[4/3] object-cover' : 'h-auto'}"${sec.image.crop ? ` style="object-position:${sec.image.crop}"` : ''} loading="lazy" decoding="async">
-          </div>` + body;
+          </div>` + body + '</div>';
         }
         if (sec.compares) {
           // Before and after, each screen in the same phone frame as the rest of the site
           body += sec.compares.map(c => `
             <div class="space-y-4">
               ${c.title ? `<h3 class="font-serif text-2xl font-medium text-charcoal">${c.title}</h3>` : ''}
-              ${c.text ? `<p class="max-w-3xl text-lg sm:text-xl text-charcoal leading-relaxed">${c.text}</p>` : ''}
+              ${c.text ? `<div class="cs-prose"><p class="text-lg sm:text-xl text-charcoal leading-relaxed">${c.text}</p></div>` : ''}
               <div class="grid grid-cols-2 gap-3 sm:gap-6">
                 ${[c.before, c.after].map(x => `
                   <figure class="space-y-3">
@@ -1867,7 +1947,7 @@
         if (sec.footnote2) body += `<p class="text-base text-muted">${sec.footnote2}</p>`;
         return `
           <section class="cs-section space-y-8 pt-10 border-t border-subtleBorder" data-nav="${sec.label}">
-            <div class="max-w-3xl space-y-3">
+            <div class="space-y-3">
               ${label(sec.label)}
               <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal leading-tight">${sec.heading}</h2>
             </div>
@@ -1877,6 +1957,14 @@
 
       return `
         <article class="space-y-20 animate-fadeIn">
+          ${st.landing ? `
+          <header id="cs-start" class="cs-start" data-nav="Intro">
+            <h2 class="sr-only">About this project</h2>
+            <p class="cs-start-intro">${st.intro}</p>
+            <dl class="cs-top-facts">
+              ${st.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
+            </dl>
+          </header>` : `
           <header class="cs-top${st.hero.wide ? ' cs-top-wide' : ''}" data-nav="Intro">
             <div class="cs-top-text">
               <p class="cs-name font-serif font-medium text-charcoal">${project.title}</p>
@@ -1895,7 +1983,7 @@
                   <dd>${f.value}</dd>
                 </div>`).join('')}
             </dl>
-          </header>
+          </header>`}
 
           ${st.did ? `
           <section class="space-y-6" aria-labelledby="cs-glance" data-nav="At a glance">
@@ -1926,11 +2014,11 @@
           ${st.feedback ? `
           <section class="rounded-2xl bg-canvasMuted text-charcoal p-6 sm:p-12 space-y-5" data-nav="${st.feedback.label}">
             ${label(st.feedback.label)}
-            <h2 class="max-w-3xl font-serif text-3xl sm:text-4xl font-medium leading-tight">${st.feedback.heading}</h2>
-            <p class="max-w-3xl text-lg sm:text-xl leading-relaxed">${st.feedback.text}</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium leading-tight">${st.feedback.heading}</h2>
+            <p class="text-lg sm:text-xl leading-relaxed">${st.feedback.text}</p>
           </section>` : ''}
 
-          ${st.credits ? `<p class="cs-credits max-w-3xl text-base text-muted leading-relaxed">${st.credits}</p>` : ''}
+          ${st.credits ? `<p class="cs-credits text-base text-muted leading-relaxed">${st.credits}</p>` : ''}
 
           ${moreProjects(project.id)}
         </article>
@@ -2000,9 +2088,17 @@
             t.animate([{ transform: `translate(${from[i].left - r.left}px, ${from[i].top - r.top}px)` }, { transform: 'none' }], { duration: 650, delay: i * 45, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'backwards' });
           });
         };
-        btns.forEach(b => b.addEventListener('click', () => { touched = true; if (el.dataset.mode !== b.dataset.mode) set(b.dataset.mode); }));
+        btns.forEach(b => b.addEventListener('click', () => { touched = true; el.classList.remove('is-waiting', 'is-hinting'); if (el.dataset.mode !== b.dataset.mode) set(b.dataset.mode); }));
         set('alone');
-        whenSeen(el, .7, () => setTimeout(() => { if (!touched) set('shared'); }, 1400));
+        if (reduceMotion) return;
+        // First time on screen: the tasks drop onto one person, then "Sharing it" pulses a few times to invite a press
+        el.classList.add('is-waiting');
+        whenSeen(el.querySelector('.cs-load-stage'), .5, () => {
+          if (touched) return;
+          el.classList.remove('is-waiting');
+          const drops = tasks.map((t, i) => t.animate([{ opacity: 0, transform: 'translateY(-5rem)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: i * 220, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'backwards' }));
+          drops[drops.length - 1].onfinish = () => { if (!touched) el.classList.add('is-hinting'); };
+        });
       });
     }
 
@@ -2401,9 +2497,35 @@
       if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
 
+    // Opening screen of a case study, for projects with a story.landing. The side menu waits until it has scrolled past.
+    const landingEl = document.getElementById('landing');
+    let landingSpy = null;
+    function renderLanding(project) {
+      if (landingSpy) { window.removeEventListener('scroll', landingSpy); landingSpy = null; }
+      const st = project && project.story;
+      document.body.classList.remove('on-landing');
+      landingEl.hidden = !(st && st.landing);
+      landingEl.innerHTML = '';
+      if (landingEl.hidden) return;
+      const phone = (x) => `<div class="cs-land-phone"><div class="cs-phone"><img class="screen" src="${x.src}" alt="${x.alt}" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" decoding="async"></div></div>`;
+      landingEl.innerHTML = `
+        <section class="cs-land" aria-labelledby="land-title">
+          <a href="index.html#work" class="cs-land-brand" aria-label="Valentica, back to all selected works">Valentica</a>
+          <div class="cs-land-head">
+            <h1 id="land-title" class="cs-land-name font-serif">${project.title}</h1>
+            <p class="cs-land-line">${st.landing.line}</p>
+          </div>
+          <div class="cs-land-panel" style="background:${st.landing.background || '#F1EEE9'}">${st.landing.phones.map(phone).join('')}</div>
+        </section>`;
+      landingSpy = () => document.body.classList.toggle('on-landing', landingEl.getBoundingClientRect().bottom > 80);
+      window.addEventListener('scroll', landingSpy, { passive: true });
+      landingSpy();
+    }
+
     // Render Router
     function renderApp() {
       const view = appState.currentView;
+      renderLanding(PORTFOLIO_DATA.projects.find(p => p.id === view));
       if (view === 'home' || view === 'intro' || view === 'work' || view === 'about' || view === 'contact') {
         restoreHomeNav();
         appContainer.innerHTML = buildHomeView();
