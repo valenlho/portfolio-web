@@ -146,7 +146,12 @@
     .cs-land-panel { --w: 52vw; display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--w) * .14); height: 112vw; margin-top: 2rem; padding-top: 12vw; border-radius: 1rem; overflow: hidden; }
     .cs-land-phone { flex: none; width: var(--w); }
     .cs-land-phone:not(:nth-child(2)) { margin-top: calc(var(--w) * .22); }
+    .cs-land-phone .cs-watch { width: 100%; margin: 0; }
+    .cs-land-panel.cs-land-scene { height: 76vw; padding-top: 9vw; }
+    .cs-land-scene > img { flex: none; width: 76vw; height: auto; border-radius: 1rem; box-shadow: 0 28px 56px -28px rgba(20, 20, 20, .5); }
     @media (min-width: 40em) {
+      .cs-land-panel.cs-land-scene { height: 44vw; padding-top: 5vw; }
+      .cs-land-scene > img { width: 53vw; }
       .cs-land { padding-inline: 2.5rem; }
       .cs-land-head { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
       .cs-land-panel { --w: 20vw; height: 44vw; padding-top: 5vw; }
@@ -829,7 +834,7 @@
             "facts": [
               { "label": "My role", "value": "Lead Designer" },
               { "label": "Type", "value": "Tech & Framework Challenge at Apple Developer Academy" },
-              { "label": "Team", "value": "5 people" },
+              { "label": "Team", "value": "Me, Taufiq, Stephanus, Lela and Khang" },
               { "label": "Product", "value": "Working prototype: Apple Watch, iPhone and an ESP32 smart pillow" }
             ],
             "did": [
@@ -850,6 +855,15 @@
             "hero": {
               "src": "assets/thump/Activity/Start.png",
               "alt": "Thump tracking a studying session: 2 times pillow punched, a timer at 01:00:10 and a pause button"
+            },
+            "landing": {
+              "background": "linear-gradient(to bottom, #EFEFF6 0%, #BFBFE6 38%, #5F5DB4 74%, #1A1A3A 100%)",
+              "line": "A pillow to punch when <strong>things get a little too much</strong>",
+              "phones": [
+                { "src": "assets/thump/studying.png", "alt": "Thump on iPhone: a Studying session, with 2 times pillow punched" },
+                { "src": "assets/thump/Apple Watch - Main Screen/4.png", "watch": true, "alt": "Thump on Apple Watch: 2 times pillow punched over 00:30" },
+                { "src": "assets/thump/session-details.png", "alt": "Thump session details, with a heart rate chart" }
+              ]
             },
             "sections": [
               {
@@ -1147,6 +1161,11 @@
               "wide": true,
               "play": "https://mayunngrh.itch.io/tokekmon",
               "note": "Use the arrow keys to move around and E to interact."
+            },
+            "landing": {
+              "background": "linear-gradient(to bottom, #F6EFE8 0%, #E6C6A9 38%, #BC7A4B 74%, #8A4319 100%)",
+              "line": "Three beginners. <strong>One gecko idea.</strong> Three weeks.",
+              "scene": true
             },
             "feedback": {
               "label": "What's next",
@@ -1960,7 +1979,11 @@
           ${st.landing ? `
           <header id="cs-start" class="cs-start" data-nav="Intro">
             <h2 class="sr-only">About this project</h2>
-            <p class="cs-start-intro">${st.intro}</p>
+            <div>
+              <p class="cs-start-intro">${st.intro}</p>
+              ${st.hero.play ? `<a href="${st.hero.play}" target="_blank" rel="noopener noreferrer" class="cs-play">Play it on itch.io <span aria-hidden="true">↗</span></a>
+              <p class="mt-3 text-base text-muted">${st.hero.note}</p>` : ''}
+            </div>
             <dl class="cs-top-facts">
               ${st.facts.map(f => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}
             </dl>
@@ -2507,7 +2530,9 @@
       landingEl.hidden = !(st && st.landing);
       landingEl.innerHTML = '';
       if (landingEl.hidden) return;
-      const phone = (x) => `<div class="cs-land-phone"><div class="cs-phone"><img class="screen" src="${x.src}" alt="${x.alt}" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" decoding="async"></div></div>`;
+      const phone = (x) => x.watch
+        ? `<div class="cs-land-phone"><div class="cs-watch"><div class="cs-watch-screen"><img src="${encodeURI(x.src)}" alt="${x.alt}" decoding="async"></div><img class="frame" src="assets/watch-frame.png" alt="" decoding="async"></div></div>`
+        : `<div class="cs-land-phone"><div class="cs-phone"><img class="screen" src="${x.src}" alt="${x.alt}" decoding="async"><img class="frame" src="assets/phone-frame.png" alt="" decoding="async"></div></div>`;
       landingEl.innerHTML = `
         <section class="cs-land" aria-labelledby="land-title">
           <a href="index.html#work" class="cs-land-brand" aria-label="Valentica, back to all selected works">Valentica</a>
@@ -2515,7 +2540,7 @@
             <h1 id="land-title" class="cs-land-name font-serif">${project.title}</h1>
             <p class="cs-land-line">${st.landing.line}</p>
           </div>
-          <div class="cs-land-panel" style="background:${st.landing.background || '#F1EEE9'}">${st.landing.phones.map(phone).join('')}</div>
+          <div class="cs-land-panel${st.landing.scene ? ' cs-land-scene' : ''}" style="background:${st.landing.background || '#F1EEE9'}">${st.landing.scene ? `<img src="${st.hero.src}" alt="${st.hero.alt}" decoding="async">` : st.landing.phones.map(phone).join('')}</div>
         </section>`;
       landingSpy = () => document.body.classList.toggle('on-landing', landingEl.getBoundingClientRect().bottom > 80);
       window.addEventListener('scroll', landingSpy, { passive: true });
