@@ -403,13 +403,20 @@
       /* fills the screen, so nothing else is in view at the end of the page */
       min-height: 100vh; min-height: 100svh;
       display: flex; flex-direction: column; align-items: flex-start;
-      margin-top: clamp(3rem, 6vw, 5rem);
+      margin-top: clamp(6rem, 18vh, 12rem);
+      scroll-snap-align: end; scroll-margin-top: 0; /* the top bar's offset would stop the snap short of the end */
       padding: clamp(6rem, 12vw, 10rem) var(--right) clamp(3rem, 6vw, 5rem) var(--col);
     }
-    .contact h2 { margin-top: auto; }
-    .contact-actions { margin-bottom: auto; }
-    /* from tablet up the pills sit flush right, like the tags on the work rows */
-    @media (min-width: 40em) { .contact-actions { align-self: stretch; justify-content: flex-end; } }
+    /* near the end of the page the scroll settles on this section, so it is the only thing on screen */
+    html { scroll-snap-type: y proximity; }
+    /* the line and its buttons are one block: on wide screens the buttons sit on the right,
+       level with the last line, like the tags on the work rows; narrower, they drop underneath */
+    .contact-main { align-self: stretch; margin-block: auto; display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); }
+    @media (min-width: 64em) {
+      .contact-main { grid-template-columns: 1fr auto; }
+      .contact-main h2 { grid-area: 1 / 1 / 2 / 3; }
+      .contact-actions { grid-area: 1 / 2; align-self: end; }
+    }
     .contact h2 {
       font-family: var(--display); font-weight: 500; font-style: normal;
       font-size: clamp(2.5rem, 1.4rem + 5.2vw, 6rem); line-height: 1; letter-spacing: -.035em;
@@ -419,17 +426,18 @@
       display: block; margin-top: .06em;
       font-family: var(--body); font-style: italic; font-weight: 400; letter-spacing: -.03em;
     }
-    .contact-actions {
-      display: flex; flex-wrap: wrap; gap: .75rem;
-      margin-top: clamp(1.75rem, 3vw, 2.5rem);
-    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; padding-bottom: .5em; }
     .contact-actions a, .contact-actions button {
       display: inline-flex; align-items: center; gap: .375rem;
-      min-height: 48px; padding: 0 1.375rem;
+      min-height: 52px; padding: 0 1.625rem;
       font: inherit; font-weight: 500; color: var(--ink);
       background: none; border: 1px solid var(--ink); border-radius: 999px;
       text-decoration: none; cursor: pointer;
       transition: background-color .2s, color .2s, border-color .2s;
+    }
+    /* on phones the three share the row equally instead of leaving one on a line of its own */
+    @media (max-width: 39.99em) {
+      .contact-actions a { flex: 1 1 0; justify-content: center; padding: 0 .75rem; }
     }
     .contact-actions a:hover, .contact-actions button:hover { border-color: var(--primary); color: var(--primary); }
     .contact-actions .copy { background: var(--ink); color: var(--bg); }
@@ -536,7 +544,7 @@
     <section id="lately" class="lately" data-section aria-labelledby="lately-title">
       <div class="lately-head">
         <h2 class="lately-title" id="lately-title">Other things I’ve joined</h2>
-        <p class="lately-lede">Two competitions, a workshop and a community event that help me keep sharpening my craft.</p>
+        <p class="lately-lede">Competitions, workshops and community events that help me keep sharpening my craft.</p>
       </div>
       <ul class="lately-list" id="lately-list" tabindex="0" aria-labelledby="lately-title">
         <li class="lately-item">
@@ -571,11 +579,13 @@
     </section>
 
     <footer id="contact" class="contact" data-section>
+      <div class="contact-main">
       <h2>Want to work together? <em>Get in touch!</em></h2>
       <div class="contact-actions">
         <a class="copy" id="email-link" href="mailto:valentica.ongke@gmail.com">Email</a>
         <a id="linkedin-link" href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a>
         <a href="assets/Valentica-Ongke-Resume.pdf" target="_blank" rel="noopener">Resume<span class="vh"> (PDF, opens in a new tab)</span></a>
+      </div>
       </div>
       <a class="to-top" href="#intro">Back to top ↑</a>
     </footer>
