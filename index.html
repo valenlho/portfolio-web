@@ -408,6 +408,8 @@
     }
     .contact h2 { margin-top: auto; }
     .contact-actions { margin-bottom: auto; }
+    /* from tablet up the pills sit flush right, like the tags on the work rows */
+    @media (min-width: 40em) { .contact-actions { align-self: stretch; justify-content: flex-end; } }
     .contact h2 {
       font-family: var(--display); font-weight: 500; font-style: normal;
       font-size: clamp(2.5rem, 1.4rem + 5.2vw, 6rem); line-height: 1; letter-spacing: -.035em;
