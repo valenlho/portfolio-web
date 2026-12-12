@@ -215,7 +215,7 @@
       transition: grid-template-rows .72s var(--ease);
     }
     .work:first-child { border-top: 1px solid var(--ink); }
-    .work.is-open { grid-template-rows: auto 1fr; }
+    .work.is-open { grid-template-rows: auto 1fr; cursor: pointer; }
 
     /* colour layer: wipes up from the bottom edge */
     .work-fill {
@@ -248,7 +248,7 @@
       transition: color .38s var(--ease);
     }
     .work-title a { text-decoration: none; }
-    /* the title link covers the whole row, so the row is one target */
+    /* the title link covers the heading; a click anywhere else on the row is passed to it in the script */
     .work-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
     .work-title a:focus-visible { outline: none; }
     .work-title a:focus-visible::after { outline: 3px solid currentColor; outline-offset: -8px; }
@@ -400,8 +400,14 @@
        The page ends on one line in two voices: display for the question, italic for the invitation.
        No address on show: the pills underneath are what people press, and Email opens a new message to Valen. */
     .contact {
+      /* fills the screen, so nothing else is in view at the end of the page */
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; align-items: flex-start;
+      margin-top: clamp(3rem, 6vw, 5rem);
       padding: clamp(6rem, 12vw, 10rem) var(--right) clamp(3rem, 6vw, 5rem) var(--col);
     }
+    .contact h2 { margin-top: auto; }
+    .contact-actions { margin-bottom: auto; }
     .contact h2 {
       font-family: var(--display); font-weight: 500; font-style: normal;
       font-size: clamp(2.5rem, 1.4rem + 5.2vw, 6rem); line-height: 1; letter-spacing: -.035em;
@@ -465,9 +471,25 @@
       font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -.03em;
     }
     .lately-lede { font-size: 1.1875rem; line-height: 1.55; color: var(--muted); }
-    .lately-list { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
-    @media (min-width: 40em) { .lately-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; } }
-    @media (min-width: 75em) { .lately-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; } }
+    /* one row that scrolls sideways; it runs into the right margin so the next card peeks in */
+    .lately-list {
+      --show: 1.15; --gap: 1rem;
+      display: grid; grid-auto-flow: column; gap: var(--gap);
+      grid-auto-columns: calc((100% - var(--gap) * (var(--show) - 1)) / var(--show));
+      margin: 2.5rem calc(-1 * var(--right)) 0 0; padding: 0 var(--right) 1rem 0;
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity; scrollbar-width: none;
+    }
+    .lately-list::-webkit-scrollbar { display: none; }
+    .lately-item { scroll-snap-align: start; }
+    @media (min-width: 40em) { .lately-list { --show: 2; --gap: 1.5rem; } }
+    @media (min-width: 64em) { .lately-list { --show: 3; --gap: 2rem; } }
+    .lately-nav { display: flex; gap: .5rem; margin-top: 1rem; }
+    .lately-nav button {
+      width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 50%;
+      background: none; color: var(--ink); font: inherit; font-size: 1.125rem; line-height: 1; cursor: pointer;
+    }
+    .lately-nav button:disabled { opacity: .3; cursor: default; }
     .lately-media { aspect-ratio: 4 / 5; border-radius: 1rem; overflow: hidden; background: #EFEBE5; }
     .lately-media img { width: 100%; height: 100%; object-fit: cover; }
     /* the TrashOps export carries its own phone outline, so it stands in the panel instead of filling it */
@@ -537,7 +559,7 @@
         <h2 class="lately-title" id="lately-title">Other things I’ve joined</h2>
         <p class="lately-lede">Two competitions, a workshop and a community event that help me keep sharpening my craft.</p>
       </div>
-      <ul class="lately-list">
+      <ul class="lately-list" id="lately-list" tabindex="0" aria-labelledby="lately-title">
         <li class="lately-item">
           <div class="lately-media is-phone"><img src="assets/images/24-play-and-other-stuff-image.png" alt="TrashOps: the Trash hunt screen, with today's target, Metal, and a camera to photograph trash" width="862" height="1780" loading="lazy" decoding="async"></div>
           <p class="lately-meta">Figma Make-a-thon Bali, 2026</p>
@@ -563,6 +585,10 @@
           <p>Watching Config with Bali's local design community.</p>
         </li>
       </ul>
+      <div class="lately-nav">
+        <button type="button" data-step="-1" aria-controls="lately-list" aria-label="Show previous" disabled><span aria-hidden="true">←</span></button>
+        <button type="button" data-step="1" aria-controls="lately-list" aria-label="Show next"><span aria-hidden="true">→</span></button>
+      </div>
     </section>
 
     <footer id="contact" class="contact" data-section>
@@ -682,6 +708,12 @@
       if (data && Array.isArray(data.projects)) {
         const shown = featured.map((id) => data.projects.find((p) => p.id === id)).filter(Boolean);
         list.innerHTML = shown.map(renderWork).join('');
+        // the whole row goes to the case study; other links in it (itch.io) keep their own target
+        list.addEventListener('click', (e) => {
+          const row = e.target.closest('.work');
+          if (!row || e.target.closest('a') || getSelection().toString()) return;
+          row.querySelector('.work-title a').click();
+        });
         const person = data.personal || {};
         if (person.email) {
           document.getElementById('email-link').href = `mailto:${person.email}`;
@@ -802,6 +834,24 @@
       document.getElementById('resume-open').addEventListener('click', () => dialog.showModal());
       dialog.querySelector('.resume-close').addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    })();
+  </script>
+  <script>
+    (() => {
+      const list = document.getElementById('lately-list');
+      const [prev, next] = document.querySelectorAll('.lately-nav button');
+      const sync = () => {
+        prev.disabled = list.scrollLeft < 8;
+        next.disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 8;
+      };
+      for (const b of [prev, next]) b.addEventListener('click', () => {
+        const [first, second] = list.children;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        list.scrollBy({ left: b.dataset.step * (second.offsetLeft - first.offsetLeft), behavior: calm ? 'auto' : 'smooth' });
+      });
+      list.addEventListener('scroll', sync, { passive: true });
+      addEventListener('resize', sync);
+      sync();
     })();
   </script>
 </body>
