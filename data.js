@@ -13,7 +13,7 @@ const PORTFOLIO_DATA = {
     statusBadge: "Open to Remote & Junior Product Roles",
     email: "valentica.ongke@gmail.com",
     linkedin: "https://www.linkedin.com/in/valentica-ongke",
-    resumeUrl: "#resume-modal",
+    resumeUrl: "assets/Valentica-Ongke-Resume.pdf",
     heroHeadline: "I design for moments that already feel like a lot.",
     heroBio: "I’m Valen. With experience from Apple Developer Academy Indonesia (iOS & Swift) and prior roots in culinary operations and corporate insurance broking, I turn overwhelming, high-friction problems into calm, usable products that people can trust.",
     quickStats: [

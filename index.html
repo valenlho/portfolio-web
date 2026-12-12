@@ -24,7 +24,7 @@
       --line: rgba(20, 20, 20, .14);
       /* The one colour. A brighter cobalt than JagaKin's #2B4BB0, so the band and the
          JagaKin row under it read as two different blues. Used on the Selected works band,
-         link hover and the resume button only. */
+         link hover and the button hovers only. */
       --primary: #1F4FFF;      /* 5.8:1 on white, and under white text */
       --on-primary: #FFFFFF;
 
@@ -441,29 +441,6 @@
     }
     .to-top:hover { color: var(--primary); }
 
-    /* ---------- Resume dialog ---------- */
-    dialog {
-      border: 1px solid var(--ink); padding: 0; width: min(28rem, calc(100% - 2rem));
-      background: var(--paper); color: var(--ink);
-    }
-    dialog::backdrop { background: rgba(20, 20, 20, .45); }
-    .resume { padding: 1.75rem; }
-    .resume h2 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.1; padding-right: 3rem; }
-    .resume > p { margin-top: .5rem; color: var(--muted); }
-    .resume dl { margin: 1.25rem 0 0; border-top: 1px solid var(--line); }
-    .resume dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .625rem 0; border-bottom: 1px solid var(--line); }
-    .resume dt { font-weight: 600; }
-    .resume dd { margin: 0; color: var(--muted); }
-    .resume-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-    .resume-actions a {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.125rem;
-      text-decoration: none; border: 1px solid var(--ink); font-weight: 600;
-    }
-    .resume-actions a.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-    .resume-close {
-      position: absolute; top: .75rem; right: .75rem; width: 44px; height: 44px;
-      border: 0; background: none; font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--ink);
-    }
     /* ---------- Other things I've joined ----------
        Proof of the learning that happens outside class: one card per event, each with its real photo or screen. */
     .lately { padding: clamp(6rem, 12vw, 10rem) var(--right) 0 var(--col); }
@@ -598,28 +575,11 @@
       <div class="contact-actions">
         <a class="copy" id="email-link" href="mailto:valentica.ongke@gmail.com">Email</a>
         <a id="linkedin-link" href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="vh"> (opens in a new tab)</span></a>
-        <button type="button" id="resume-open" aria-haspopup="dialog">Resume</button>
+        <a href="assets/Valentica-Ongke-Resume.pdf" target="_blank" rel="noopener">Resume<span class="vh"> (PDF, opens in a new tab)</span></a>
       </div>
       <a class="to-top" href="#intro">Back to top ↑</a>
     </footer>
   </main>
-
-  <dialog id="resume" aria-labelledby="resume-title">
-    <div class="resume">
-      <button type="button" class="resume-close" aria-label="Close resume">×</button>
-      <h2 id="resume-title">Valentica Ongke</h2>
-      <p>Product designer for iOS and web, trained at Apple Developer Academy Indonesia.</p>
-      <dl>
-        <div><dt>Location</dt><dd>Jakarta, Indonesia from January 2027 (open to remote)</dd></div>
-        <div><dt>Core skills</dt><dd>User research, Figma, iOS HIG, Swift</dd></div>
-        <div><dt>Languages</dt><dd>English (professional), Indonesian (native)</dd></div>
-      </dl>
-      <div class="resume-actions">
-        <a class="primary" href="mailto:valentica.ongke@gmail.com?subject=Product%20design%20role">Email Valen</a>
-        <a href="https://www.linkedin.com/in/valenticaongke/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-    </div>
-  </dialog>
 
   <script src="data.js"></script>
   <script>
@@ -831,11 +791,6 @@
 
       pickRow();
 
-      /* ---------- Resume dialog ---------- */
-      const dialog = document.getElementById('resume');
-      document.getElementById('resume-open').addEventListener('click', () => dialog.showModal());
-      dialog.querySelector('.resume-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     })();
   </script>
   <script>
